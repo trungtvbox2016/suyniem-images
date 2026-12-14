@@ -398,6 +398,7 @@
     function doDraw() {
       if (busy) return; busy = true; remind.hidden = true;
       var wasOpen = state === 'open';
+      state = 'busy';
       var entry = pick();
       var first = entry.parts[0];
       var run = Promise.resolve();
@@ -427,7 +428,7 @@
         try { info.focus({ preventScroll: true }); } catch (e) {}
         setTimeout(function () { lift.classList.remove('lc-on'); halo.classList.remove('lc-on'); }, 1000);
         busy = false;
-      }).catch(function () { busy = false; });
+      }).catch(function () { busy = false; if (state === 'busy') state = wasOpen ? 'open' : 'idle'; });
     }
 
     back.addEventListener('click', function () { if (state === 'idle') requestDraw(); });
@@ -438,8 +439,9 @@
     prev.addEventListener('click', function () { setPart(cur.part - 1, true); });
     next.addEventListener('click', function () { setPart(cur.part + 1, true); });
     bPrint.addEventListener('click', function () { if (cur) { buildSheet(); window.print(); } });
-    root.addEventListener('keydown', function (ev) {
-      if (state !== 'open' || !cur) return;
+    document.addEventListener('keydown', function (ev) {
+      if (state !== 'open' || !cur || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      if (ev.target !== document.body && !root.contains(ev.target)) return;
       var t = ev.target && ev.target.tagName;
       if (t === 'INPUT' || t === 'TEXTAREA') return;
       if (ev.key === 'ArrowLeft') setPart(cur.part - 1, true);
@@ -484,7 +486,7 @@
       root.appendChild(e);
     });
     /* cho ki\u1ec3m th\u1eed */
-    host.__lc = { draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
+    host.__lc = { ready: function () { return entries.length; }, draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
   }
 
   function boot() {
