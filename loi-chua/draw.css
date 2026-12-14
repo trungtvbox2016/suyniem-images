@@ -1,4 +1,5 @@
 /* Rut Loi Chua - Blog's Suy Niem. Giao dien: ivory / go / vang. Khong chua bi mat. */
+:host{display:block}
 .lc{--lc-bg1:#fbf6ea;--lc-bg2:#eadfc6;--lc-ink:#3b2f2a;--lc-muted:#6b5a4c;--lc-gold:#b08d57;--lc-gold2:#d9b972;--lc-accent:#7a2e2e;--lc-panel:#fffaf2;--lc-panel-ink:#3b2f2a;--lc-btn-ink:#3b2410;
 position:relative;box-sizing:border-box;max-width:760px;margin:1.2em auto;padding:18px 12px 22px;border:1px solid var(--lc-gold);border-radius:16px;overflow:hidden;color:var(--lc-ink);text-align:center;
 background:radial-gradient(ellipse at 50% 18%,var(--lc-bg1) 0,var(--lc-bg2) 100%);box-shadow:0 2px 14px rgba(60,40,20,.18),inset 0 0 0 4px rgba(176,141,87,.18);
