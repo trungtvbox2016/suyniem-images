@@ -15,18 +15,18 @@
 
   var MODES = {
     tet: {
-      title: 'L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m',
+      title: 'H\u00e1i L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m',
       sub: '\u0110\u1ea7u n\u0103m, xin Ch\u00faa ban cho b\u1ea1n m\u1ed9t L\u1eddi l\u00e0m l\u1ed9c. H\u00e3y l\u1eb7ng l\u1ea1i m\u1ed9t ch\u00fat, r\u1ed3i ch\u1ea1m v\u00e0o th\u1ebb \u0111\u1ec3 h\u00e1i l\u1ed9c.',
       period: 'year',
       remind: 'B\u1ea1n \u0111\u00e3 nh\u1eadn L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m r\u1ed3i. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 n\u00ean h\u00e1i l\u1ed9c m\u1ed9t l\u1ea7n th\u00f4i, nh\u01b0ng n\u1ebfu l\u00f2ng mu\u1ed1n, b\u1ea1n v\u1eabn c\u00f3 th\u1ec3 h\u00e1i th\u00eam.',
-      kicker: 'L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m'
+      kicker: 'H\u00e1i L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m'
     },
     daily: {
-      title: 'L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y',
+      title: 'Nh\u1eadn L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y',
       sub: 'M\u1ed7i ng\u00e0y m\u1ed9t L\u1eddi Ch\u00faa \u0111\u1ec3 suy ni\u1ec7m. H\u00e3y l\u1eb7ng l\u1ea1i m\u1ed9t ch\u00fat, r\u1ed3i ch\u1ea1m v\u00e0o th\u1ebb \u0111\u1ec3 nh\u1eadn L\u1eddi Ch\u00faa.',
       period: 'day',
       remind: 'H\u00f4m nay b\u1ea1n \u0111\u00e3 nh\u1eadn L\u1eddi Ch\u00faa r\u1ed3i. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 n\u00ean nh\u1eadn m\u1ed9t l\u1ea7n th\u00f4i, nh\u01b0ng n\u1ebfu l\u00f2ng mu\u1ed1n, b\u1ea1n v\u1eabn c\u00f3 th\u1ec3 nh\u1eadn th\u00eam.',
-      kicker: 'L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y'
+      kicker: 'Nh\u1eadn L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y'
     }
   };
 
@@ -35,14 +35,14 @@
     tet: {
       draw: 'H\u00e1i l\u1ed9c', again: 'H\u00e1i l\u1ed9c kh\u00e1c', more: 'H\u00e1i th\u00eam m\u1ed9t l\u1ed9c', keep: 'Gi\u1eef l\u1ed9c \u0111\u00e3 h\u00e1i',
       backAria: 'Ch\u1ea1m \u0111\u1ec3 h\u00e1i l\u1ed9c ', hint: 'Ch\u1ea1m v\u00e0o th\u1ebb ho\u1eb7c nh\u1ea5n \u201CH\u00e1i l\u1ed9c\u201D.',
-      foot: 'H\u00e1i l\u1ed9c m\u1ed9t l\u1ea7n, t\u00f9y h\u1ec9 t\u00f9y t\u00e2m. L\u1ed9c b\u1ea1n \u0111\u00e3 h\u00e1i \u0111\u01b0\u1ee3c l\u01b0u ngay tr\u00ean thi\u1ebft b\u1ecb n\u00e0y.',
+      foot: 'H\u00e1i l\u1ed9c m\u1ed9t l\u1ea7n. L\u1ed9c b\u1ea1n \u0111\u00e3 h\u00e1i \u0111\u01b0\u1ee3c l\u01b0u ngay tr\u00ean thi\u1ebft b\u1ecb n\u00e0y.',
       date: 'H\u00e1i l\u1ed9c ng\u00e0y ', review: 'Xem l\u1ea1i l\u1ed9c \u0111\u00e3 h\u00e1i ng\u00e0y ', done: 'B\u1ea1n \u0111\u00e3 h\u00e1i \u0111\u01b0\u1ee3c l\u1ed9c ',
       printAria: 'In l\u1ed9c ho\u1eb7c l\u01b0u th\u00e0nh PDF'
     },
     daily: {
       draw: 'Nh\u1eadn L\u1eddi Ch\u00faa h\u00f4m nay', again: 'Nh\u1eadn L\u1eddi Ch\u00faa kh\u00e1c', more: 'Nh\u1eadn th\u00eam L\u1eddi Ch\u00faa', keep: 'Gi\u1eef L\u1eddi Ch\u00faa \u0111\u00e3 nh\u1eadn',
       backAria: 'Ch\u1ea1m \u0111\u1ec3 nh\u1eadn L\u1eddi Ch\u00faa ', hint: 'Ch\u1ea1m v\u00e0o th\u1ebb ho\u1eb7c nh\u1ea5n \u201CNh\u1eadn L\u1eddi Ch\u00faa h\u00f4m nay\u201D.',
-      foot: 'Nh\u1eadn m\u1ed9t l\u1ea7n, t\u00f9y h\u1ec9 t\u00f9y t\u00e2m. L\u1eddi Ch\u00faa b\u1ea1n \u0111\u00e3 nh\u1eadn \u0111\u01b0\u1ee3c l\u01b0u ngay tr\u00ean thi\u1ebft b\u1ecb n\u00e0y.',
+      foot: 'M\u1ed7i ng\u00e0y m\u1ed9t L\u1eddi Ch\u00faa. L\u1eddi Ch\u00faa b\u1ea1n \u0111\u00e3 nh\u1eadn \u0111\u01b0\u1ee3c l\u01b0u ngay tr\u00ean thi\u1ebft b\u1ecb n\u00e0y.',
       date: 'Nh\u1eadn ng\u00e0y ', review: 'Xem l\u1ea1i L\u1eddi Ch\u00faa \u0111\u00e3 nh\u1eadn ng\u00e0y ', done: 'B\u1ea1n \u0111\u00e3 nh\u1eadn L\u1eddi Ch\u00faa ',
       printAria: 'In ho\u1eb7c l\u01b0u th\u00e0nh PDF'
     }
@@ -318,7 +318,6 @@ var SNLunar = (function () {
     var W = WORDS[modeKey];
     var SK = 'lcDraw.v1.' + modeKey;
     var otherUrl = host.getAttribute('data-other-url') || '';
-    var otherLabel = host.getAttribute('data-other-label') || '';
     var data = null, entries = [], byId = {};
     var state = 'idle', busy = false;
     var cur = null;          // { entry, part, date }
@@ -434,10 +433,7 @@ var SNLunar = (function () {
     var bReview = el('button', '', ''); bReview.type = 'button';
     link.appendChild(bReview);
     root.appendChild(link);
-    if (otherUrl) {
-      var ol = el('p', 'lc-link'); var a = el('a'); a.href = otherUrl; a.textContent = otherLabel || (modeKey === 'tet' ? 'Nh\u1eadn L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y' : 'H\u00e1i L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m');
-      ol.appendChild(a); root.appendChild(ol);
-    }
+    /* lc-v4: b\u1ecf li\u00ean k\u1ebft ch\u00e9o th\u01b0\u1eddng gi\u1eefa hai trang (y\u00eau c\u1ea7u c\u1ee7a anh, 2026-12-14). Ch\u1ec9 gi\u1eef n\u00fat chuy\u1ec3n trang theo tr\u1ea1ng th\u00e1i b\u00ean d\u01b0\u1edbi. */
     root.appendChild(el('p', 'lc-foot')).textContent = W.foot;
 
     /* in \u1ea5n: t\u1edd in l\u00e0 con tr\u1ef1c ti\u1ebfp c\u1ee7a <body> \u0111\u1ec3 CSS in ch\u1ec9 gi\u1eef l\u1ea1i t\u1edd n\u00e0y */
@@ -663,16 +659,12 @@ var SNLunar = (function () {
       msg.appendChild(document.createTextNode(' (ng\u00e0y ' + w.giaoThua + ') \u0111\u1ebfn h\u1ebft m\u00f9ng 3 T\u1ebft.'));
       box.appendChild(msg);
       box.appendChild(el('p', 'lc-closed-sub')).textContent = 'Trong l\u00fac ch\u1edd \u0111\u1ee3i, b\u1ea1n c\u00f3 th\u1ec3 nh\u1eadn m\u1ed9t L\u1eddi Ch\u00faa cho h\u00f4m nay.';
-      if (otherUrl) {
-        var cb = el('a', 'lc-btn lc-closed-btn'); cb.href = otherUrl;
-        cb.textContent = otherLabel || 'Nh\u1eadn L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y \u2192';
-        box.appendChild(cb);
-      }
+      var dailyUrl = host.getAttribute('data-daily-url') || otherUrl || '/p/loi-chua-hang-ngay.html';
+      var cb = el('a', 'lc-btn lc-closed-btn'); cb.href = dailyUrl;
+      /* lc-v4: bo qua data-other-label cu (snippet lc-v3 tren Blogger) de nhan nut luon thong nhat */
+      cb.textContent = host.getAttribute('data-daily-label') || 'Nh\u1eadn L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y \u2192';
+      box.appendChild(cb);
       root.insertBefore(box, note);
-      if (otherUrl) {
-        var links = root.querySelectorAll('.lc-link a');
-        for (var li = 0; li < links.length; li++) if (links[li].getAttribute('href') === otherUrl) links[li].parentNode.hidden = true;
-      }
       if (petals) startPetals(petals, root);
       /* t\u1ef1 chuy\u1ec3n tr\u1ea1ng th\u00e1i khi t\u1edbi gi\u1edd m\u1edf / gi\u1edd \u0111\u00f3ng (kh\u00f4ng \u00e1p d\u1ee5ng khi xem th\u1eed b\u1eb1ng ?lc_now) */
       if (!lcNowForced()) {
@@ -692,24 +684,17 @@ var SNLunar = (function () {
       root.querySelector('.lc-sub').hidden = true;
       acts.hidden = true; link.hidden = true; remind.hidden = true; info.hidden = true; parts.hidden = true;
       var tetUrl = host.getAttribute('data-tet-url') || otherUrl || '/p/loc-thanh-dau-nam.html';
-      var tetLabel = host.getAttribute('data-tet-label') || 'H\u00e1i L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m \u2192';
+      var tetLabel = host.getAttribute('data-tet-label') || 'H\u00e1i L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m \u2192';
       var box = el('div', 'lc-closed-box lc-paused-box');
       box.setAttribute('role', 'status');
       box.appendChild(el('p', 'lc-closed-msg')).textContent = 'Trong nh\u1eefng ng\u00e0y T\u1ebft, m\u1eddi b\u1ea1n h\u00e1i L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m.';
       var cb = el('a', 'lc-btn lc-closed-btn'); cb.href = tetUrl; cb.textContent = tetLabel;
       box.appendChild(cb);
       root.insertBefore(box, note);
-      var links = root.querySelectorAll('.lc-link a');
-      for (var li = 0; li < links.length; li++) links[li].parentNode.hidden = true;
       if (!lcNowForced()) {
         var delay = st.changeAt - Date.now();
         if (delay > 0 && delay < 2147483000) setTimeout(function () { try { window.location.reload(); } catch (e) {} }, delay + 1500);
       }
-    }
-    if (modeKey === 'tet' && tetOpen && otherUrl) {
-      /* trong ng\u00e0y T\u1ebft: \u1ea9n li\u00ean k\u1ebft sang trang h\u1eb1ng ng\u00e0y */
-      var tl = root.querySelectorAll('.lc-link a');
-      for (var ti = 0; ti < tl.length; ti++) if (tl[ti].getAttribute('href') === otherUrl) tl[ti].parentNode.hidden = true;
     }
     if (tetClosed) {
       showTetClosed();
