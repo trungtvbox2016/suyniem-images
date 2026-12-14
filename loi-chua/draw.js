@@ -5,7 +5,7 @@
   var ROOT_URL = (function () {
     var s = SCRIPT && SCRIPT.src ? SCRIPT.src : '';
     var m = s.match(/^(.*\/)draw(?:\.min)?\.js(?:\?.*)?$/);
-    return m ? m[1] : 'https://cdn.jsdelivr.net/gh/trungtvbox2016/suyniem-images@main/loi-chua/';
+    return m ? m[1] : 'https://trungtvbox2016.github.io/suyniem-images/loi-chua/';
   })();
   var VER = (function () {
     var s = SCRIPT && SCRIPT.src ? SCRIPT.src : '';
