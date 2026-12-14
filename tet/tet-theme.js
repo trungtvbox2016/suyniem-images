@@ -5,7 +5,8 @@
  */
 (function (root) {
   'use strict';
-  var IMG_BASE = 'https://cdn.jsdelivr.net/gh/trungtvbox2016/suyniem-images@main/theme-tet/';
+  /* v2: anh Tet lay tu GitHub Pages thay jsDelivr */
+  var IMG_BASE = 'https://trungtvbox2016.github.io/suyniem-images/theme-tet/';
   var FILES = ['header-1920x480.jpg', 'sidebar-600x900.jpg', 'divider-600x80.png', 'favicon-512.png',
     'slider-1.jpg', 'slider-2.jpg', 'slider-3.jpg', 'slider-4.jpg'];
   var VARS = { '--sn-header-image': 'header-1920x480.jpg', '--sn-sidebar-image': 'sidebar-600x900.jpg',
@@ -125,7 +126,7 @@
 
   /* --- doi anh theme/ -> theme-tet/ --- */
   var status = {}, orig = {};
-  var re = new RegExp('https?:\\/\\/[^\\s\'"()]*?suyniem-images@[^\\/\'"()\\s]+\\/theme\\/(' +
+  var re = new RegExp('https?:\\/\\/(?:[^\\s\'"()]*?suyniem-images@[^\\/\'"()\\s]+|(?:[^\\s\'"()/]*\\.)?github\\.io\\/suyniem-images|raw\\.githubusercontent\\.com\\/[^\\/\'"()\\s]+\\/suyniem-images\\/[^\\/\'"()\\s]+)\\/theme\\/(' +
     FILES.join('|').replace(/\./g, '\\.') + ')', 'g');
   function conv(v) {
     if (!v) { return v; }
