@@ -1,0 +1,76 @@
+/* tet-theme.css - mau do/vang Tet cho Blog's Suy Niem. Chi co tac dung khi <html> co class "tet-mode"
+   (do tet-theme.js them vao trong cua so 23 thang Chap -> het Mong 3, gio Viet Nam).
+   Anh Tet (header/sidebar/divider/favicon/slider) do tet-theme.js dat qua bien --sn-* , khong nam o day. */
+
+:root.tet-mode {
+  --sn-ivory: #fff6e4;
+  --sn-ivory-deep: #fbe6bd;
+  --sn-card: #fffaf0;
+  --sn-text: #3d2a20;
+  --sn-wood: #8a2a1b;
+  --sn-gold: #d4a017;
+  --sn-gold-soft: rgba(212, 160, 23, 0.5);
+  --sn-burgundy: #b3141b;
+  --sn-footer: #4a0f10;
+  --sn-footer-deep: #350a0b;
+  --sn-muted: #7a4a38;
+
+  --header-borderColor: #e8c46a;
+  --nav-mobileBorder: #e8c46a;
+  --foot-text: #fbe9c6;
+  --foot-textAlt: #f0cf8c;
+  --foot-icon: #f0cf8c;
+  --highlight-bg: #fbe6bd;
+  --highlight-color: #3d2a20;
+  --highlight-blue: #8a2a1b;
+  --dark-link: #f2c94c;
+  --dark-bg: #2a0c0c;
+  --dark-bgAlt: #3a1010;
+  --dark-bgSec: #471616;
+}
+
+/* Banner dau trang: phu do am thay cho phu nau */
+.tet-mode header,
+.tet-mode header.header {
+  background-color: #5a0d10;
+  background-image:
+    linear-gradient(180deg, rgba(90, 8, 10, 0.34) 0%, rgba(70, 6, 8, 0.52) 100%),
+    var(--sn-header-image);
+  border-bottom: 3px solid #d4a017;
+}
+
+.tet-mode .darkMode header,
+.tet-mode.darkMode header,
+.darkMode .tet-mode header,
+.tet-mode .darkMode header.header {
+  background-image:
+    linear-gradient(180deg, rgba(60, 5, 7, 0.5) 0%, rgba(40, 4, 5, 0.66) 100%),
+    var(--sn-header-image);
+}
+
+.tet-mode header .Header .headerInner .headerTitle:before { content: "\2740"; color: #ffd966; }
+.tet-mode header .Header .headerInner .headerTitle { color: #fff3d2; }
+.tet-mode header .headerMenu ul.htmlMenu > li > a:hover,
+.tet-mode header .headerMenu ul.htmlMenu > li > .link:hover { color: #ffd966; }
+
+/* Thanh menu cuon, the bai, tieu de */
+.tet-mode .scrollMenu { background-color: var(--sn-ivory-deep); border-bottom: 2px solid var(--sn-gold); }
+.tet-mode .scrollMenu li > *:after { background: var(--sn-burgundy); }
+.tet-mode .gridMode .blogPosts .hentry,
+.tet-mode .itemPopulars.itemSlide article,
+.tet-mode .itemPopulars.itemSlide .itemBox,
+.tet-mode .sliderDiv {
+  border: 1px solid var(--sn-gold);
+  box-shadow: 0 4px 16px rgba(120, 20, 20, 0.14);
+}
+.tet-mode article.post .postTitle:after { height: 2px; background-color: var(--sn-burgundy); }
+.tet-mode a:hover { color: #8a2a1b; }
+.tet-mode ::selection { background: rgba(212, 160, 23, 0.4); }
+
+/* Chan trang */
+.tet-mode footer { background-color: var(--sn-footer); border-top: 3px solid #d4a017; }
+.tet-mode footer .footerContent .title:before { background-color: #d4a017; }
+.tet-mode footer a:hover, .tet-mode footer .LinkList a:hover, .tet-mode footer .toTop:hover { color: #ffd966; }
+
+/* Che do toi */
+.tet-mode.darkMode a, .tet-mode .darkMode a[href] { color: #f2c94c; }
