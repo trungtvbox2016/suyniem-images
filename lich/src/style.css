@@ -1,7 +1,13 @@
 /* Lịch Công Giáo – Lời Chúa Hằng Ngày · theme Suy Niệm (ngà, gỗ, vàng) */
 #snl-app{--ivory:#f7f2e7;--paper:#fffdf8;--wood:#6b4f3a;--gold:#b08d57;--burg:#7a2e2e;--ink:#3b2f2a;--red:#b3261e;--muted:#7d6b5d;--line:#e4d8c3;
-font-family:'Lora',Georgia,serif;color:var(--ink);max-width:1100px;margin:0 auto;padding:8px 0 24px;box-sizing:border-box;line-height:1.55}
+font-family:'Lora',Georgia,serif;color:var(--ink);max-width:1100px;container-type:inline-size;container-name:snl;margin:0 auto;padding:8px 0 24px;box-sizing:border-box;line-height:1.55}
 #snl-app *,#snl-app *::before,#snl-app *::after{box-sizing:border-box}
+/* Blog theme forces font/colour/line-height on every element of the post body; reset inside the widget (build adds !important) */
+#snl-app *{color:inherit;font-family:inherit;line-height:inherit;text-decoration-color:currentColor;letter-spacing:inherit}
+#snl-app b,#snl-app strong{font-weight:700;font-family:inherit}
+#snl-app p,#snl-app ul,#snl-app h1,#snl-app h2,#snl-app h3,#snl-app h4{margin:0}
+#snl-app h1,#snl-app h2,#snl-app h3,#snl-app h4{font-family:'EB Garamond',Georgia,serif}
+#snl-app button,#snl-app select,#snl-app input{font-family:'Lora',Georgia,serif}
 #snl-app .snl-intro{text-align:center;margin:0 0 18px}
 #snl-app .snl-intro h1{font-family:'EB Garamond',Georgia,serif;color:var(--wood);font-size:2rem;line-height:1.2;margin:0 0 6px;font-weight:600}
 #snl-app .snl-intro p{margin:0 auto;max-width:680px;color:var(--muted);font-size:.98rem}
@@ -105,6 +111,22 @@ font-family:'Lora',Georgia,serif;color:var(--ink);max-width:1100px;margin:0 auto
 #snl-app .snl-foot{margin:18px 0 0;font-size:.78rem;color:var(--muted);text-align:center}
 @media (max-width:900px){#snl-root{grid-template-columns:1fr}#snl-app .snl-info{position:static}}
 @media (max-width:560px){
+#snl-app .snl-cal-wrap,#snl-app .snl-info{padding:10px;border-radius:10px}
+#snl-app .snl-intro h1{font-size:1.55rem}
+#snl-app .snl-grid{gap:3px}
+#snl-app .snl-cell{min-height:56px;padding:3px 3px 8px}
+#snl-app .snl-ct{display:none}
+#snl-app .snl-solar{font-size:1.05rem}
+#snl-app .snl-lunar{font-size:.62rem;top:3px;right:3px}
+#snl-app .snl-cell .snl-star{bottom:7px;right:3px;font-size:.75rem}
+#snl-app .snl-tag{font-size:.55rem;padding:0 2px}
+#snl-app .snl-tag-gt{font-size:0;width:8px;height:8px;border-radius:50%;padding:0}
+#snl-app .snl-month-title{font-size:1.3rem}
+#snl-app .snl-rl{width:7.5em}
+#snl-app .snl-legend{font-size:.76rem}
+}
+@container snl (max-width:880px){#snl-root{grid-template-columns:1fr}#snl-app .snl-info{position:static}}
+@container snl (max-width:560px){
 #snl-app .snl-cal-wrap,#snl-app .snl-info{padding:10px;border-radius:10px}
 #snl-app .snl-intro h1{font-size:1.55rem}
 #snl-app .snl-grid{gap:3px}
