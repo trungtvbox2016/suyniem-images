@@ -6,9 +6,9 @@ background:radial-gradient(ellipse at 50% 18%,var(--lc-bg1) 0,var(--lc-bg2) 100%
 font-family:"Lora","Noto Serif",Georgia,"Times New Roman",serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
 .lc *,.lc *::before,.lc *::after{box-sizing:border-box}
 .lc-mode-tet{--lc-bg1:#7a1a1f;--lc-bg2:#2e080b;--lc-ink:#fbeccb;--lc-muted:#e8cfa0;--lc-gold:#e3b95b;--lc-gold2:#f6dc8e;--lc-accent:#f6dc8e;--lc-panel:#fff6e0;--lc-panel-ink:#3b2410;box-shadow:0 2px 16px rgba(60,10,10,.35),inset 0 0 0 4px rgba(227,185,91,.28)}
-.lc img{display:block;max-width:100%;height:auto;margin:0;padding:0;border:0;box-shadow:none;background:none}
-.lc p{margin:0}
-.lc button{font-family:inherit;font-size:inherit;margin:0;text-transform:none;letter-spacing:normal}
+:where(.lc img){display:block;max-width:100%;height:auto;margin:0;padding:0;border:0;box-shadow:none;background:none}
+:where(.lc p){margin:0}
+:where(.lc button){font-family:inherit;font-size:inherit;margin:0;text-transform:none;letter-spacing:normal}
 .lc-head{position:relative;z-index:2;padding:0 40px}
 .lc-title{margin:0 0 4px;font-family:"EB Garamond","Noto Serif",Georgia,serif;font-weight:600;font-size:clamp(24px,6.4vw,36px);line-height:1.15;color:var(--lc-gold2);letter-spacing:.02em;text-shadow:0 1px 0 rgba(0,0,0,.08)}
 .lc-mode-daily .lc-title{color:var(--lc-accent)}
