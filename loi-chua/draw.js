@@ -165,9 +165,155 @@
     return function () { if (raf) cancelAnimationFrame(raf); };
   }
 
+
+  /* ---------- Khung gi\u1edd H\u00e1i l\u1ed9c T\u1ebft (y\u00eau c\u1ea7u c\u1ee7a anh, 2026-12-14) ----------
+     Ch\u1ec9 m\u1edf t\u1eeb 21:00 (gi\u1edd Vi\u1ec7t Nam, UTC+7) ng\u00e0y cu\u1ed1i n\u0103m c\u0169 (\u0111\u00eam giao th\u1eeba, t\u1ee9c ng\u00e0y tr\u01b0\u1edbc M\u1ed3ng 1)
+     \u0111\u1ebfn h\u1ebft 23:59:59 ng\u00e0y M\u1ed3ng 3 T\u1ebft. T\u00ednh t\u1eeb m\u1ed1c th\u1eddi gian tuy\u1ec7t \u0111\u1ed1i n\u00ean kh\u00f4ng ph\u1ee5 thu\u1ed9c m\u00fai gi\u1edd m\u00e1y.
+     ?lc_now=<ISO c\u00f3 m\u00fai gi\u1edd> ch\u1ec9 \u0111\u1ec3 xem th\u1eed (ch\u1ec9 \u0111\u1ed5i hi\u1ec3n th\u1ecb). */
+/* L\u1ecbch \u00e2m Vi\u1ec7t Nam \u2014 thu\u1eadt to\u00e1n H\u1ed3 Ng\u1ecdc \u0110\u1ee9c, m\u00fai gi\u1edd +7. Ch\u00e9p nguy\u00ean t\u1eeb lich/src/lunar.js (d\u00f9ng \u0111\u1ec3 t\u00ednh ng\u00e0y T\u1ebft). */
+var SNLunar = (function () {
+  'use strict';
+  var TZ = 7, PI = Math.PI;
+  var CAN = ['Gi\u00e1p', '\u1ea4t', 'B\u00ednh', '\u0110inh', 'M\u1eadu', 'K\u1ef7', 'Canh', 'T\u00e2n', 'Nh\u00e2m', 'Qu\u00fd'];
+  var CHI = ['T\u00fd', 'S\u1eedu', 'D\u1ea7n', 'M\u00e3o', 'Th\u00ecn', 'T\u1ef5', 'Ng\u1ecd', 'M\u00f9i', 'Th\u00e2n', 'D\u1eadu', 'Tu\u1ea5t', 'H\u1ee3i'];
+  function INT(d) { return Math.floor(d); }
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function jdFromDate(dd, mm, yy) {
+    var a = INT((14 - mm) / 12), y = yy + 4800 - a, m = mm + 12 * a - 3;
+    var jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+    if (jd < 2299161) jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+    return jd;
+  }
+  function jdToDate(jd) {
+    var a, b, c;
+    if (jd > 2299160) { a = jd + 32044; b = INT((4 * a + 3) / 146097); c = a - INT((b * 146097) / 4); }
+    else { b = 0; c = jd + 32082; }
+    var d = INT((4 * c + 3) / 1461), e = c - INT((1461 * d) / 4), m = INT((5 * e + 2) / 153);
+    return [e - INT((153 * m + 2) / 5) + 1, m + 3 - 12 * INT(m / 10), b * 100 + d - 4800 + INT(m / 10)];
+  }
+  function newMoon(k) {
+    var T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+    var Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+    var M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    var Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    var F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    var C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+    C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+    C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+    C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+    C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+    C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+    C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+    var deltat = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+      : -0.000278 + 0.000265 * T + 0.000262 * T2;
+    return Jd1 + C1 - deltat;
+  }
+  function sunLongitude(jdn) {
+    var T = (jdn - 2451545.0) / 36525, T2 = T * T, dr = PI / 180;
+    var M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    var L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    var DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+    DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+    var L = (L0 + DL) * dr;
+    return L - PI * 2 * INT(L / (PI * 2));
+  }
+  function getSunLongitude(dn) { return INT(sunLongitude(dn - 0.5 - TZ / 24) / PI * 6); }
+  function getNewMoonDay(k) { return INT(newMoon(k) + 0.5 + TZ / 24); }
+  function getLunarMonth11(yy) {
+    var off = jdFromDate(31, 12, yy) - 2415021, k = INT(off / 29.530588853), nm = getNewMoonDay(k);
+    if (getSunLongitude(nm) >= 9) nm = getNewMoonDay(k - 1);
+    return nm;
+  }
+  function getLeapMonthOffset(a11) {
+    var k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5), last, i = 1;
+    var arc = getSunLongitude(getNewMoonDay(k + i));
+    do { last = arc; i++; arc = getSunLongitude(getNewMoonDay(k + i)); } while (arc !== last && i < 14);
+    return i - 1;
+  }
+  var cache = {};
+  function solarToLunarJd(dayNumber) {
+    if (cache[dayNumber]) return cache[dayNumber];
+    var ymd = jdToDate(dayNumber), yy = ymd[2];
+    var k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+    var monthStart = getNewMoonDay(k + 1);
+    if (monthStart > dayNumber) monthStart = getNewMoonDay(k);
+    var a11 = getLunarMonth11(yy), b11 = a11, lunarYear;
+    if (a11 >= monthStart) { lunarYear = yy; a11 = getLunarMonth11(yy - 1); }
+    else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1); }
+    var lunarDay = dayNumber - monthStart + 1, diff = INT((monthStart - a11) / 29), leap = false, lunarMonth = diff + 11;
+    if (b11 - a11 > 365) {
+      var lmd = getLeapMonthOffset(a11);
+      if (diff >= lmd) { lunarMonth = diff + 10; if (diff === lmd) leap = true; }
+    }
+    if (lunarMonth > 12) lunarMonth -= 12;
+    if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+    var nextStart = getNewMoonDay(INT((monthStart - 2415021.076998695) / 29.530588853 + 0.5) + 1);
+    var r = { day: lunarDay, month: lunarMonth, year: lunarYear, leap: leap, monthLength: nextStart - monthStart };
+    cache[dayNumber] = r;
+    return r;
+  }
+  function lunarToSolarJd(lunarDay, lunarMonth, lunarYear, lunarLeap) {
+    var a11, b11;
+    if (lunarMonth < 11) { a11 = getLunarMonth11(lunarYear - 1); b11 = getLunarMonth11(lunarYear); }
+    else { a11 = getLunarMonth11(lunarYear); b11 = getLunarMonth11(lunarYear + 1); }
+    var k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853), off = lunarMonth - 11;
+    if (off < 0) off += 12;
+    if (b11 - a11 > 365) {
+      var leapOff = getLeapMonthOffset(a11), leapMonth = leapOff - 2;
+      if (leapMonth < 0) leapMonth += 12;
+      if (lunarLeap && lunarMonth !== leapMonth) return null;
+      if (lunarLeap || off >= leapOff) off += 1;
+    } else if (lunarLeap) return null;
+    return getNewMoonDay(k + off) + lunarDay - 1;
+  }
+  /** Ng\u00e0y M\u1ed3ng M\u1ed9t T\u1ebft (JD) c\u1ee7a n\u0103m \u00e2m l\u1ecbch c\u00f3 T\u1ebft r\u01a1i v\u00e0o n\u0103m d\u01b0\u01a1ng yy. */
+  function tetJd(yy) { return lunarToSolarJd(1, 1, yy, false); }
+  function canChiYear(ly) { return CAN[mod(ly + 6, 10)] + ' ' + CHI[mod(ly + 8, 12)]; }
+  function canChiMonth(lm, ly) { return CAN[mod(ly * 12 + lm + 3, 10)] + ' ' + CHI[mod(lm + 1, 12)]; }
+  function canChiDay(jd) { return CAN[mod(jd + 9, 10)] + ' ' + CHI[mod(jd + 1, 12)]; }
+  return {
+    jdFromDate: jdFromDate, jdToDate: jdToDate, solarToLunarJd: solarToLunarJd, lunarToSolarJd: lunarToSolarJd,
+    tetJd: tetJd, canChiYear: canChiYear, canChiMonth: canChiMonth, canChiDay: canChiDay
+  };
+})();
+  var VN_OFF = 7 * 3600000, DAY_MS = 86400000;
+  function tetWindow(solarYear) {
+    var jd = SNLunar.tetJd(solarYear), d = SNLunar.jdToDate(jd), g = SNLunar.jdToDate(jd - 1);
+    var m1 = Date.UTC(d[2], d[1] - 1, d[0]) - VN_OFF;          // 00:00 VN ng\u00e0y M\u1ed3ng 1
+    return {
+      year: solarYear, canChi: SNLunar.canChiYear(solarYear),
+      open: m1 - DAY_MS + 21 * 3600000,                          // 21:00 VN \u0111\u00eam giao th\u1eeba
+      close: m1 + 3 * DAY_MS,                                     // 00:00 VN ng\u00e0y M\u1ed3ng 4 (= sau 23:59:59 M\u1ed3ng 3)
+      giaoThua: g[0] + '/' + g[1] + '/' + g[2],
+      tet: d[0] + '/' + d[1] + '/' + d[2]
+    };
+  }
+  function tetStatus(ms) {
+    var y = new Date(ms + VN_OFF).getUTCFullYear();
+    var w = tetWindow(y);
+    if (ms >= w.close) w = tetWindow(y + 1);
+    var open = ms >= w.open && ms < w.close;
+    return { open: open, next: w, now: ms, changeAt: open ? w.close : w.open };
+  }
+  function lcNowParam() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('lc_now');
+      if (q && /(Z|[+-]\d\d:?\d\d)$/.test(q.trim())) { var t = Date.parse(q.trim()); if (!isNaN(t)) return t; }
+    } catch (e) {}
+    return null;
+  }
+  function lcNow() { var t = lcNowParam(); return t === null ? Date.now() : t; }
+  function lcNowForced() { return lcNowParam() !== null; }
+
   /* ---------- \u1ee9ng d\u1ee5ng ---------- */
   function init(host) {
     var modeKey = host.getAttribute('data-mode') === 'daily' ? 'daily' : 'tet';
+    var tetOpen = tetStatus(lcNow()).open;
+    var tetClosed = modeKey === 'tet' && !tetOpen;
+    /* b\u1ea3n h\u1eb1ng ng\u00e0y b\u1ecb \u1ea9n trong nh\u1eefng ng\u00e0y T\u1ebft (y\u00eau c\u1ea7u c\u1ee7a anh, 2026-12-14) */
+    var dailyPaused = modeKey === 'daily' && tetOpen;
+    var blocked = tetClosed || dailyPaused;
     var M = MODES[modeKey];
     var W = WORDS[modeKey];
     var SK = 'lcDraw.v1.' + modeKey;
@@ -423,6 +569,7 @@
       return entries[i];
     }
     function requestDraw() {
+      if (blocked) return;
       if (busy || !entries.length) return;
       Sound.unlock();
       var rec = loadRec();
@@ -434,6 +581,7 @@
       doDraw();
     }
     function doDraw() {
+      if (blocked) return;
       if (busy) return; busy = true; remind.hidden = true;
       var wasOpen = state === 'open';
       state = 'busy';
@@ -469,7 +617,7 @@
       }).catch(function () { busy = false; if (state === 'busy') state = wasOpen ? 'open' : 'idle'; });
     }
 
-    back.addEventListener('click', function () { if (state === 'idle') requestDraw(); });
+    back.addEventListener('click', function () { if (blocked) return; if (state === 'idle') requestDraw(); });
     bDraw.addEventListener('click', requestDraw);
     bAgain.addEventListener('click', requestDraw);
     rMore.addEventListener('click', doDraw);
@@ -494,6 +642,80 @@
     front.addEventListener('pointercancel', function () { sx = null; });
     window.addEventListener('beforeprint', function () { if (cur && state === 'open') buildSheet(); });
 
+    /* ---------- b\u1ea3n T\u1ebft ngo\u00e0i khung gi\u1edd: ch\u1ec9 hi\u1ec7n l\u1eddi b\u00e1o + n\u00fat sang trang h\u1eb1ng ng\u00e0y ---------- */
+    function showTetClosed() {
+      var st = tetStatus(lcNow()), w = st.next;
+      state = 'closed';
+      root.classList.add('lc-closed');
+      root.classList.remove('lc-idle');
+      back.disabled = true; back.tabIndex = -1;
+      back.setAttribute('aria-disabled', 'true');
+      back.setAttribute('aria-label', 'L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m ch\u01b0a m\u1edf');
+      note.hidden = true;
+      root.querySelector('.lc-sub').hidden = true;
+      acts.hidden = true; link.hidden = true; remind.hidden = true; info.hidden = true; parts.hidden = true;
+      var box = el('div', 'lc-closed-box');
+      box.setAttribute('role', 'status');
+      box.appendChild(el('p', 'lc-closed-title')).textContent = 'L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m hi\u1ec7n ch\u01b0a m\u1edf';
+      var msg = el('p', 'lc-closed-msg');
+      msg.appendChild(document.createTextNode('L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m s\u1ebd m\u1edf t\u1eeb '));
+      msg.appendChild(el('strong')).textContent = '21 gi\u1edd \u0111\u00eam giao th\u1eeba T\u1ebft ' + w.canChi;
+      msg.appendChild(document.createTextNode(' (ng\u00e0y ' + w.giaoThua + ') \u0111\u1ebfn h\u1ebft m\u00f9ng 3 T\u1ebft.'));
+      box.appendChild(msg);
+      box.appendChild(el('p', 'lc-closed-sub')).textContent = 'Trong l\u00fac ch\u1edd \u0111\u1ee3i, b\u1ea1n c\u00f3 th\u1ec3 nh\u1eadn m\u1ed9t L\u1eddi Ch\u00faa cho h\u00f4m nay.';
+      if (otherUrl) {
+        var cb = el('a', 'lc-btn lc-closed-btn'); cb.href = otherUrl;
+        cb.textContent = otherLabel || 'Nh\u1eadn L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y \u2192';
+        box.appendChild(cb);
+      }
+      root.insertBefore(box, note);
+      if (otherUrl) {
+        var links = root.querySelectorAll('.lc-link a');
+        for (var li = 0; li < links.length; li++) if (links[li].getAttribute('href') === otherUrl) links[li].parentNode.hidden = true;
+      }
+      if (petals) startPetals(petals, root);
+      /* t\u1ef1 chuy\u1ec3n tr\u1ea1ng th\u00e1i khi t\u1edbi gi\u1edd m\u1edf / gi\u1edd \u0111\u00f3ng (kh\u00f4ng \u00e1p d\u1ee5ng khi xem th\u1eed b\u1eb1ng ?lc_now) */
+      if (!lcNowForced()) {
+        var delay = st.changeAt - Date.now();
+        if (delay > 0 && delay < 2147483000) setTimeout(function () { try { window.location.reload(); } catch (e) {} }, delay + 1500);
+      }
+    }
+    function showDailyPaused() {
+      var st = tetStatus(lcNow());
+      state = 'paused';
+      root.classList.add('lc-closed', 'lc-paused');
+      root.classList.remove('lc-idle');
+      back.disabled = true; back.tabIndex = -1;
+      back.setAttribute('aria-disabled', 'true');
+      back.setAttribute('aria-label', 'Trong nh\u1eefng ng\u00e0y T\u1ebft, m\u1eddi b\u1ea1n h\u00e1i L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m');
+      note.hidden = true;
+      root.querySelector('.lc-sub').hidden = true;
+      acts.hidden = true; link.hidden = true; remind.hidden = true; info.hidden = true; parts.hidden = true;
+      var tetUrl = host.getAttribute('data-tet-url') || otherUrl || '/p/loc-thanh-dau-nam.html';
+      var tetLabel = host.getAttribute('data-tet-label') || 'H\u00e1i L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m \u2192';
+      var box = el('div', 'lc-closed-box lc-paused-box');
+      box.setAttribute('role', 'status');
+      box.appendChild(el('p', 'lc-closed-msg')).textContent = 'Trong nh\u1eefng ng\u00e0y T\u1ebft, m\u1eddi b\u1ea1n h\u00e1i L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m.';
+      var cb = el('a', 'lc-btn lc-closed-btn'); cb.href = tetUrl; cb.textContent = tetLabel;
+      box.appendChild(cb);
+      root.insertBefore(box, note);
+      var links = root.querySelectorAll('.lc-link a');
+      for (var li = 0; li < links.length; li++) links[li].parentNode.hidden = true;
+      if (!lcNowForced()) {
+        var delay = st.changeAt - Date.now();
+        if (delay > 0 && delay < 2147483000) setTimeout(function () { try { window.location.reload(); } catch (e) {} }, delay + 1500);
+      }
+    }
+    if (modeKey === 'tet' && tetOpen && otherUrl) {
+      /* trong ng\u00e0y T\u1ebft: \u1ea9n li\u00ean k\u1ebft sang trang h\u1eb1ng ng\u00e0y */
+      var tl = root.querySelectorAll('.lc-link a');
+      for (var ti = 0; ti < tl.length; ti++) if (tl[ti].getAttribute('href') === otherUrl) tl[ti].parentNode.hidden = true;
+    }
+    if (tetClosed) {
+      showTetClosed();
+    } else if (dailyPaused) {
+      showDailyPaused();
+    } else {
     /* ---------- t\u1ea3i d\u1eef li\u1ec7u ---------- */
     note.textContent = '\u0110ang chu\u1ea9n b\u1ecb\u2026';
     bDraw.disabled = true;
@@ -516,15 +738,21 @@
         }
       }
       if (petals) startPetals(petals, root);
+      /* b\u1ea3n T\u1ebft \u0111ang m\u1edf: t\u1ef1 t\u1ea3i l\u1ea1i khi h\u1ebft khung gi\u1edd (kh\u00f4ng \u00e1p d\u1ee5ng khi xem th\u1eed b\u1eb1ng ?lc_now) */
+      if (!lcNowForced()) {
+        var dly = tetStatus(lcNow()).changeAt - Date.now();
+        if (dly > 0 && dly < 2147483000) setTimeout(function () { try { window.location.reload(); } catch (e) {} }, dly + 1500);
+      }
     }).catch(function () {
       note.textContent = '';
       var e = el('p', 'lc-err'); e.setAttribute('role', 'alert');
       e.textContent = 'Ch\u01b0a t\u1ea3i \u0111\u01b0\u1ee3c d\u1eef li\u1ec7u. B\u1ea1n vui l\u00f2ng t\u1ea3i l\u1ea1i trang sau \u00edt ph\u00fat.';
       root.appendChild(e);
     });
+    }
     /* cho ki\u1ec3m th\u1eed */
     host.__lcRoot = root;
-    host.__lc = { ready: function () { return entries.length; }, draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
+    host.__lc = { paused: function () { return dailyPaused; }, closed: function () { return tetClosed; }, ready: function () { return entries.length; }, draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
   }
 
   function boot() {
@@ -532,4 +760,5 @@
     for (var i = 0; i < hosts.length; i++) { if (!hosts[i].__lcInit) { hosts[i].__lcInit = true; init(hosts[i]); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  try { window.__lcTet = { status: tetStatus, window: tetWindow, now: lcNow }; } catch (e) {}
 })();

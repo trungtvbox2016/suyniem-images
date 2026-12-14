@@ -114,3 +114,14 @@ html.lc-has-card .lc-print-sheet{display:block!important;position:static!importa
 .lc-p-date{margin:3vw 0 0;font-size:calc(var(--lc-k,5)*.66vw);color:#555}
 .lc-p-site{margin:.6vw 0 0;font-size:calc(var(--lc-k,5)*.56vw);color:#8a8a8a;letter-spacing:.06em}
 }
+/* ---------- Ban Tet ngoai khung gio (21h dem giao thua -> het mung 3) ---------- */
+.lc-closed .lc-back{cursor:default}
+.lc-closed .lc-back:hover{box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 0 1px rgba(176,141,87,.6)}
+.lc-closed-box{position:relative;z-index:2;max-width:30em;margin:14px auto 0;padding:16px 16px 18px;border-radius:12px;border:1px solid var(--lc-gold);background:var(--lc-panel);color:var(--lc-panel-ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lc-closed-title{margin:0 0 8px;font-family:"EB Garamond","Noto Serif",Georgia,serif;font-weight:600;font-size:21px;color:#7a1f1f}
+.lc-closed-msg{margin:0;font-size:17px;line-height:1.55;color:#3b2410}
+.lc-closed-msg strong{font-weight:600;color:#7a1f1f}
+.lc-closed-sub{margin:8px 0 0;font-size:15px;font-style:italic;color:#5a4a3c}
+.lc .lc-closed-btn{display:inline-block;margin-top:14px;text-decoration:none;line-height:1.3}
+.lc .lc-closed-btn:hover{filter:brightness(1.06);text-decoration:none}
+.lc-paused-box .lc-closed-msg{font-size:19px;font-family:"EB Garamond","Noto Serif",Georgia,serif;font-weight:600;color:#7a1f1f}
