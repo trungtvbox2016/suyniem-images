@@ -1,4 +1,4 @@
-/* R\u00fat L\u1eddi Ch\u00faa - Blog's Suy Ni\u1ec7m. Kh\u00f4ng ch\u1ee9a b\u00ed m\u1eadt. B\u1ea3n ph\u00e1t h\u00e0nh \u0111\u01b0\u1ee3c build.py chuy\u1ec3n non-ASCII th\u00e0nh \uXXXX. */
+/* Loi Chua - Blog's Suy Ni\u1ec7m. Kh\u00f4ng ch\u1ee9a b\u00ed m\u1eadt. B\u1ea3n ph\u00e1t h\u00e0nh \u0111\u01b0\u1ee3c build.py chuy\u1ec3n non-ASCII th\u00e0nh \uXXXX. */
 (function () {
   'use strict';
   var SCRIPT = document.currentScript;
@@ -16,17 +16,35 @@
   var MODES = {
     tet: {
       title: 'L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m',
-      sub: '\u0110\u1ea7u n\u0103m, xin Ch\u00faa ban cho b\u1ea1n m\u1ed9t L\u1eddi l\u00e0m l\u1ed9c. H\u00e3y l\u1eb7ng l\u1ea1i m\u1ed9t ch\u00fat, r\u1ed3i ch\u1ea1m v\u00e0o th\u1ebb \u0111\u1ec3 r\u00fat.',
+      sub: '\u0110\u1ea7u n\u0103m, xin Ch\u00faa ban cho b\u1ea1n m\u1ed9t L\u1eddi l\u00e0m l\u1ed9c. H\u00e3y l\u1eb7ng l\u1ea1i m\u1ed9t ch\u00fat, r\u1ed3i ch\u1ea1m v\u00e0o th\u1ebb \u0111\u1ec3 h\u00e1i l\u1ed9c.',
       period: 'year',
-      remind: 'B\u1ea1n \u0111\u00e3 nh\u1eadn L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m r\u1ed3i. R\u00fat m\u1ed9t l\u1ea7n, t\u00f9y h\u1ec9 t\u00f9y t\u00e2m \u2014 nh\u01b0ng n\u1ebfu l\u00f2ng mu\u1ed1n, b\u1ea1n v\u1eabn c\u00f3 th\u1ec3 r\u00fat th\u00eam.',
+      remind: 'B\u1ea1n \u0111\u00e3 nh\u1eadn L\u1ed9c Th\u00e1nh \u0111\u1ea7u n\u0103m r\u1ed3i. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 n\u00ean h\u00e1i l\u1ed9c m\u1ed9t l\u1ea7n th\u00f4i, nh\u01b0ng n\u1ebfu l\u00f2ng mu\u1ed1n, b\u1ea1n v\u1eabn c\u00f3 th\u1ec3 h\u00e1i th\u00eam.',
       kicker: 'L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m'
     },
     daily: {
       title: 'L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y',
-      sub: 'M\u1ed7i ng\u00e0y m\u1ed9t L\u1eddi Ch\u00faa \u0111\u1ec3 suy ni\u1ec7m. H\u00e3y l\u1eb7ng l\u1ea1i m\u1ed9t ch\u00fat, r\u1ed3i ch\u1ea1m v\u00e0o th\u1ebb \u0111\u1ec3 r\u00fat.',
+      sub: 'M\u1ed7i ng\u00e0y m\u1ed9t L\u1eddi Ch\u00faa \u0111\u1ec3 suy ni\u1ec7m. H\u00e3y l\u1eb7ng l\u1ea1i m\u1ed9t ch\u00fat, r\u1ed3i ch\u1ea1m v\u00e0o th\u1ebb \u0111\u1ec3 nh\u1eadn L\u1eddi Ch\u00faa.',
       period: 'day',
-      remind: 'H\u00f4m nay b\u1ea1n \u0111\u00e3 r\u00fat m\u1ed9t th\u1ebb r\u1ed3i. R\u00fat m\u1ed9t l\u1ea7n, t\u00f9y h\u1ec9 t\u00f9y t\u00e2m \u2014 nh\u01b0ng n\u1ebfu l\u00f2ng mu\u1ed1n, b\u1ea1n v\u1eabn c\u00f3 th\u1ec3 r\u00fat th\u00eam.',
+      remind: 'H\u00f4m nay b\u1ea1n \u0111\u00e3 nh\u1eadn L\u1eddi Ch\u00faa r\u1ed3i. M\u1ed7i ng\u01b0\u1eddi ch\u1ec9 n\u00ean nh\u1eadn m\u1ed9t l\u1ea7n th\u00f4i, nh\u01b0ng n\u1ebfu l\u00f2ng mu\u1ed1n, b\u1ea1n v\u1eabn c\u00f3 th\u1ec3 nh\u1eadn th\u00eam.',
       kicker: 'L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y'
+    }
+  };
+
+  /* Ch\u1eef theo t\u1eebng b\u1ea3n: b\u1ea3n T\u1ebft d\u00f9ng "h\u00e1i l\u1ed9c" (y\u00eau c\u1ea7u c\u1ee7a anh, 2026-12-14), b\u1ea3n h\u1eb1ng ng\u00e0y d\u00f9ng "nh\u1eadn L\u1eddi Ch\u00faa". */
+  var WORDS = {
+    tet: {
+      draw: 'H\u00e1i l\u1ed9c', again: 'H\u00e1i l\u1ed9c kh\u00e1c', more: 'H\u00e1i th\u00eam m\u1ed9t l\u1ed9c', keep: 'Gi\u1eef l\u1ed9c \u0111\u00e3 h\u00e1i',
+      backAria: 'Ch\u1ea1m \u0111\u1ec3 h\u00e1i l\u1ed9c ', hint: 'Ch\u1ea1m v\u00e0o th\u1ebb ho\u1eb7c nh\u1ea5n \u201CH\u00e1i l\u1ed9c\u201D.',
+      foot: 'H\u00e1i l\u1ed9c m\u1ed9t l\u1ea7n, t\u00f9y h\u1ec9 t\u00f9y t\u00e2m. L\u1ed9c b\u1ea1n \u0111\u00e3 h\u00e1i \u0111\u01b0\u1ee3c l\u01b0u ngay tr\u00ean thi\u1ebft b\u1ecb n\u00e0y.',
+      date: 'H\u00e1i l\u1ed9c ng\u00e0y ', review: 'Xem l\u1ea1i l\u1ed9c \u0111\u00e3 h\u00e1i ng\u00e0y ', done: 'B\u1ea1n \u0111\u00e3 h\u00e1i \u0111\u01b0\u1ee3c l\u1ed9c ',
+      printAria: 'In l\u1ed9c ho\u1eb7c l\u01b0u th\u00e0nh PDF'
+    },
+    daily: {
+      draw: 'Nh\u1eadn L\u1eddi Ch\u00faa h\u00f4m nay', again: 'Nh\u1eadn L\u1eddi Ch\u00faa kh\u00e1c', more: 'Nh\u1eadn th\u00eam L\u1eddi Ch\u00faa', keep: 'Gi\u1eef L\u1eddi Ch\u00faa \u0111\u00e3 nh\u1eadn',
+      backAria: 'Ch\u1ea1m \u0111\u1ec3 nh\u1eadn L\u1eddi Ch\u00faa ', hint: 'Ch\u1ea1m v\u00e0o th\u1ebb ho\u1eb7c nh\u1ea5n \u201CNh\u1eadn L\u1eddi Ch\u00faa h\u00f4m nay\u201D.',
+      foot: 'Nh\u1eadn m\u1ed9t l\u1ea7n, t\u00f9y h\u1ec9 t\u00f9y t\u00e2m. L\u1eddi Ch\u00faa b\u1ea1n \u0111\u00e3 nh\u1eadn \u0111\u01b0\u1ee3c l\u01b0u ngay tr\u00ean thi\u1ebft b\u1ecb n\u00e0y.',
+      date: 'Nh\u1eadn ng\u00e0y ', review: 'Xem l\u1ea1i L\u1eddi Ch\u00faa \u0111\u00e3 nh\u1eadn ng\u00e0y ', done: 'B\u1ea1n \u0111\u00e3 nh\u1eadn L\u1eddi Ch\u00faa ',
+      printAria: 'In ho\u1eb7c l\u01b0u th\u00e0nh PDF'
     }
   };
 
@@ -151,6 +169,7 @@
   function init(host) {
     var modeKey = host.getAttribute('data-mode') === 'daily' ? 'daily' : 'tet';
     var M = MODES[modeKey];
+    var W = WORDS[modeKey];
     var SK = 'lcDraw.v1.' + modeKey;
     var otherUrl = host.getAttribute('data-other-url') || '';
     var otherLabel = host.getAttribute('data-other-label') || '';
@@ -221,8 +240,8 @@
     var card = el('div', 'lc-card');
     var back = el('button', 'lc-face lc-back');
     back.type = 'button';
-    back.setAttribute('aria-label', 'Ch\u1ea1m \u0111\u1ec3 r\u00fat th\u1ebb ' + M.title);
-    var backImg = el('img'); backImg.alt = 'M\u1eb7t sau th\u1ebb ' + M.title; backImg.decoding = 'async';
+    back.setAttribute('aria-label', W.backAria + M.title);
+    var backImg = el('img'); backImg.alt = 'M\u1eb7t sau ' + M.title; backImg.decoding = 'async';
     back.appendChild(backImg);
     var front = el('div', 'lc-face lc-front');
     var frontImg = el('img'); frontImg.alt = ''; frontImg.decoding = 'async';
@@ -245,8 +264,8 @@
     var remind = el('div', 'lc-remind'); remind.hidden = true; remind.setAttribute('role', 'alert');
     remind.appendChild(el('p')).textContent = M.remind;
     var rAct = el('div', 'lc-actions');
-    var rMore = el('button', 'lc-btn', 'R\u00fat th\u00eam m\u1ed9t th\u1ebb'); rMore.type = 'button';
-    var rKeep = el('button', 'lc-btn lc-btn-ghost', 'Gi\u1eef th\u1ebb \u0111\u00e3 r\u00fat'); rKeep.type = 'button';
+    var rMore = el('button', 'lc-btn', W.more); rMore.type = 'button';
+    var rKeep = el('button', 'lc-btn lc-btn-ghost', W.keep); rKeep.type = 'button';
     rAct.appendChild(rMore); rAct.appendChild(rKeep); remind.appendChild(rAct);
     root.appendChild(remind);
 
@@ -258,10 +277,10 @@
     root.appendChild(live);
 
     var acts = el('div', 'lc-actions');
-    var bDraw = el('button', 'lc-btn', 'R\u00fat th\u1ebb'); bDraw.type = 'button';
-    var bAgain = el('button', 'lc-btn lc-btn-ghost', 'R\u00fat th\u1ebb kh\u00e1c'); bAgain.type = 'button'; bAgain.hidden = true;
+    var bDraw = el('button', 'lc-btn', W.draw); bDraw.type = 'button';
+    var bAgain = el('button', 'lc-btn lc-btn-ghost', W.again); bAgain.type = 'button'; bAgain.hidden = true;
     var bPrint = el('button', 'lc-btn', 'In / PDF'); bPrint.type = 'button'; bPrint.hidden = true;
-    bPrint.setAttribute('aria-label', 'In th\u1ebb ho\u1eb7c l\u01b0u th\u00e0nh PDF');
+    bPrint.setAttribute('aria-label', W.printAria);
     acts.appendChild(bDraw); acts.appendChild(bAgain); acts.appendChild(bPrint);
     root.appendChild(acts);
 
@@ -270,10 +289,10 @@
     link.appendChild(bReview);
     root.appendChild(link);
     if (otherUrl) {
-      var ol = el('p', 'lc-link'); var a = el('a'); a.href = otherUrl; a.textContent = otherLabel || (modeKey === 'tet' ? 'R\u00fat L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y' : 'R\u00fat L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m');
+      var ol = el('p', 'lc-link'); var a = el('a'); a.href = otherUrl; a.textContent = otherLabel || (modeKey === 'tet' ? 'Nh\u1eadn L\u1eddi Ch\u00faa H\u1eb1ng Ng\u00e0y' : 'H\u00e1i L\u1ed9c Th\u00e1nh \u0110\u1ea7u N\u0103m');
       ol.appendChild(a); root.appendChild(ol);
     }
-    root.appendChild(el('p', 'lc-foot')).textContent = 'R\u00fat m\u1ed9t l\u1ea7n, t\u00f9y h\u1ec9 t\u00f9y t\u00e2m. Th\u1ebb b\u1ea1n r\u00fat \u0111\u01b0\u1ee3c l\u01b0u ngay tr\u00ean thi\u1ebft b\u1ecb n\u00e0y.';
+    root.appendChild(el('p', 'lc-foot')).textContent = W.foot;
 
     /* in \u1ea5n: t\u1edd in l\u00e0 con tr\u1ef1c ti\u1ebfp c\u1ee7a <body> \u0111\u1ec3 CSS in ch\u1ec9 gi\u1eef l\u1ea1i t\u1edd n\u00e0y */
     var sheet = document.querySelector('.lc-print-sheet[data-mode="' + modeKey + '"]');
@@ -324,7 +343,7 @@
     }
     function renderInfo(announce) {
       var p = cur.entry.parts[cur.part];
-      iDate.textContent = 'R\u00fat ng\u00e0y ' + viDate(cur.date);
+      iDate.textContent = W.date + viDate(cur.date);
       iVerse.innerHTML = '';
       p.lines.forEach(function (ln) { iVerse.appendChild(el('p')).textContent = ln; });
       iRef.textContent = p.ref;
@@ -336,7 +355,7 @@
       prev.disabled = cur.part === 0; next.disabled = cur.part === n - 1;
       frontImg.alt = p.ref + ': ' + p.lines.join(' ');
       buildSheet();
-      if (announce) live.textContent = 'B\u1ea1n \u0111\u00e3 r\u00fat th\u1ebb ' + p.ref + '. ' + p.lines.join(' ') + (n > 1 ? ' Th\u1ebb c\u00f3 ' + n + ' ph\u1ea7n.' : '');
+      if (announce) live.textContent = W.done + p.ref + '. ' + p.lines.join(' ') + (n > 1 ? ' C\u00f3 ' + n + ' ph\u1ea7n.' : '');
     }
     function buildSheet() {
       var L = 0;
@@ -351,7 +370,7 @@
         part.appendChild(v); part.appendChild(el('div', 'lc-p-ref')).textContent = p.ref;
         frame.appendChild(part);
       });
-      frame.appendChild(el('div', 'lc-p-date')).textContent = 'R\u00fat ng\u00e0y ' + viDate(cur.date);
+      frame.appendChild(el('div', 'lc-p-date')).textContent = W.date + viDate(cur.date);
       frame.appendChild(el('div', 'lc-p-site')).textContent = 'Blog\u2019s Suy Ni\u1ec7m \u00B7 blogsuyniem.blogspot.com';
       sheet.appendChild(frame);
       var k = Math.sqrt(62 / (Math.max(L, 60) * 0.0105));
@@ -385,7 +404,7 @@
       back.removeAttribute('aria-disabled'); back.tabIndex = 0; back.removeAttribute('aria-hidden');
       document.documentElement.classList.remove('lc-has-card');
       info.hidden = true; parts.hidden = true; bAgain.hidden = true; bPrint.hidden = true; bDraw.hidden = false; remind.hidden = true;
-      note.textContent = 'Ch\u1ea1m v\u00e0o th\u1ebb ho\u1eb7c nh\u1ea5n \u201CR\u00fat th\u1ebb\u201D.';
+      note.textContent = W.hint;
     }
     function openRestored(rec, dateFromRec) {
       var e = byId[rec.id];
@@ -397,7 +416,7 @@
       return true;
     }
 
-    /* ---------- r\u00fat th\u1ebb ---------- */
+    /* ---------- hanh dong chinh ---------- */
     function pick() {
       var n = entries.length, i = randInt(n), tries = 0;
       while (cur && entries[i].id === cur.entry.id && n > 1 && tries++ < 10) i = randInt(n);
@@ -476,7 +495,7 @@
     window.addEventListener('beforeprint', function () { if (cur && state === 'open') buildSheet(); });
 
     /* ---------- t\u1ea3i d\u1eef li\u1ec7u ---------- */
-    note.textContent = '\u0110ang chu\u1ea9n b\u1ecb th\u1ebb\u2026';
+    note.textContent = '\u0110ang chu\u1ea9n b\u1ecb\u2026';
     bDraw.disabled = true;
     fetch(ROOT_URL + 'data.json?v=' + VER).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -492,7 +511,7 @@
         showBack();
         if (rec && byId[rec.id]) {
           link.hidden = false;
-          bReview.textContent = 'Xem l\u1ea1i th\u1ebb \u0111\u00e3 r\u00fat ng\u00e0y ' + viDate(rec.date);
+          bReview.textContent = W.review + viDate(rec.date);
           bReview.onclick = function () { openRestored(rec); };
         }
       }
@@ -500,7 +519,7 @@
     }).catch(function () {
       note.textContent = '';
       var e = el('p', 'lc-err'); e.setAttribute('role', 'alert');
-      e.textContent = 'Ch\u01b0a t\u1ea3i \u0111\u01b0\u1ee3c b\u1ed9 th\u1ebb. B\u1ea1n vui l\u00f2ng t\u1ea3i l\u1ea1i trang sau \u00edt ph\u00fat.';
+      e.textContent = 'Ch\u01b0a t\u1ea3i \u0111\u01b0\u1ee3c d\u1eef li\u1ec7u. B\u1ea1n vui l\u00f2ng t\u1ea3i l\u1ea1i trang sau \u00edt ph\u00fat.';
       root.appendChild(e);
     });
     /* cho ki\u1ec3m th\u1eed */

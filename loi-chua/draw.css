@@ -60,6 +60,12 @@ font-family:"Lora","Noto Serif",Georgia,"Times New Roman",serif;font-size:16px;l
 .lc-remind{position:relative;z-index:3;max-width:30em;margin:14px auto 0;padding:14px 14px 16px;border-radius:12px;border:1px solid var(--lc-gold);background:var(--lc-panel);color:var(--lc-panel-ink);box-shadow:0 4px 14px rgba(0,0,0,.25);animation:lc-pop .3s ease-out}
 .lc-remind p{margin:0 0 10px;font-size:16px}
 .lc-remind .lc-actions{margin-top:6px}
+/* Nut phu trong hop nhac ("Giu loc da hai" / "Giu the da rut"): chu do sam tren nen kem, vien 2px, tuong phan >= 4.5:1 */
+.lc .lc-remind .lc-btn.lc-btn-ghost,.lc-mode-tet .lc-remind .lc-btn.lc-btn-ghost,.lc-mode-daily .lc-remind .lc-btn.lc-btn-ghost{background:#fffaf0;color:#7a1f1f;border:2px solid #7a1f1f;box-shadow:none;filter:none}
+.lc .lc-remind .lc-btn.lc-btn-ghost:hover{background:#f6e7cf;color:#5e1414;border-color:#5e1414}
+.lc .lc-remind .lc-btn.lc-btn-ghost:active{background:#efdcbc}
+.lc .lc-remind .lc-btn.lc-btn-ghost:disabled{opacity:.6;color:#7a1f1f;border-color:#7a1f1f}
+.lc .lc-remind .lc-btn.lc-btn-ghost:focus-visible{outline:3px solid #7a1f1f;outline-offset:3px}
 .lc-parts{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0}
 .lc-pbtn{min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--lc-gold);background:rgba(255,250,240,.14);color:var(--lc-ink);font-size:22px;line-height:1;cursor:pointer}
 .lc-mode-daily .lc-pbtn{background:rgba(255,250,240,.85)}
