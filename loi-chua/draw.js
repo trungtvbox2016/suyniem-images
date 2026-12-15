@@ -458,7 +458,7 @@ var SNLunar = (function () {
         setTimeout(fin, 5000);
       });
     }
-    setImg(backImg, modeKey === 'tet' ? 'back-v2' : 'back'); /* lc-v5: mat sau Tet moi, chim bo cau Chua Thanh Than */
+    setImg(backImg, modeKey === 'tet' ? 'back-v3' : 'back'); /* lc-v5: mat sau Tet moi, chim bo cau Chua Thanh Than */
 
     /* ---------- l\u01b0u tr\u1eef ---------- */
     function loadRec() {
