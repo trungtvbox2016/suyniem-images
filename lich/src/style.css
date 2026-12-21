@@ -142,3 +142,50 @@ font-family:'Lora',Georgia,serif;color:var(--ink);max-width:1100px;container-typ
 #snl-app .snl-rl{width:7.5em}
 #snl-app .snl-legend{font-size:.76rem}
 }
+/* Nút In / Lưu PDF (trong thanh hành động của thẻ ngày) */
+#snl-app .snl-print-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--ivory);color:var(--burg);border:1px solid var(--gold);white-space:nowrap;line-height:1.3}
+#snl-app .snl-print-btn:hover,#snl-app .snl-print-btn:focus-visible{background:var(--burg);border-color:var(--burg);color:#fff}
+#snl-app .snl-print-btn .snl-print-ico{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#snl-app .snl-print-btn .snl-print-ico circle{fill:currentColor;stroke:none}
+@media (max-width:560px){#snl-app .snl-print-btn{padding:7px 14px;font-size:.92rem}}
+@container snl (max-width:560px){#snl-app .snl-print-btn{padding:7px 14px;font-size:.92rem}}
+/* ===== Bản in / Lưu PDF (A4) ===== */
+@page{size:A4;margin:10mm 12mm 10mm}
+@media print{
+html,body,body.darkMode{background:#fff;color:#222}
+body:has(#snl-app) header,body:has(#snl-app) nav,body:has(#snl-app) footer,body:has(#snl-app) aside,
+body:has(#snl-app) .scrollMenu,body:has(#snl-app) .headerMenu,body:has(#snl-app) .slider,body:has(#snl-app) #headerTags,
+body:has(#snl-app) .sidebar,body:has(#snl-app) .blogSidebar,body:has(#snl-app) .breadcrumbs,body:has(#snl-app) .postTitle,
+body:has(#snl-app) #comments,body:has(#snl-app) .comments,body:has(#snl-app) .comment-thread,body:has(#snl-app) #comment-holder,
+body:has(#snl-app) .postShare,body:has(#snl-app) .postRelated,body:has(#snl-app) .relatedPosts,body:has(#snl-app) .blogPager,
+body:has(#snl-app) .postLabels,body:has(#snl-app) .postFooter,body:has(#snl-app) .postAd,body:has(#snl-app) .toTop,
+body:has(#snl-app) .fullClose,body:has(#snl-app) .offcanvas,body:has(#snl-app) #offdropMenu1{display:none}
+body:has(#snl-app) .mainWrapper,body:has(#snl-app) .blogContent,body:has(#snl-app) .mainbar,body:has(#snl-app) .blogPosts,
+body:has(#snl-app) .post,body:has(#snl-app) .postInner,body:has(#snl-app) .postEntry,body:has(#snl-app) .postBody{display:block;width:100%;max-width:none;margin:0;padding:0;background:#fff;border:0;box-shadow:none;float:none}
+#snl-app{max-width:none;width:100%;margin:0;padding:0;background:#fff;color:#222;font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#snl-app::before{content:"Blog's Suy Niệm \2014  blogsuyniem.blogspot.com";display:block;text-align:center;font-family:'EB Garamond',Georgia,serif;font-size:10pt;letter-spacing:.06em;color:#6b4f3a;border-bottom:1.5pt solid #b08d57;padding:0 0 5px;margin:0 0 10px}
+#snl-app .snl-intro{margin:0 0 10px}
+#snl-app .snl-intro h1{font-size:19pt;color:#5a3f2c}
+#snl-root{display:block}
+#snl-app .snl-navbtn,#snl-app .snl-jump,#snl-app .snl-print-btn,#snl-app .snl-actions .snl-read,#snl-app .snl-blog{display:none}
+#snl-app .snl-cal-wrap,#snl-app .snl-info{background:#fff;border:1px solid #c9b99c;border-radius:6px;box-shadow:none;padding:8px 12px;position:static}
+#snl-app .snl-cal-wrap{break-inside:avoid;page-break-inside:avoid;margin:0 0 12px}
+#snl-app .snl-info{break-inside:avoid;page-break-inside:avoid}
+#snl-app .snl-cell{min-height:40px;background:#fff;border-color:#d8cbb2;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+#snl-app .snl-cell.is-empty{border-color:transparent}
+#snl-app .snl-cell.is-sel{outline:2px solid #6b4f3a}
+#snl-app .snl-ct{display:-webkit-box;font-size:6.8pt}
+#snl-app .snl-lunarbox,#snl-app .snl-cycle,#snl-app .snl-tetbox,#snl-app .snl-mass,#snl-app .snl-gospel,#snl-app .snl-notes,#snl-app .snl-refs li,#snl-app .snl-season,#snl-app .snl-actions{break-inside:avoid;page-break-inside:avoid}
+#snl-app .snl-readings{break-inside:auto}
+#snl-app .snl-h,#snl-app .snl-title,#snl-app .snl-date{break-after:avoid;page-break-after:avoid}
+#snl-app .snl-lunarbox{background:#faf6ec;border:1px solid #e0d2b8;border-left:3pt solid #7a2e2e}
+#snl-app .snl-lunar-big{white-space:nowrap;font-size:12pt}
+#snl-app .snl-cycle{background:#f3ead8;color:#3b2f2a;border:1px solid #b08d57}
+#snl-app .snl-cycle-k,#snl-app .snl-cycle-n{color:#5a4a3c;opacity:1}
+#snl-app .snl-cycle-v{color:#7a2e2e}
+#snl-app .snl-mass,#snl-app .snl-gospel,#snl-app .snl-notes{background:#fff}
+#snl-app .snl-gospel{background:#faf3e3}
+#snl-app .snl-alt summary{display:none}
+#snl-app .snl-foot,#snl-app .snl-small,#snl-app .snl-actions{display:none}
+#snl-app a{color:inherit;text-decoration:none}
+}

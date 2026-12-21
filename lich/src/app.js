@@ -146,7 +146,9 @@
     if (r.optionalReadings) H.push('<details class="snl-alt"><summary>Bài đọc riêng: ' + esc(r.optionalReadings.name) + '</summary>' + refsHtml(r.optionalReadings.r) + '</details>');
     if (r.tetOptions && r.tetOptions.length) H.push(r.tetOptions.map(function (x) { return '<details class="snl-alt"><summary>Mồng Một – ' + esc(x.mass || 'Mẫu khác') + '</summary>' + refsHtml(x) + '</details>'; }).join(''));
     var lk = readLink(r);
-    H.push('<div class="snl-actions"><a class="snl-btn snl-read" href="' + lk.href + '" target="_blank" rel="noopener">Đọc Lời Chúa</a><span class="snl-src">Nguồn: ' + esc(lk.src) + '</span></div>');
+    H.push('<div class="snl-actions"><a class="snl-btn snl-read" href="' + lk.href + '" target="_blank" rel="noopener">Đọc Lời Chúa</a>' +
+      '<button type="button" class="snl-btn snl-print-btn" title="In hoặc lưu thành file PDF" aria-label="In hoặc lưu thành file PDF">' + PRINT_ICON + '<span>In / Lưu PDF</span></button>' +
+      '<span class="snl-src">Nguồn: ' + esc(lk.src) + '</span></div>');
     H.push('<p class="snl-small">Chỉ ghi đoạn Kinh Thánh theo Sách Bài Đọc Việt ngữ; bản văn đầy đủ xin đọc tại nguồn chính thức.</p></div>');
     H.push('<div class="snl-blog" id="snl-blog"></div>');
     info.innerHTML = H.join('');
@@ -154,6 +156,20 @@
     try { history.replaceState(null, '', '#' + key(r.y, r.m, r.d)); } catch (e) { }
     if (scroll && window.innerWidth < 900 && info.scrollIntoView) info.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  /* Nút In / Lưu PDF: mở hộp thoại in của trình duyệt (có thể chọn "Lưu dưới dạng PDF") */
+  var PRINT_ICON = '<svg class="snl-print-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 8V3.5h10V8"/><path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6.5" rx="1"/><circle cx="17.5" cy="12" r=".6"/></svg>';
+  info.addEventListener('click', function (e) {
+    var t = e.target; while (t && t !== info && !(t.classList && t.classList.contains('snl-print-btn'))) t = t.parentNode;
+    if (t && t !== info) { try { window.print(); } catch (x) { } }
+  });
+  /* Khi in: mở sẵn các mục bài đọc đang gấp (details), in xong trả lại như cũ */
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    openedForPrint = [];
+    var ds = root.querySelectorAll('details.snl-alt'); for (var i = 0; i < ds.length; i++) if (!ds[i].open) { ds[i].open = true; openedForPrint.push(ds[i]); }
+  });
+  window.addEventListener('afterprint', function () { openedForPrint.forEach(function (d) { d.open = false; }); openedForPrint = []; });
 
   /* Bài suy niệm trên blog (nhãn suy-niem-Loi-Chua) đăng trong ngày, nếu có */
   var jsonpN = 0;
