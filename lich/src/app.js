@@ -116,7 +116,7 @@
     var s = state.sel, r = E.day(s.y, s.m, s.d), H = [];
     var L = r.lunar;
     H.push('<p class="snl-date">' + esc(r.thu) + ', ngày ' + r.d + ' tháng ' + r.m + ' năm ' + r.y + '</p>');
-    H.push('<div class="snl-lunarbox"><span class="snl-lunar-big">Âm lịch: ngày ' + L.day + ' tháng ' + L.month + (L.leap ? ' (nhuận)' : '') + '</span><span class="snl-lunar-sub">Năm ' + esc(L.canChiYear) + ' · tháng ' + esc(L.canChiMonth) + ' · ngày ' + esc(L.canChiDay) + '</span></div>');
+    H.push('<div class="snl-lunarbox"><span class="snl-lunar-big">Âm lịch: ngày ' + L.day + ' tháng ' + L.month + (L.leap ? ' nhuận' : '') + ' năm ' + esc(L.canChiYear) + '</span></div>');
     H.push('<div class="snl-cycle"><span class="snl-cycle-k">Năm phụng vụ</span><span class="snl-cycle-v">' + esc(r.cycleLabel) + '</span><span class="snl-cycle-n">Chúa Nhật: Năm ' + r.sundayCycle + ' · Ngày thường: ' + (r.weekdayCycle === 'I' ? 'Năm lẻ (I)' : 'Năm chẵn (II)') + '</span></div>');
     H.push('<p class="snl-season"><span class="snl-colorchip" style="background:' + COLOR_CSS[r.color] + '"></span>' + esc(r.season) + (r.week ? ' · Tuần ' + r.week : '') + ' · Màu lễ phục: <b>' + esc(r.colorName) + '</b></p>');
     if (r.tet) {
