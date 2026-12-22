@@ -346,3 +346,16 @@ body.darkMode #snl-app .snl-rv{color:#1e1610}
 body.darkMode #snl-app .snl-refs li{border-bottom-color:#eee3d0}
 body.darkMode #snl-app .snl-lg-solemn{background:#fff6f4;color:#b3261e}
 }
+
+/* BB-24: chữ thông tin (tên lễ / thứ) trong ô lịch đậm màu, tương phản cao để dễ đọc */
+#snl-app .snl-cell .snl-ct{color:#33251b}
+#snl-app .snl-cell.is-feast .snl-ct{color:#3a2416;font-weight:700}
+#snl-app .snl-cell.is-solemn .snl-ct{color:#a3201a;font-weight:700}
+body.darkMode #snl-app .snl-cell .snl-ct{color:#e8dfd1}
+body.darkMode #snl-app .snl-cell.is-feast .snl-ct{color:#f3e2b8;font-weight:700}
+body.darkMode #snl-app .snl-cell.is-solemn .snl-ct{color:#ff9a90;font-weight:700}
+@media print{
+#snl-app .snl-cell .snl-ct,body.darkMode #snl-app .snl-cell .snl-ct{color:#33251b}
+#snl-app .snl-cell.is-feast .snl-ct,body.darkMode #snl-app .snl-cell.is-feast .snl-ct{color:#3a2416;font-weight:700}
+#snl-app .snl-cell.is-solemn .snl-ct,body.darkMode #snl-app .snl-cell.is-solemn .snl-ct{color:#a3201a;font-weight:700}
+}

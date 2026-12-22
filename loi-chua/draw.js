@@ -499,25 +499,29 @@ var SNLunar = (function () {
       buildSheet();
       if (announce) live.textContent = W.done + p.ref + '. ' + p.lines.join(' ') + (n > 1 ? ' C\u00f3 ' + n + ' ph\u1ea7n.' : '');
     }
+    /* BB-24: to in la anh the minh hoa dang hien tren man hinh (khung vom vang, Thanh Tam, cau Loi Chua, trich dan, goi y), dung ban goc 1080x1620 cho net khi in */
+    var hiCache = {};
+    function hiImg(name) {
+      var hi = hiCache[name];
+      if (!hi) {
+        hi = hiCache[name] = new Image();
+        hi.decoding = 'async';
+        hi.onload = function () { if (cur && state === 'open' && cur.entry.parts[cur.part].img === name) buildSheet(); };
+        hi.src = ROOT_URL + modeKey + '/' + name + '.jpg';
+      }
+      return hi;
+    }
     function buildSheet() {
-      var L = 0;
+      if (!cur) return;
+      var p = cur.entry.parts[cur.part], name = p.img;
+      var hi = hiImg(name);
       sheet.innerHTML = '';
-      var frame = el('div', 'lc-p-frame');
-      frame.appendChild(el('div', 'lc-p-kicker')).textContent = M.kicker;
-      frame.appendChild(el('div', 'lc-p-cross', '\u271D'));
-      cur.entry.parts.forEach(function (p) {
-        var part = el('div', 'lc-p-part'), v = el('div', 'lc-p-verse');
-        p.lines.forEach(function (ln) { L += ln.length; v.appendChild(el('p')).textContent = ln; });
-        L += 60;
-        part.appendChild(v); part.appendChild(el('div', 'lc-p-ref')).textContent = p.ref;
-        frame.appendChild(part);
-      });
-      frame.appendChild(el('div', 'lc-p-date')).textContent = W.date + viDate(cur.date);
-      frame.appendChild(el('div', 'lc-p-site')).textContent = 'Blog\u2019s Suy Ni\u1ec7m \u00B7 blogsuyniem.blogspot.com';
-      sheet.appendChild(frame);
-      var k = Math.sqrt(62 / (Math.max(L, 60) * 0.0105));
-      k = Math.max(3.4, Math.min(6.6, k));
-      sheet.style.setProperty('--lc-k', k.toFixed(2));
+      var img = el('img', 'lc-p-card');
+      img.alt = p.ref + ': ' + p.lines.join(' ');
+      img.decoding = 'sync';
+      if (hi.complete && hi.naturalWidth > 0) img.src = hi.src;
+      else { img.src = frontImg.currentSrc || frontImg.src || images(name, 'jpg'); }
+      sheet.appendChild(img);
     }
     function setPart(i, animate) {
       var n = cur.entry.parts.length;
