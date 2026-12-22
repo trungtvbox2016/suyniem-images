@@ -125,3 +125,9 @@ html.lc-has-card .lc-print-sheet{display:block!important;position:static!importa
 .lc .lc-closed-btn{display:inline-block;margin-top:14px;text-decoration:none;line-height:1.3}
 .lc .lc-closed-btn:hover{filter:brightness(1.06);text-decoration:none}
 .lc-paused-box .lc-closed-msg{font-size:19px;font-family:"EB Garamond","Noto Serif",Georgia,serif;font-weight:600;color:#7a1f1f}
+/* BB-24: in the Loi Chua chi 1 trang, chi in the. Theme (BB-21) co luat in "body:not(:has(#snl-app)) .mainWrapper{display:block!important}"; :has(#snl-app) tinh la 1 ID nen thang luat an "html.lc-has-card body>*:not(.lc-print-sheet)", lam giao dien web in o trang 1 va the in o trang 2. Nang do uu tien bang :has(#lc-draw). */
+@media print{
+html.lc-has-card:has(#lc-draw) body>*:not(.lc-print-sheet){display:none!important}
+html.lc-has-card:has(#lc-draw),html.lc-has-card:has(#lc-draw) body{background:#fff!important;color:#222!important}
+html.lc-has-card:has(#lc-draw) body>.lc-print-sheet{display:block!important;background:#fff!important}
+}
