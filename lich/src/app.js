@@ -3,6 +3,8 @@
   'use strict';
   var root = document.getElementById('snl-root');
   if (!root || typeof SNLich === 'undefined') return;
+  /* Tiêu đề trong khung lịch chỉ ghi "Lịch Công Giáo" (bỏ " – Lời Chúa Hằng Ngày") */
+  try { var introH = document.querySelector('#snl-app .snl-intro h1'); if (introH && /Lịch Công Giáo\s*[–—-]\s*Lời Chúa Hằng Ngày/.test(introH.textContent)) introH.textContent = 'Lịch Công Giáo'; } catch (x) { }
   var E = SNLich;
   var THANG = ['Tháng Một', 'Tháng Hai', 'Tháng Ba', 'Tháng Tư', 'Tháng Năm', 'Tháng Sáu', 'Tháng Bảy', 'Tháng Tám', 'Tháng Chín', 'Tháng Mười', 'Tháng Mười Một', 'Tháng Mười Hai'];
   var DOWS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
@@ -39,6 +41,7 @@
   var bGo = el('button', 'snl-btn snl-btn-ghost', 'Xem'); bGo.type = 'button';
   var bToday = el('button', 'snl-btn', 'Hôm nay'); bToday.type = 'button';
   [selM, inY, bGo, bToday].forEach(function (x) { jump.appendChild(x); });
+  var errY = el('p', 'snl-year-err', 'Vui lòng nhập năm từ 1900 đến 2199'); errY.setAttribute('role', 'alert'); errY.hidden = true;
   var grid = el('div', 'snl-grid'); grid.setAttribute('role', 'grid');
   var legend = el('ul', 'snl-legend',
     '<li><span class="snl-lg snl-lg-today"></span>Hôm nay</li>' +
@@ -46,7 +49,7 @@
     '<li><span class="snl-lg snl-lg-feast"></span>Lễ kính</li>' +
     '<li><span class="snl-lg snl-lg-tet">Tết</span>Thánh lễ Tết</li>' +
     '<li><span class="snl-dot" style="background:#6a3d8f"></span><span class="snl-dot" style="background:#2f7d4f"></span><span class="snl-dot" style="background:#f4efe2"></span><span class="snl-dot" style="background:#b3261e"></span>Màu lễ phục</li>');
-  wrap.appendChild(nav); wrap.appendChild(jump); wrap.appendChild(grid); wrap.appendChild(legend);
+  wrap.appendChild(nav); wrap.appendChild(jump); wrap.appendChild(errY); wrap.appendChild(grid); wrap.appendChild(legend);
   var info = el('div', 'snl-info'); info.setAttribute('aria-live', 'polite');
   root.appendChild(wrap); root.appendChild(info);
 
@@ -64,7 +67,7 @@
     pLunar.textContent = 'Âm lịch: ' + (l1.month === l2.month && l1.year === l2.year ? 'tháng ' + l1.month + (l1.leap ? ' nhuận' : '') : 'tháng ' + l1.month + (l1.leap ? ' nhuận' : '') + ' – ' + l2.month + (l2.leap ? ' nhuận' : '')) + ' năm ' + l2.canChiYear;
     var cyc = {}; days.forEach(function (r) { cyc[r.cycleLabel] = 1; });
     pCycle.textContent = 'Năm phụng vụ: ' + Object.keys(cyc).join(' → ');
-    selM.value = m; inY.value = y;
+    selM.value = m; inY.value = y; clearYearErr();
     grid.innerHTML = '';
     DOWS.forEach(function (d, i) { grid.appendChild(el('div', 'snl-dow' + (i === 0 ? ' is-sun' : ''), d)); });
     var first = days[0].dow;
@@ -206,11 +209,30 @@
   }
   bPrev.addEventListener('click', function () { go(state.y, state.m - 1); });
   bNext.addEventListener('click', function () { go(state.y, state.m + 1); });
-  selM.addEventListener('change', function () { go(state.y, +selM.value); });
-  function goYear() { var v = parseInt(inY.value, 10); if (v >= MIN_Y && v <= MAX_Y) go(v, +selM.value); else inY.value = state.y; }
+  /* Ô năm: chỉ nhận năm 1900–2199; sai thì báo ngay dưới thanh chọn, không lặng lẽ trả về năm cũ */
+  function clearYearErr() { if (errY) errY.hidden = true; inY.removeAttribute('aria-invalid'); inY.classList.remove('is-invalid'); }
+  function showYearErr() { errY.hidden = false; inY.setAttribute('aria-invalid', 'true'); inY.classList.add('is-invalid'); }
+  function readYear() { var t = String(inY.value || '').trim(); if (!/^\d{4}$/.test(t)) return null; var v = parseInt(t, 10); return (v >= MIN_Y && v <= MAX_Y) ? v : null; }
+  /* Đổi tháng: giữ năm hợp lệ đang gõ trong ô năm (renderMonth sẽ ghi lại ô năm nên lưu/khôi phục chữ đang gõ nếu năm chưa hợp lệ) */
+  selM.addEventListener('change', function () {
+    var typed = inY.value, v = readYear(), m = +selM.value;
+    if (v !== null) { go(v, m); return; }
+    var hadErr = !errY.hidden;
+    go(state.y, m);
+    if (String(typed).trim() !== '' || hadErr) { inY.value = typed; if (hadErr || String(typed).trim() !== '') showYearErr(); }
+  });
+  function goYear() {
+    var v = readYear();
+    if (v === null) { showYearErr(); try { inY.focus(); inY.select(); } catch (x) { } return; }
+    clearYearErr();
+    var m = +selM.value || state.m;
+    if (v === state.y && m === state.m) { renderMonth(); return; } /* đang xem đúng tháng/năm này: vẫn vẽ lại cho thấy nút có phản hồi */
+    go(v, m);
+  }
   bGo.addEventListener('click', goYear);
-  inY.addEventListener('keydown', function (e) { if (e.key === 'Enter') goYear(); });
-  bToday.addEventListener('click', function () { T = todayVN(); state.sel = { y: T.y, m: T.m, d: T.d }; go(T.y, T.m); renderInfo(true); });
+  inY.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); goYear(); } });
+  inY.addEventListener('input', function () { if (readYear() !== null) clearYearErr(); });
+  bToday.addEventListener('click', function () { T = todayVN(); state.sel = { y: T.y, m: T.m, d: T.d }; go(T.y, T.m); renderMonth(); renderInfo(true); });
 
   renderMonth(); renderInfo(false);
 })();

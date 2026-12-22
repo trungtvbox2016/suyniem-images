@@ -149,6 +149,86 @@ font-family:'Lora',Georgia,serif;color:var(--ink);max-width:1100px;container-typ
 #snl-app .snl-print-btn .snl-print-ico circle{fill:currentColor;stroke:none}
 @media (max-width:560px){#snl-app .snl-print-btn{padding:7px 14px;font-size:.92rem}}
 @container snl (max-width:560px){#snl-app .snl-print-btn{padding:7px 14px;font-size:.92rem}}
+/* ===== BB-23 / Lịch: PC rộng hơn, nút đồng bộ, số dương to – số âm nhỏ, chữ lễ gọn ===== */
+/* PC: khung bài tĩnh chỉ rộng 640px (article.post .postInner max-width:40rem); nới lịch ra hai bên tới 960px, vẫn giữ lịch và thẻ ngày xếp dọc */
+@media screen and (min-width:901px){
+#snl-app{width:min(960px,calc(100vw - 64px));max-width:none;margin-left:calc((100% - min(960px,calc(100vw - 64px)))/2);margin-right:calc((100% - min(960px,calc(100vw - 64px)))/2)}
+#snl-root{grid-template-columns:minmax(0,1fr)}
+#snl-app .snl-info{position:static}
+}
+/* Thanh chọn tháng/năm + 4 nút: cùng cao 38px, bo 8px, một hàng ngang */
+#snl-app .snl-jump{align-items:center;gap:8px}
+#snl-app .snl-input,#snl-app .snl-jump select,#snl-app .snl-year{height:38px;min-height:38px;max-height:38px;line-height:1.2;font-size:14.5px;padding:0 12px;border:1px solid #d9c9ab;border-radius:8px;background:#fffdf8;color:var(--ink);box-sizing:border-box;vertical-align:middle;margin:0}
+#snl-app .snl-year{width:84px;padding:0 8px;text-align:center}
+#snl-app .snl-year.is-invalid{border-color:#b3261e;box-shadow:0 0 0 2px rgba(179,38,30,.15)}
+#snl-app .snl-btn,#snl-app .snl-btn-ghost,#snl-app .snl-read,#snl-app .snl-print-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-height:38px;max-height:38px;padding:0 16px;border-radius:8px;border:1px solid #c4a472;background:#faf4e8;color:#6b2323;font-family:'Lora',Georgia,serif;font-size:14.5px;font-weight:600;line-height:1;box-sizing:border-box;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:0 1px 2px rgba(60,38,18,.08);color:#6b2323;transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;vertical-align:middle;margin:0}
+#snl-app .snl-btn:hover,#snl-app .snl-btn-ghost:hover,#snl-app .snl-read:hover,#snl-app .snl-print-btn:hover,#snl-app .snl-btn:active,#snl-app .snl-read:active,#snl-app .snl-print-btn:active{background:#7a2e2e;border-color:#7a2e2e;color:#fffdf8;box-shadow:0 2px 6px rgba(122,46,46,.22);transform:translateY(-1px)}
+#snl-app .snl-btn:focus-visible,#snl-app .snl-read:focus-visible,#snl-app .snl-print-btn:focus-visible,#snl-app .snl-input:focus-visible,#snl-app .snl-navbtn:focus-visible{outline:2px solid #b08d57;outline-offset:2px}
+#snl-app .snl-read:hover,#snl-app .snl-btn:hover{color:#fffdf8}
+#snl-app .snl-print-btn .snl-print-ico{width:16px;height:16px}
+#snl-app .snl-actions{align-items:center}
+#snl-app .snl-year-err{margin:0 0 10px;text-align:center;color:#b3261e;font-size:13.5px;font-weight:600;line-height:1.4}
+#snl-app .snl-year-err[hidden]{display:none}
+#snl-app button.snl-btn,#snl-app .snl-jump button.snl-btn{color:#6b2323}
+#snl-app button.snl-btn:hover,#snl-app .snl-jump button.snl-btn:hover,#snl-app button.snl-btn:active,#snl-app button.snl-btn:focus-visible{color:#fffdf8}
+/* Số ngày dương to, đậm; số ngày âm nhỏ, nhạt */
+#snl-app .snl-solar{font-size:22px;font-weight:700;line-height:1.1;color:#2f2520}
+#snl-app .snl-cell.is-sun .snl-solar{color:var(--red)}
+#snl-app .snl-lunar{font-size:11px;font-weight:400;color:#8c7d6d;line-height:1.2;top:6px;right:6px}
+#snl-app .snl-cell.is-today .snl-solar{width:28px;height:28px;font-size:18px;font-weight:700;background:var(--gold);color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin:-2px 0 0 -2px}
+/* Chữ tên lễ trong ô ngày nhỏ hơn một chút, gọn */
+#snl-app .snl-ct{font-size:11px;line-height:1.3;margin-top:4px}
+@container snl (max-width:560px){
+#snl-app .snl-solar{font-size:18px}
+#snl-app .snl-lunar{font-size:9.5px;top:3px;right:3px}
+#snl-app .snl-cell.is-today .snl-solar{width:24px;height:24px;font-size:15px}
+#snl-app .snl-ct{font-size:9.5px;line-height:1.3}
+#snl-app .snl-btn,#snl-app .snl-btn-ghost,#snl-app .snl-read,#snl-app .snl-print-btn{padding:0 14px;font-size:14px}
+}
+@media (max-width:560px){
+#snl-app .snl-solar{font-size:18px}
+#snl-app .snl-lunar{font-size:9.5px;top:3px;right:3px}
+#snl-app .snl-cell.is-today .snl-solar{width:24px;height:24px;font-size:15px}
+#snl-app .snl-ct{font-size:9.5px;line-height:1.3}
+}
+/* Chế độ tối */
+body.darkMode #snl-app{color:#e8dfd2}
+body.darkMode #snl-app .snl-cal-wrap,body.darkMode #snl-app .snl-info{background:#26201c;border-color:#4a3d31;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+body.darkMode #snl-app .snl-intro h1,body.darkMode #snl-app .snl-month-title,body.darkMode #snl-app .snl-date,body.darkMode #snl-app .snl-h,body.darkMode #snl-app .snl-dow{color:#e6c98f}
+body.darkMode #snl-app .snl-cell{background:#2e2722;border-color:#4a3d31;color:#e8dfd2}
+body.darkMode #snl-app .snl-cell.is-empty{background:transparent;border-color:transparent}
+body.darkMode #snl-app .snl-solar{color:#f3ebdf}
+body.darkMode #snl-app .snl-cell.is-sun .snl-solar,body.darkMode #snl-app .snl-dow.is-sun{color:#ff8a80}
+body.darkMode #snl-app .snl-lunar{color:#b3a28f}
+body.darkMode #snl-app .snl-ct,body.darkMode #snl-app .snl-muted,body.darkMode #snl-app .snl-legend,body.darkMode #snl-app .snl-month-cycle,body.darkMode #snl-app .snl-src,body.darkMode #snl-app .snl-small,body.darkMode #snl-app .snl-foot,body.darkMode #snl-app .snl-rl,body.darkMode #snl-app .snl-rank{color:#bdae9c}
+body.darkMode #snl-app .snl-cell.is-solemn{background:#3a2322;border-color:#d9534f}
+body.darkMode #snl-app .snl-cell.is-solemn .snl-ct,body.darkMode #snl-app .snl-title.is-solemn,body.darkMode #snl-app .snl-rank.is-solemn,body.darkMode #snl-app .snl-red{color:#ff8a80}
+body.darkMode #snl-app .snl-cell.is-feast .snl-ct{color:#e6c98f}
+body.darkMode #snl-app .snl-cell.is-tet{background:linear-gradient(160deg,#4a2a1c,#3a2218);border-color:#d4572a}
+body.darkMode #snl-app .snl-cell.is-tet .snl-ct{color:#ffb38a}
+body.darkMode #snl-app .snl-cell.is-giaothua{background:#3a3122;border-color:#b08d57}
+body.darkMode #snl-app .snl-cell.is-sel{outline-color:#e6c98f}
+body.darkMode #snl-app .snl-cell.is-today .snl-solar{color:#fff}
+body.darkMode #snl-app .snl-title{color:#f3ebdf}
+body.darkMode #snl-app .snl-navbtn{background:#332b25;color:#e6c98f;border-color:#b08d57}
+body.darkMode #snl-app .snl-navbtn:hover{background:#b08d57;color:#1e1916}
+body.darkMode #snl-app .snl-input,body.darkMode #snl-app .snl-jump select,body.darkMode #snl-app .snl-year{background:#2e2722;color:#f3ebdf;border-color:#5a4a3a}
+body.darkMode #snl-app .snl-btn,body.darkMode #snl-app .snl-btn-ghost,body.darkMode #snl-app .snl-read,body.darkMode #snl-app .snl-print-btn{background:#332b25;border-color:#a8895a;color:#f0d9a8;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+body.darkMode #snl-app .snl-btn:hover,body.darkMode #snl-app .snl-btn-ghost:hover,body.darkMode #snl-app .snl-read:hover,body.darkMode #snl-app .snl-print-btn:hover{background:#8e3a3a;border-color:#8e3a3a;color:#fffdf8}
+body.darkMode #snl-app .snl-lunarbox{background:#332b25}
+body.darkMode #snl-app .snl-lunar-big{color:#f0b8a8}
+body.darkMode #snl-app .snl-month-lunar{color:#f0b8a8}
+body.darkMode #snl-app .snl-notes,body.darkMode #snl-app .snl-mass{background:#2e2722;border-color:#4a3d31}
+body.darkMode #snl-app .snl-gospel{background:#3a3122}
+body.darkMode #snl-app .snl-gv{color:#f0b8a8}
+body.darkMode #snl-app .snl-refs li{border-bottom-color:#4a3d31}
+body.darkMode #snl-app .snl-bloglink{color:#e6c98f}
+body.darkMode #snl-app .snl-bloglink.is-post{background:#332b25}
+body.darkMode #snl-app .snl-year-err{color:#ff8a80}
+body.darkMode #snl-app .snl-gl{color:#e6c98f}
+body.darkMode #snl-app .snl-star{color:#ff8a80}
+body.darkMode #snl-app .snl-lg-solemn{background:#3a2322;color:#ff8a80}
+
 /* ===== Bản in / Lưu PDF (A4) ===== */
 @page{size:A4;margin:10mm 12mm 10mm}
 @media print{
