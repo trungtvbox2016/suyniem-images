@@ -307,6 +307,95 @@ var SNLunar = (function () {
   function lcNowForced() { return lcNowParam() !== null; }
 
   /* ---------- \u1ee9ng d\u1ee5ng ---------- */
+
+  /* ---------- BB-28: Ten Thanh / Ho ten + Y cau nguyen Duc Thanh Cha ----------
+     Y cau nguyen: 2026 theo hdgmvietnam.com (nguon popesprayer.va); 2027 theo ban PDF tieng Viet chinh thuc
+     https://www.popesprayer.va/wp-content/uploads/2026/03/VI-POPE-LEO-XIV-PRAYER-INTENTIONS-2027.pdf */
+  var INTENTIONS = {
+    2026: [
+      { t: "Cho vi\u1ec7c c\u1ea7u nguy\u1ec7n v\u1edbi L\u1eddi Ch\u00faa.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 vi\u1ec7c c\u1ea7u nguy\u1ec7n v\u1edbi L\u1eddi Ch\u00faa tr\u1edf th\u00e0nh ngu\u1ed3n d\u01b0\u1ee1ng nu\u00f4i \u0111\u1eddi s\u1ed1ng v\u00e0 ngu\u1ed3n hy v\u1ecdng trong c\u00e1c c\u1ed9ng \u0111o\u00e0n, gi\u00fap ch\u00fang ta x\u00e2y d\u1ef1ng m\u1ed9t Gi\u00e1o h\u1ed9i huynh \u0111\u1ec7 v\u00e0 loan b\u00e1o Tin M\u1eebng h\u01a1n." },
+      { t: "Cho tr\u1ebb em m\u1eafc b\u1ec7nh nan y.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n cho nh\u1eefng tr\u1ebb em \u0111ang ch\u1ecbu \u0111\u1ef1ng b\u1ec7nh nan y v\u00e0 gia \u0111\u00ecnh c\u00e1c em nh\u1eadn \u0111\u01b0\u1ee3c s\u1ef1 ch\u0103m s\u00f3c y t\u1ebf v\u00e0 s\u1ef1 h\u1ed7 tr\u1ee3 c\u1ea7n thi\u1ebft, kh\u00f4ng bao gi\u1edd \u0111\u00e1nh m\u1ea5t ngh\u1ecb l\u1ef1c v\u00e0 hy v\u1ecdng." },
+      { t: "Cho vi\u1ec7c gi\u1ea3i tr\u1eeb v\u0169 kh\u00ed v\u00e0 h\u00f2a b\u00ecnh.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 c\u00e1c qu\u1ed1c gia h\u01b0\u1edbng t\u1edbi vi\u1ec7c gi\u1ea3i tr\u1eeb v\u0169 kh\u00ed m\u1ed9t c\u00e1ch hi\u1ec7u qu\u1ea3, \u0111\u1eb7c bi\u1ec7t l\u00e0 gi\u1ea3i tr\u1eeb v\u0169 kh\u00ed h\u1ea1t nh\u00e2n, v\u00e0 \u0111\u1ec3 c\u00e1c nh\u00e0 l\u00e3nh \u0111\u1ea1o th\u1ebf gi\u1edbi ch\u1ecdn con \u0111\u01b0\u1eddng \u0111\u1ed1i tho\u1ea1i v\u00e0 ngo\u1ea1i giao thay v\u00ec b\u1ea1o l\u1ef1c." },
+      { t: "Cho c\u00e1c linh m\u1ee5c \u0111ang kh\u1ee7ng ho\u1ea3ng.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n cho c\u00e1c linh m\u1ee5c \u0111ang tr\u1ea3i qua nh\u1eefng kho\u1ea3nh kh\u1eafc kh\u1ee7ng ho\u1ea3ng trong \u01a1n g\u1ecdi, \u0111\u1ec3 h\u1ecd t\u00ecm \u0111\u01b0\u1ee3c s\u1ef1 \u0111\u1ed3ng h\u00e0nh c\u1ea7n thi\u1ebft v\u00e0 \u0111\u1ec3 c\u1ed9ng \u0111o\u00e0n n\u00e2ng \u0111\u1ee1 h\u1ecd b\u1eb1ng s\u1ef1 th\u1ea5u hi\u1ec3u v\u00e0 l\u1eddi c\u1ea7u nguy\u1ec7n." },
+      { t: "\u0110\u1ec3 m\u1ecdi ng\u01b0\u1eddi \u0111\u1ec1u c\u00f3 l\u01b0\u01a1ng th\u1ef1c.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 t\u1ea5t c\u1ea3 m\u1ecdi ng\u01b0\u1eddi, t\u1eeb nh\u1eefng nh\u00e0 s\u1ea3n xu\u1ea5t l\u1edbn \u0111\u1ebfn nh\u1eefng ng\u01b0\u1eddi ti\u00eau d\u00f9ng nh\u1ecf, cam k\u1ebft tr\u00e1nh l\u00e3ng ph\u00ed th\u1ef1c ph\u1ea9m v\u00e0 \u0111\u1ea3m b\u1ea3o r\u1eb1ng m\u1ecdi ng\u01b0\u1eddi \u0111\u1ec1u c\u00f3 th\u1ec3 ti\u1ebfp c\u1eadn v\u1edbi th\u1ef1c ph\u1ea9m ch\u1ea5t l\u01b0\u1ee3ng." },
+      { t: "Cho c\u00e1c gi\u00e1 tr\u1ecb trong th\u1ec3 thao.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 th\u1ec3 thao tr\u1edf th\u00e0nh c\u00f4ng c\u1ee5 c\u1ee7a h\u00f2a b\u00ecnh, g\u1eb7p g\u1ee1 v\u00e0 \u0111\u1ed1i tho\u1ea1i gi\u1eefa c\u00e1c n\u1ec1n v\u0103n h\u00f3a v\u00e0 qu\u1ed1c gia, \u0111\u1ed3ng th\u1eddi th\u00fac \u0111\u1ea9y c\u00e1c gi\u00e1 tr\u1ecb nh\u01b0 t\u00f4n tr\u1ecdng, li\u00ean \u0111\u1edbi v\u00e0 ph\u00e1t tri\u1ec3n con ng\u01b0\u1eddi." },
+      { t: "Cho vi\u1ec7c t\u00f4n tr\u1ecdng s\u1ef1 s\u1ed1ng con ng\u01b0\u1eddi.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 s\u1ef1 s\u1ed1ng con ng\u01b0\u1eddi \u0111\u01b0\u1ee3c t\u00f4n tr\u1ecdng v\u00e0 b\u1ea3o v\u1ec7 trong m\u1ecdi giai \u0111o\u1ea1n, v\u00e0 \u0111\u1ec3 nh\u1eadn bi\u1ebft s\u1ef1 s\u1ed1ng l\u00e0 m\u1ed9t m\u00f3n qu\u00e0 t\u1eeb Thi\u00ean Ch\u00faa." },
+      { t: "Cho vi\u1ec7c loan b\u00e1o Tin M\u1eebng t\u1ea1i ph\u1ed1 th\u1ecb.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 t\u1ea1i c\u00e1c th\u00e0nh ph\u1ed1 l\u1edbn, n\u01a1i th\u01b0\u1eddng b\u1ecb bao tr\u00f9m b\u1edfi s\u1ef1 v\u00f4 danh v\u00e0 c\u00f4 \u0111\u01a1n, ch\u00fang ta t\u00ecm ra nh\u1eefng c\u00e1ch th\u1ee9c m\u1edbi \u0111\u1ec3 loan b\u00e1o Tin M\u1eebng, kh\u00e1m ph\u00e1 nh\u1eefng con \u0111\u01b0\u1eddng s\u00e1ng t\u1ea1o \u0111\u1ec3 x\u00e2y d\u1ef1ng c\u1ed9ng \u0111o\u00e0n." },
+      { t: "Cho vi\u1ec7c ch\u0103m s\u00f3c ngu\u1ed3n n\u01b0\u1edbc.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 c\u00f3 m\u1ed9t s\u1ef1 qu\u1ea3n l\u00fd ngu\u1ed3n n\u01b0\u1edbc c\u00f4ng b\u1eb1ng v\u00e0 b\u1ec1n v\u1eefng, v\u00ec \u0111\u00e2y l\u00e0 m\u1ed9t t\u00e0i nguy\u00ean thi\u1ebft y\u1ebfu, \u0111\u1ec3 m\u1ecdi ng\u01b0\u1eddi \u0111\u1ec1u c\u00f3 quy\u1ec1n ti\u1ebfp c\u1eadn b\u00ecnh \u0111\u1eb3ng v\u1edbi ngu\u1ed3n n\u01b0\u1edbc s\u1ea1ch." },
+      { t: "Cho m\u1ee5c v\u1ee5 s\u1ee9c kh\u1ecfe tinh th\u1ea7n.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 m\u1ee5c v\u1ee5 s\u1ee9c kh\u1ecfe tinh th\u1ea7n \u0111\u01b0\u1ee3c thi\u1ebft l\u1eadp trong to\u00e0n th\u1ec3 Gi\u00e1o h\u1ed9i, gi\u00fap v\u01b0\u1ee3t qua s\u1ef1 k\u1ef3 th\u1ecb v\u00e0 ph\u00e2n bi\u1ec7t \u0111\u1ed1i x\u1eed \u0111\u1ed1i v\u1edbi nh\u1eefng ng\u01b0\u1eddi m\u1eafc b\u1ec7nh t\u00e2m l\u00fd." },
+      { t: "Cho vi\u1ec7c s\u1eed d\u1ee5ng t\u00e0i s\u1ea3n \u0111\u00fang \u0111\u1eafn.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 t\u00e0i s\u1ea3n \u0111\u01b0\u1ee3c s\u1eed d\u1ee5ng \u0111\u00fang \u0111\u1eafn, kh\u00f4ng b\u1ecb c\u00e1m d\u1ed7 b\u1edfi l\u00f2ng \u00edch k\u1ef7, nh\u01b0ng lu\u00f4n \u0111\u01b0\u1ee3c \u0111\u1eb7t \u0111\u1ec3 ph\u1ee5c v\u1ee5 c\u00f4ng \u00edch v\u00e0 t\u00ecnh li\u00ean \u0111\u1edbi v\u1edbi nh\u1eefng ng\u01b0\u1eddi k\u00e9m may m\u1eafn h\u01a1n." },
+      { t: "Cho c\u00e1c gia \u0111\u00ecnh \u0111\u01a1n th\u00e2n.", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n cho nh\u1eefng gia \u0111\u00ecnh \u0111ang tr\u1ea3i qua s\u1ef1 v\u1eafng b\u00f3ng c\u1ee7a cha ho\u1eb7c m\u1eb9, \u0111\u1ec3 h\u1ecd t\u00ecm th\u1ea5y s\u1ef1 n\u00e2ng \u0111\u1ee1 v\u00e0 \u0111\u1ed3ng h\u00e0nh trong Gi\u00e1o h\u1ed9i, c\u0169ng nh\u01b0 t\u00ecm \u0111\u01b0\u1ee3c s\u1ef1 gi\u00fap \u0111\u1ee1 v\u00e0 s\u1ee9c m\u1ea1nh trong \u0111\u1ee9c tin khi \u0111\u1ed1i di\u1ec7n v\u1edbi nh\u1eefng th\u1eddi \u0111i\u1ec3m kh\u00f3 kh\u0103n." }
+    ],
+    2027: [
+      { t: "C\u1ea7u cho s\u1ee9c m\u1ea1nh c\u1ee7a l\u1eddi c\u1ea7u nguy\u1ec7n \u0111\u01b0\u1ee3c kh\u00e1m ph\u00e1", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 m\u1ecdi th\u00e0nh ph\u1ea7n trong H\u1ed9i Th\u00e1nh c\u00f3 th\u1ec3 kh\u00e1m ph\u00e1 s\u1ee9c m\u1ea1nh c\u1ee7a l\u1eddi c\u1ea7u nguy\u1ec7n nh\u01b0 m\u1ed9t cu\u1ed9c g\u1eb7p g\u1ee1 c\u00e1 v\u1ecb v\u1edbi Ch\u00faa, \u0110\u1ea5ng bi\u1ebfn \u0111\u1ed5i t\u00e2m h\u1ed3n ch\u00fang ta v\u00e0 c\u1ea3 th\u1ebf gi\u1edbi." },
+      { t: "C\u1ea7u cho nh\u1eefng ng\u01b0\u1eddi ch\u0103m s\u00f3c ng\u01b0\u1eddi kh\u00e1c", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 nh\u1eefng ai ch\u0103m s\u00f3c cho s\u1ee9c kh\u1ecfe to\u00e0n di\u1ec7n c\u1ee7a ng\u01b0\u1eddi kh\u00e1c c\u0169ng nh\u1eadn \u0111\u01b0\u1ee3c s\u1ef1 n\u00e2ng \u0111\u1ee1 c\u1ea7n thi\u1ebft, v\u00e0 v\u1edbi l\u00f2ng ki\u00ean nh\u1eabn, kh\u00f4n ngoan v\u00e0 b\u1ec1n ch\u00ed, h\u1ecd c\u00f3 th\u1ec3 m\u1edf ra nh\u1eefng con \u0111\u01b0\u1eddng ch\u1eefa l\u00e0nh n\u1ed9i t\u00e2m v\u00e0 hy v\u1ecdng." },
+      { t: "C\u1ea7u cho s\u1ef1 s\u1ed1ng v\u00e0 ph\u1ea9m gi\u00e1 con ng\u01b0\u1eddi \u0111\u01b0\u1ee3c t\u00f4n tr\u1ecdng", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 gi\u1eefa m\u1ed9t n\u1ec1n v\u0103n h\u00f3a \u0111\u1ec1 cao hi\u1ec7u su\u1ea5t v\u00e0 k\u1ebft qu\u1ea3 t\u1ee9c th\u1eddi, ch\u00fang ta c\u00f3 th\u1ec3 kh\u00e1m ph\u00e1 v\u00e0 tr\u00e2n tr\u1ecdng ph\u1ea9m gi\u00e1 \u0111\u1ed9c \u0111\u00e1o c\u1ee7a m\u1ed7i con ng\u01b0\u1eddi, c\u1ea3 n\u01a1i ch\u00ednh m\u00ecnh v\u00e0 tha nh\u00e2n." },
+      { t: "C\u1ea7u cho ngh\u1ec7 thu\u1eadt tr\u1edf th\u00e0nh m\u00f3n qu\u00e0 nh\u00e2n v\u0103n", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 ngh\u1ec7 thu\u1eadt \u0111\u01b0\u1ee3c nh\u00ecn nh\u1eadn nh\u01b0 m\u1ed9t m\u00f3n qu\u00e0 \u0111\u00edch th\u1ef1c, gi\u00fap con ng\u01b0\u1eddi tr\u1edf n\u00ean nh\u00e2n v\u0103n h\u01a1n, n\u00e2ng t\u00e2m h\u1ed3n l\u00ean, v\u00e0 gi\u00fap ch\u00fang ta chi\u00eam ng\u1eafm v\u1ebb \u0111\u1eb9p c\u1ee7a Thi\u00ean Ch\u00faa n\u01a1i c\u00f4ng tr\u00ecnh t\u1ea1o d\u1ef1ng." },
+      { t: "C\u1ea7u cho m\u1ecdi ng\u01b0\u1eddi c\u00f3 c\u01a1 h\u1ed9i vi\u1ec7c l\u00e0m", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 s\u1ef1 ph\u00e1t tri\u1ec3n c\u00f4ng ngh\u1ec7 m\u1edf ra nh\u1eefng c\u01a1 h\u1ed9i vi\u1ec7c l\u00e0m x\u1ee9ng h\u1ee3p v\u1edbi ph\u1ea9m gi\u00e1 con ng\u01b0\u1eddi, v\u00e0 \u0111\u1ec3 s\u1ef1 c\u1ed9ng t\u00e1c gi\u1eefa c\u00e1c th\u1ebf h\u1ec7 ki\u1ebfn t\u1ea1o m\u1ed9t t\u01b0\u01a1ng lai trong \u0111\u00f3 m\u1ed7i ng\u01b0\u1eddi c\u00f3 th\u1ec3 \u0111em t\u00e0i n\u0103ng c\u1ee7a m\u00ecnh ph\u1ee5c v\u1ee5 c\u00f4ng \u00edch." },
+      { t: "C\u1ea7u cho vi\u1ec7c s\u1eed d\u1ee5ng \u0111\u00fang \u0111\u1eafn tr\u00ed tu\u1ec7 nh\u00e2n t\u1ea1o", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 tr\u00ed tu\u1ec7 nh\u00e2n t\u1ea1o lu\u00f4n \u0111\u01b0\u1ee3c ph\u00e1t tri\u1ec3n nh\u1eb1m ph\u1ee5c v\u1ee5 ph\u1ea9m gi\u00e1 con ng\u01b0\u1eddi, v\u00e0 \u0111\u1ec3 ch\u00fang ta bi\u1ebft s\u1eed d\u1ee5ng n\u00f3 c\u00e1ch kh\u00f4n ngoan." },
+      { t: "C\u1ea7u cho c\u00e1c \u00f4ng b\u00e0 v\u00e0 b\u1eadc cao ni\u00ean", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 c\u00e1c th\u00e0nh ph\u1ea7n trong Gi\u00e1o H\u1ed9i lu\u00f4n bi\u1ebft tr\u00e2n tr\u1ecdng kho t\u00e0ng \u0111\u1ee9c tin v\u00e0 s\u1ef1 kh\u00f4n ngoan m\u00e0 c\u00e1c \u00f4ng b\u00e0 v\u00e0 b\u1eadc cao ni\u00ean trao t\u1eb7ng, v\u00e0 s\u1eb5n s\u00e0ng h\u1ecdc h\u1ecfi t\u1eeb kinh nghi\u1ec7m c\u1ee7a h\u1ecd." },
+      { t: "C\u1ea7u cho \u01a1n g\u1ecdi c\u1ee7a ng\u01b0\u1eddi tr\u1ebb", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 nh\u1eefng ng\u01b0\u1eddi tr\u1ebb \u0111ang t\u00ecm ki\u1ebfm \u01a1n g\u1ecdi \u0111\u1eddi m\u00ecnh, c\u00f3 th\u1ec3 nh\u1eadn ra \u0110\u1ee9c Gi\u00easu Kit\u00f4 l\u00e0 ng\u01b0\u1eddi b\u1ea1n \u0111\u1ed3ng h\u00e0nh, \u0110\u1ea5ng m\u00e0 h\u1ecd c\u00f3 th\u1ec3 m\u1edf l\u00f2ng m\u00ecnh ra." },
+      { t: "C\u1ea7u cho s\u1ef1 ho\u00e1n c\u1ea3i sinh th\u00e1i to\u00e0n di\u1ec7n", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 bi\u1ebft h\u1ecdc c\u00e1ch s\u1ed1ng trong m\u1ed9t m\u1ed1i t\u01b0\u01a1ng quan m\u1edbi v\u1edbi c\u00f4ng tr\u00ecnh t\u1ea1o d\u1ef1ng, b\u1ea3o v\u1ec7 thi\u00ean nhi\u00ean b\u1eb1ng c\u00f4ng l\u00fd, v\u00e0 khi chi\u00eam ng\u1eafm t\u1ea1o v\u1eadt, ch\u00fang ta t\u00ecm th\u1ea5y con \u0111\u01b0\u1eddng d\u1eabn \u0111\u1ebfn m\u1ed9t l\u1ed1i s\u1ed1ng h\u00e0i h\u00f2a v\u00e0 bi\u1ebft \u01a1n h\u01a1n." },
+      { t: "C\u1ea7u cho c\u00e1c c\u1ed9ng \u0111o\u00e0n Kit\u00f4 h\u1eefu", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 m\u1ed7i gi\u00e1o x\u1ee9, c\u1ed9ng \u0111o\u00e0n hay c\u00e1c nh\u00f3m Kit\u00f4 h\u1eefu tr\u1edf th\u00e0nh m\u1ed9t trung t\u00e2m truy\u1ec1n gi\u00e1o, \u0111\u00e0o luy\u1ec7n nh\u1eefng m\u00f4n \u0111\u1ec7 m\u1edbi s\u1eb5n s\u00e0ng ph\u1ee5c v\u1ee5 Tin M\u1eebng." },
+      { t: "C\u1ea7u cho vi\u1ec7c h\u1ed9i nh\u1eadp c\u1ee7a ng\u01b0\u1eddi di d\u00e2n", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n c\u00f9ng Th\u00e1nh Gia Th\u1ea5t \u0111\u1ed3ng h\u00e0nh v\u00e0 an \u1ee7i nh\u1eefng ng\u01b0\u1eddi di d\u00e2n v\u00e0 nh\u1eefng ai ph\u1ea3i r\u1eddi b\u1ecf qu\u00ea h\u01b0\u01a1ng tr\u00ean h\u00e0nh tr\u00ecnh ly t\u00e1n, gi\u00fap h\u1ecd t\u00ecm \u0111\u01b0\u1ee3c nh\u1eefng c\u1ed9ng \u0111o\u00e0n \u0111\u00f3n nh\u1eadn h\u1ecd v\u1edbi ph\u1ea9m gi\u00e1, t\u00ecnh li\u00ean \u0111\u1edbi v\u00e0 s\u1ef1 h\u1ed9i nh\u1eadp \u0111\u00edch th\u1ef1c." },
+      { t: "C\u1ea7u cho \u01a1n g\u1ecdi Kit\u00f4 gi\u00e1o c\u1ee7a gia \u0111\u00ecnh", p: "Ch\u00fang ta h\u00e3y c\u1ea7u nguy\u1ec7n \u0111\u1ec3 c\u00e1c gia \u0111\u00ecnh Kit\u00f4 h\u1eefu tr\u1edf th\u00e0nh nh\u1eefng ch\u1ee9ng nh\u00e2n s\u1ed1ng \u0111\u1ed9ng c\u1ee7a Tin M\u1eebng gi\u1eefa x\u00e3 h\u1ed9i, v\u00e0 ng\u00e0y c\u00e0ng bi\u1ebft tr\u1edf n\u00ean nh\u1eefng m\u00e1i \u1ea5m vun tr\u1ed3ng \u0111\u1ee9c tin, ni\u1ec1m hy v\u1ecdng v\u00e0 t\u00ecnh y\u00eau th\u01b0\u01a1ng." }
+    ]
+  };
+  var NAME_KEY = 'lcDraw.name', NAME_MAX = 60;
+  var PLATE_H = 128; /* chieu cao dai ten tren anh 1080px */
+  function cleanName(s) {
+    s = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (s.length > NAME_MAX) { s = s.slice(0, NAME_MAX); try { s = s.replace(/[\uD800-\uDBFF]$/, ''); } catch (e) {} s = s.trim(); }
+    return s;
+  }
+  function vnYearMonth() {
+    var t = new Date(lcNow() + 7 * 3600000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1 };
+  }
+  function loadImgCORS(url) {
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { reject(new Error('img')); };
+      im.src = url;
+    });
+  }
+  /* Ve the goc 1080x1620 + dai ten o day (chi khi co ten). Tra ve canvas. */
+  function drawCardCanvas(img, name) {
+    var W = 1080, H = 1620, PH = name ? PLATE_H : 0;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H + PH;
+    var c = cv.getContext('2d');
+    c.drawImage(img, 0, 0, W, H);
+    if (name) {
+      var g = c.createLinearGradient(0, H, 0, H + PH);
+      g.addColorStop(0, '#fbf4e3'); g.addColorStop(1, '#f3e7cc');
+      c.fillStyle = g; c.fillRect(0, H, W, PH);
+      /* duong chi vang doi + vien hai ben cho lien mach voi khung the */
+      c.fillStyle = '#b08d57'; c.fillRect(0, H, W, 4);
+      c.fillStyle = 'rgba(176,141,87,.55)'; c.fillRect(0, H + 9, W, 2);
+      c.fillRect(0, H + PH - 5, W, 5);
+      c.fillRect(0, H, 5, PH); c.fillRect(W - 5, H, 5, PH);
+      var label = '\u2726  D\u00e0nh cho: ' + name + '  \u2726';
+      var size = 54, maxW = W - 150;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      do {
+        c.font = 'italic 600 ' + size + 'px "EB Garamond","Noto Serif",Georgia,"Times New Roman",serif';
+        if (c.measureText(label).width <= maxW || size <= 26) break;
+        size -= 2;
+      } while (true);
+      if (c.measureText(label).width > maxW) {
+        var nm = name;
+        while (nm.length > 1 && c.measureText('\u2726  D\u00e0nh cho: ' + nm + '\u2026  \u2726').width > maxW) nm = nm.slice(0, -1);
+        label = '\u2726  D\u00e0nh cho: ' + nm.trim() + '\u2026  \u2726';
+      }
+      c.fillStyle = '#7a2e2e';
+      c.fillText(label, W / 2, H + 9 + (PH - 9) / 2 + 2);
+    }
+    return cv;
+  }
+
   function init(host) {
     var modeKey = host.getAttribute('data-mode') === 'daily' ? 'daily' : 'tet';
     var tetOpen = tetStatus(lcNow()).open;
@@ -343,6 +432,7 @@ var SNLunar = (function () {
       var shown = false;
       var show = function () { if (!shown) { shown = true; root.style.visibility = ''; } };
       sl.addEventListener('load', show); sl.addEventListener('error', show); setTimeout(show, 3000);
+      sl.addEventListener('load', function () { try { fitPlate(); } catch (e) {} });
       sroot.appendChild(sl);
     } else { root.style.visibility = ''; }
     mount.appendChild(root);
@@ -436,6 +526,226 @@ var SNLunar = (function () {
     /* lc-v4: b\u1ecf li\u00ean k\u1ebft ch\u00e9o th\u01b0\u1eddng gi\u1eefa hai trang (y\u00eau c\u1ea7u c\u1ee7a anh, 2026-12-14). Ch\u1ec9 gi\u1eef n\u00fat chuy\u1ec3n trang theo tr\u1ea1ng th\u00e1i b\u00ean d\u01b0\u1edbi. */
     root.appendChild(el('p', 'lc-foot')).textContent = W.foot;
 
+
+    /* ---------- BB-28: o ghi ten, dai ten duoi the, nut Tai anh / Copy link, Y cau nguyen ---------- */
+    var nameVal = '';        // ten dang hien tren the
+    var sharedName = false;  // ten den tu link chia se (khong ghi de localStorage cho den khi nguoi xem tu sua)
+    var sharedView = false;  // dang xem the tu link chia se (khong ghi de the da luu)
+    var nameBox = el('div', 'lc-namebox');
+    var nameLab = el('label', 'lc-name-label'); nameLab.htmlFor = 'lc-name-' + modeKey;
+    nameLab.textContent = 'T\u00ean Th\u00e1nh / H\u1ecd t\u00ean (t\u00f9y ch\u1ecdn)';
+    var nameRow = el('div', 'lc-name-row');
+    var nameInp = el('input', 'lc-name-input'); nameInp.type = 'text'; nameInp.id = 'lc-name-' + modeKey;
+    nameInp.maxLength = NAME_MAX; nameInp.placeholder = 'VD: Giuse Nguy\u1ec5n V\u0103n A';
+    nameInp.setAttribute('autocomplete', 'off'); nameInp.setAttribute('spellcheck', 'false');
+    nameInp.setAttribute('aria-describedby', 'lc-name-help-' + modeKey);
+    var nameClear = el('button', 'lc-name-clear', '\u00d7'); nameClear.type = 'button';
+    nameClear.setAttribute('aria-label', 'X\u00f3a t\u00ean'); nameClear.title = 'X\u00f3a t\u00ean'; nameClear.hidden = true;
+    nameRow.appendChild(nameInp); nameRow.appendChild(nameClear);
+    var nameHelp = el('p', 'lc-name-help'); nameHelp.id = 'lc-name-help-' + modeKey;
+    nameHelp.textContent = 'T\u00ean s\u1ebd \u0111\u01b0\u1ee3c ghi trang tr\u1ecdng \u1edf cu\u1ed1i th\u1ebb, c\u1ea3 khi t\u1ea3i \u1ea3nh v\u00e0 in.';
+    nameBox.appendChild(nameLab); nameBox.appendChild(nameRow); nameBox.appendChild(nameHelp);
+    root.insertBefore(nameBox, wrap);
+
+    var stageCol = el('div', 'lc-stage-col');
+    wrap.insertBefore(stageCol, stage); stageCol.appendChild(stage);
+    var plate = el('div', 'lc-plate'); plate.hidden = true; plate.setAttribute('aria-hidden', 'true');
+    var plateTxt = el('span', 'lc-plate-text'); plate.appendChild(plateTxt);
+    stageCol.appendChild(plate);
+
+    var bSave = el('button', 'lc-btn', 'T\u1ea3i \u1ea3nh'); bSave.type = 'button'; bSave.hidden = true;
+    bSave.setAttribute('aria-label', 'T\u1ea3i th\u1ebb v\u1ec1 m\u00e1y d\u1ea1ng \u1ea3nh PNG');
+    var bShare = el('button', 'lc-btn lc-btn-ghost', 'Copy link chia s\u1ebb'); bShare.type = 'button'; bShare.hidden = true;
+    acts.insertBefore(bSave, bPrint); acts.appendChild(bShare);
+    var shareMsg = el('p', 'lc-share-msg'); shareMsg.setAttribute('role', 'status'); shareMsg.setAttribute('aria-live', 'polite');
+    root.insertBefore(shareMsg, link);
+
+    var pray = el('section', 'lc-pray'); pray.setAttribute('aria-labelledby', 'lc-pray-title-' + modeKey);
+    root.appendChild(pray);
+
+    var composed = {};   // key img|name -> dataURL
+    var composing = {};
+    function fitPlate() {
+      if (plate.hidden) return;
+      if (!plate.clientWidth) { requestAnimationFrame(fitPlate); return; } /* chua hien layout (CSS dang tai) */
+      var w = stage.clientWidth || 330;
+      var size = Math.max(11, Math.round(w * 0.05));
+      plateTxt.style.fontSize = size + 'px';
+      var guard = 0;
+      while (plateTxt.scrollWidth > plateTxt.clientWidth && size > 8 && guard++ < 30) { size -= 1; plateTxt.style.fontSize = size + 'px'; }
+    }
+    function paintName() {
+      var show = !!nameVal && state === 'open' && !!cur;
+      plate.hidden = !show;
+      root.classList.toggle('lc-named', show);
+      if (show) {
+        plateTxt.textContent = '✦\u00a0Dành cho: ' + nameVal.replace(/ /g, '\u00a0') + '\u00a0\u2726';
+        fitPlate();
+      }
+      nameClear.hidden = !nameInp.value;
+      if (cur && state === 'open') buildSheet();
+    }
+    function setName(v, fromUser) {
+      nameVal = cleanName(v);
+      if (fromUser) { sharedName = false; store.set(NAME_KEY, nameVal); }
+      paintName();
+    }
+    nameVal = cleanName(store.get(NAME_KEY) || '');
+    nameInp.value = nameVal;
+    nameInp.addEventListener('input', function () { setName(nameInp.value, true); });
+    nameInp.addEventListener('blur', function () { if (nameInp.value !== nameVal) nameInp.value = nameVal; });
+    nameClear.addEventListener('click', function () { nameInp.value = ''; setName('', true); nameInp.focus(); });
+    window.addEventListener('resize', fitPlate);
+
+    function cardKey() { return cur ? cur.entry.parts[cur.part].img : ''; }
+    function compose(name) {
+      var img = cardKey(), key = modeKey + '|' + img + '|' + name;
+      if (composed[key]) return Promise.resolve(composed[key]);
+      if (composing[key]) return composing[key];
+      var url = ROOT_URL + modeKey + '/' + img + '.jpg';
+      composing[key] = loadImgCORS(url).then(function (im) {
+        var cv = drawCardCanvas(im, name);
+        var durl = cv.toDataURL('image/png'); /* nem loi neu canvas bi tainted */
+        composed[key] = { data: durl, canvas: cv };
+        delete composing[key];
+        return composed[key];
+      }).catch(function (e) { delete composing[key]; throw e; });
+      return composing[key];
+    }
+    function refreshSheetImage() {
+      if (!cur || !nameVal) return;
+      var img = cardKey(), nm = nameVal;
+      compose(nm).then(function (r) {
+        if (!cur || state !== 'open' || cardKey() !== img || nameVal !== nm) return;
+        var pi = sheet.querySelector('img.lc-p-card');
+        if (pi) pi.src = r.data;
+      }).catch(function () {});
+    }
+
+    /* Y cau nguyen cua Duc Thanh Cha theo thang (gio Viet Nam) */
+    function renderPray() {
+      var ym = vnYearMonth(), list = INTENTIONS[ym.y];
+      pray.innerHTML = '';
+      var hd = el('h3', 'lc-pray-title'); hd.id = 'lc-pray-title-' + modeKey;
+      hd.textContent = '\u00dd C\u1ea7u Nguy\u1ec7n C\u1ee7a \u0110\u1ee9c Th\u00e1nh Cha \u2014 Th\u00e1ng ' + ym.m + '/' + ym.y;
+      pray.appendChild(hd);
+      var it = list && list[ym.m - 1];
+      if (it) {
+        pray.appendChild(el('p', 'lc-pray-int')).textContent = it.t;
+        pray.appendChild(el('p', 'lc-pray-text')).textContent = it.p;
+      } else {
+        pray.appendChild(el('p', 'lc-pray-text')).textContent = '\u00dd c\u1ea7u nguy\u1ec7n c\u1ee7a th\u00e1ng n\u00e0y s\u1ebd \u0111\u01b0\u1ee3c c\u1eadp nh\u1eadt khi \u0111\u01b0\u1ee3c c\u00f4ng b\u1ed1 ch\u00ednh th\u1ee9c.';
+      }
+      pray.appendChild(el('p', 'lc-pray-src')).textContent = 'M\u1ea1ng l\u01b0\u1edbi C\u1ea7u nguy\u1ec7n To\u00e0n c\u1ea7u c\u1ee7a \u0110\u1ee9c Gi\u00e1o Ho\u00e0ng';
+    }
+    renderPray();
+    /* che do sang / toi cua theme (body#mainContent.darkMode) */
+    function syncDark() {
+      var dk = false;
+      try { dk = !!(document.body && document.body.classList.contains('darkMode')) || document.documentElement.classList.contains('darkMode'); } catch (e) {}
+      root.classList.toggle('lc-dark', dk);
+    }
+    syncDark();
+    try {
+      if (window.MutationObserver && document.body) {
+        new MutationObserver(syncDark).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        new MutationObserver(syncDark).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      }
+    } catch (e) {}
+
+    /* Tai anh PNG */
+    function flash(btn, text, ms) {
+      var old = btn.getAttribute('data-lc-label') || btn.textContent;
+      btn.setAttribute('data-lc-label', old);
+      btn.textContent = text;
+      clearTimeout(btn.__lcT);
+      btn.__lcT = setTimeout(function () { btn.textContent = old; }, ms || 2200);
+    }
+    bSave.addEventListener('click', function () {
+      if (!cur || state !== 'open') return;
+      var img = cardKey(), nm = nameVal, entryId = cur.entry.id;
+      bSave.disabled = true;
+      compose(nm).then(function (r) {
+        return new Promise(function (res) { r.canvas.toBlob(function (b) { res(b); }, 'image/png'); }).then(function (blob) {
+          var fname = 'the-loi-chua-' + entryId + (img !== entryId ? '-' + img.replace(entryId, '') : '') + '.png';
+          if (blob && window.URL && URL.createObjectURL) {
+            var u = URL.createObjectURL(blob);
+            var a = document.createElement('a'); a.href = u; a.download = fname; a.rel = 'noopener';
+            document.body.appendChild(a); a.click();
+            setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(u); } catch (e) {} }, 4000);
+          } else {
+            var a2 = document.createElement('a'); a2.href = r.data; a2.download = fname;
+            document.body.appendChild(a2); a2.click(); setTimeout(function () { try { document.body.removeChild(a2); } catch (e) {} }, 1000);
+          }
+          flash(bSave, '\u0110\u00e3 t\u1ea3i \u1ea3nh!');
+        });
+      }).catch(function () { flash(bSave, 'Ch\u01b0a t\u1ea3i \u0111\u01b0\u1ee3c \u1ea3nh', 2600); }).then(function () { bSave.disabled = false; });
+    });
+
+    /* Copy link chia se */
+    function shareUrl() {
+      var base;
+      try {
+        base = (window.location.origin && window.location.origin !== 'null' ? window.location.origin : '') + window.location.pathname;
+        if (!/^https?:/i.test(base) || /\.github\.io$/i.test(window.location.hostname)) base = 'https://blogsuyniem.blogspot.com/p/loi-chua-hang-ngay.html';
+      } catch (e) { base = 'https://blogsuyniem.blogspot.com/p/loi-chua-hang-ngay.html'; }
+      if (modeKey === 'tet' && /loc-thanh/i.test(base) === false && /loi-chua-hang-ngay/i.test(base)) { /* giu nguyen trang hien tai */ }
+      var q = '?the=' + encodeURIComponent(cur.entry.id);
+      if (cur.entry.parts.length > 1 && cur.part > 0) q += '&phan=' + (cur.part + 1);
+      if (nameVal) q += '&ten=' + encodeURIComponent(nameVal);
+      return base + q;
+    }
+    function legacyCopy(text) {
+      var ok = false, ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      try { document.body.removeChild(ta); } catch (e) {}
+      return ok;
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+    var manualBox = null;
+    bShare.addEventListener('click', function () {
+      if (!cur || state !== 'open') return;
+      var url = shareUrl();
+      if (manualBox) { manualBox.remove(); manualBox = null; }
+      copyText(url).then(function (ok) {
+        if (ok) { flash(bShare, '\u0110\u00e3 sao ch\u00e9p link!'); shareMsg.textContent = ''; }
+        else {
+          shareMsg.textContent = 'B\u1ea1n h\u00e3y sao ch\u00e9p link b\u00ean d\u01b0\u1edbi:';
+          manualBox = el('input', 'lc-share-url'); manualBox.type = 'text'; manualBox.readOnly = true; manualBox.value = url;
+          shareMsg.appendChild(manualBox); try { manualBox.select(); } catch (e) {}
+        }
+      });
+    });
+
+    /* Mo the tu link chia se ?the=<id>&ten=<ten> */
+    function sharedParam() {
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var id = sp.get('the');
+        if (!id) return null;
+        return { id: id.trim().toUpperCase(), ten: sp.get('ten'), phan: parseInt(sp.get('phan') || '1', 10) };
+      } catch (e) { return null; }
+    }
+    function openShared(sp) {
+      var e = byId[sp.id];
+      if (!e) return false;
+      sharedView = true;
+      var part = (sp.phan >= 1 && sp.phan <= e.parts.length) ? sp.phan - 1 : 0;
+      cur = { entry: e, part: part, date: isoDate(new Date()) };
+      setImg(frontImg, e.parts[part].img);
+      card.style.transition = 'none'; card.classList.add('lc-flipped'); void card.offsetWidth; card.style.transition = '';
+      showOpen(true); renderInfo(false);
+      return true;
+    }
+
     /* in \u1ea5n: t\u1edd in l\u00e0 con tr\u1ef1c ti\u1ebfp c\u1ee7a <body> \u0111\u1ec3 CSS in ch\u1ec9 gi\u1eef l\u1ea1i t\u1edd n\u00e0y */
     var sheet = document.querySelector('.lc-print-sheet[data-mode="' + modeKey + '"]');
     if (!sheet) { sheet = el('div', 'lc-print-sheet'); sheet.setAttribute('data-mode', modeKey); sheet.setAttribute('aria-hidden', 'true'); document.body.appendChild(sheet); }
@@ -522,13 +832,14 @@ var SNLunar = (function () {
       if (hi.complete && hi.naturalWidth > 0) img.src = hi.src;
       else { img.src = frontImg.currentSrc || frontImg.src || images(name, 'jpg'); }
       sheet.appendChild(img);
+      if (nameVal) refreshSheetImage();
     }
     function setPart(i, animate) {
       var n = cur.entry.parts.length;
       if (i < 0 || i >= n || i === cur.part) return;
       cur.part = i;
       var name = cur.entry.parts[i].img;
-      var rec = loadRec(); if (rec && rec.id === cur.entry.id) { rec.part = i; store.set(SK, JSON.stringify(rec)); }
+      var rec = loadRec(); if (!sharedView && rec && rec.id === cur.entry.id) { rec.part = i; store.set(SK, JSON.stringify(rec)); }
       renderInfo(false);
       if (!animate || reduced) { setImg(frontImg, name); return; }
       frontImg.classList.add('lc-fade');
@@ -541,7 +852,9 @@ var SNLunar = (function () {
       back.setAttribute('aria-disabled', 'true'); back.tabIndex = -1; back.setAttribute('aria-hidden', 'true');
       document.documentElement.classList.add('lc-has-card');
       info.hidden = false; bAgain.hidden = false; bPrint.hidden = false; bDraw.hidden = true; link.hidden = true;
+      bSave.hidden = false; bShare.hidden = false;
       note.textContent = '';
+      paintName();
     }
     function showBack() {
       state = 'idle';
@@ -550,7 +863,9 @@ var SNLunar = (function () {
       back.removeAttribute('aria-disabled'); back.tabIndex = 0; back.removeAttribute('aria-hidden');
       document.documentElement.classList.remove('lc-has-card');
       info.hidden = true; parts.hidden = true; bAgain.hidden = true; bPrint.hidden = true; bDraw.hidden = false; remind.hidden = true;
+      bSave.hidden = true; bShare.hidden = true;
       note.textContent = W.hint;
+      paintName();
     }
     function openRestored(rec, dateFromRec) {
       var e = byId[rec.id];
@@ -607,6 +922,7 @@ var SNLunar = (function () {
         card.classList.add('lc-flipped');
         return wait(1000);
       }).then(function () {
+        sharedView = false;
         var rec = saveRec(entry, 0); cur.date = rec.date;
         showOpen(false); renderInfo(true);
         Sound.open();
@@ -716,8 +1032,14 @@ var SNLunar = (function () {
       entries.forEach(function (e) { byId[e.id] = e; });
       if (!entries.length) throw new Error('empty');
       bDraw.disabled = false;
+      var sp = sharedParam();
+      if (sp && sp.ten != null) {
+        var sn = cleanName(sp.ten);
+        if (sn && byId[sp.id]) { sharedName = true; nameVal = sn; nameInp.value = sn; }
+      }
       var rec = loadRec();
-      if (rec && samePeriod(rec) && byId[rec.id]) { openRestored(rec); }
+      if (sp && openShared(sp)) { /* da mo the tu link chia se */ }
+      else if (rec && samePeriod(rec) && byId[rec.id]) { openRestored(rec); }
       else {
         showBack();
         if (rec && byId[rec.id]) {
@@ -741,7 +1063,7 @@ var SNLunar = (function () {
     }
     /* cho ki\u1ec3m th\u1eed */
     host.__lcRoot = root;
-    host.__lc = { paused: function () { return dailyPaused; }, closed: function () { return tetClosed; }, ready: function () { return entries.length; }, draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
+    host.__lc = { name: function () { return nameVal; }, share: shareUrl, compose: function () { return compose(nameVal); }, paused: function () { return dailyPaused; }, closed: function () { return tetClosed; }, ready: function () { return entries.length; }, draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
   }
 
   function boot() {

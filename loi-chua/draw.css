@@ -137,3 +137,43 @@ html.lc-has-card:has(#lc-draw) body>.lc-print-sheet{display:flex!important;align
 html.lc-has-card:has(#lc-draw) body>.lc-print-sheet>.lc-p-card{display:block!important;width:auto!important;height:250mm!important;max-width:172mm!important;max-height:250mm!important;margin:0 auto!important;padding:0!important;border:0!important;box-shadow:none!important;object-fit:contain!important;filter:none!important;opacity:1!important;page-break-inside:avoid!important;break-inside:avoid!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 html.lc-has-card:has(#lc-draw) body>.lc-print-sheet .lc-p-frame{display:none!important}
 }
+/* ---------- BB-28: o ghi ten, dai ten duoi the, Y cau nguyen Duc Thanh Cha ---------- */
+.lc-stage-col{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:stretch;width:min(68vw,330px)}
+.lc-stage-col>.lc-stage{width:100%}
+:where(.lc input){font-family:inherit;margin:0;text-transform:none;letter-spacing:normal}
+.lc-namebox{position:relative;z-index:2;max-width:26em;margin:14px auto 0;padding:0 6px;text-align:center}
+.lc-name-label{display:block;margin:0 0 6px;font-family:"EB Garamond","Noto Serif",Georgia,serif;font-weight:600;font-size:17px;color:var(--lc-accent);letter-spacing:.02em}
+.lc-mode-tet .lc-name-label{color:var(--lc-gold2)}
+.lc-name-row{position:relative;display:flex;align-items:center}
+.lc .lc-name-input{display:block;width:100%;min-height:44px;padding:8px 44px 8px 16px;border-radius:999px;border:1px solid var(--lc-gold);background:#fffaf0;color:#3b2410;font-size:16px;line-height:1.3;text-align:center;box-shadow:inset 0 1px 3px rgba(60,40,20,.12);outline:none}
+.lc .lc-name-input::placeholder{color:#9a8672;font-style:italic}
+.lc .lc-name-input:focus{border-color:#7a2e2e;box-shadow:0 0 0 3px rgba(176,141,87,.35)}
+.lc-mode-tet .lc-name-input:focus{border-color:#f6dc8e}
+.lc-name-clear{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border-radius:50%;border:0;background:transparent;color:#7a2e2e;font-size:24px;line-height:1;cursor:pointer}
+.lc-name-clear:hover{background:rgba(122,46,46,.1)}
+.lc-name-help{margin:6px 0 0;font-size:13px;font-style:italic;color:var(--lc-muted)}
+.lc-plate{position:relative;z-index:3;margin-top:-1px;min-height:calc(min(68vw,330px) * 128 / 1080);display:flex;align-items:center;justify-content:center;padding:4px 8px 0;border-radius:0 0 10px 10px;background:linear-gradient(#fbf4e3,#f3e7cc);border:2px solid #b08d57;border-top:4px solid #b08d57;box-shadow:0 6px 18px rgba(0,0,0,.28);overflow:hidden}
+.lc-plate::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:rgba(176,141,87,.55)}
+.lc-plate-text{display:block;width:100%;max-width:100%;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;font-family:"EB Garamond","Noto Serif",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;line-height:1.2;color:#7a2e2e}
+.lc-named .lc-front,.lc-named .lc-card.lc-open .lc-front{border-radius:10px 10px 0 0}
+.lc-share-msg{position:relative;z-index:2;margin:8px auto 0;font-size:14px;color:var(--lc-muted)}
+.lc-share-msg:empty{display:none}
+.lc .lc-share-url{display:block;width:100%;max-width:30em;margin:6px auto 0;padding:8px 10px;border:1px solid var(--lc-gold);border-radius:8px;background:#fffaf0;color:#3b2410;font-size:14px}
+.lc-btn:disabled{opacity:.6;cursor:progress}
+.lc-pray{position:relative;z-index:2;max-width:34em;margin:20px auto 0;padding:16px 18px 14px;border-radius:12px;border:1px solid var(--lc-gold);background:var(--lc-panel);color:var(--lc-panel-ink);box-shadow:0 4px 14px rgba(0,0,0,.18);text-align:center}
+.lc-pray::before,.lc-pray::after{content:"";display:block;width:90px;height:1px;margin:0 auto;background:linear-gradient(90deg,rgba(176,141,87,0),#b08d57,rgba(176,141,87,0))}
+.lc-pray::before{margin-bottom:10px}.lc-pray::after{margin-top:10px}
+.lc .lc-pray-title{margin:0 0 8px;font-family:"EB Garamond","Noto Serif",Georgia,serif;font-weight:600;font-size:clamp(19px,5vw,23px);line-height:1.25;color:#7a2e2e;letter-spacing:.01em}
+.lc-pray-int{margin:0 0 6px;font-family:"EB Garamond","Noto Serif",Georgia,serif;font-weight:700;font-size:18px;color:#3b2410}
+.lc-pray-text{margin:0;font-size:16px;line-height:1.6;color:#3b2f2a}
+.lc-pray-src{margin:10px 0 0;font-size:12.5px;font-style:italic;color:#7a6652;letter-spacing:.02em}
+/* che do toi (theme dat body.darkMode) */
+.lc.lc-dark .lc-pray{background:#2a2420;border-color:#8f7444;color:#f1e6d2;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.lc.lc-dark .lc-pray-title{color:#f0c27a}
+.lc.lc-dark .lc-pray-int{color:#fbeccb}
+.lc.lc-dark .lc-pray-text{color:#e8dcc6}
+.lc.lc-dark .lc-pray-src{color:#c4ad8a}
+.lc.lc-dark .lc-name-label{color:#f0c27a}
+.lc.lc-dark .lc-name-help{color:#d8c7ad}
+@media (min-width:700px){.lc-stage-col{width:340px}.lc-plate{min-height:calc(340px * 128 / 1080)}}
+@media print{.lc-pray,.lc-namebox,.lc-share-msg,.lc-plate{display:none!important}}
