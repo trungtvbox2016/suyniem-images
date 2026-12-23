@@ -308,15 +308,6 @@ var SNLunar = (function () {
 
   /* ---------- \u1ee9ng d\u1ee5ng ---------- */
 
-  /* ---------- BB-28: Ten Thanh / Ho ten ----------
-     (Y cau nguyen Duc Thanh Cha da chuyen sang trang Lich Cong Giao) */
-  var NAME_KEY = 'lcDraw.name', NAME_MAX = 60;
-  var PLATE_H = 128; /* chieu cao dai ten tren anh 1080px */
-  function cleanName(s) {
-    s = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (s.length > NAME_MAX) { s = s.slice(0, NAME_MAX); try { s = s.replace(/[\uD800-\uDBFF]$/, ''); } catch (e) {} s = s.trim(); }
-    return s;
-  }
 
   function loadImgCORS(url) {
     return new Promise(function (resolve, reject) {
@@ -327,38 +318,13 @@ var SNLunar = (function () {
       im.src = url;
     });
   }
-  /* Ve the goc 1080x1620 + dai ten o day (chi khi co ten). Tra ve canvas. */
-  function drawCardCanvas(img, name) {
-    var W = 1080, H = 1620, PH = name ? PLATE_H : 0;
+  /* Ve the goc 1080x1620 ra canvas de tai anh PNG. Tra ve canvas. */
+  function drawCardCanvas(img) {
+    var W = 1080, H = 1620;
     var cv = document.createElement('canvas');
-    cv.width = W; cv.height = H + PH;
+    cv.width = W; cv.height = H;
     var c = cv.getContext('2d');
     c.drawImage(img, 0, 0, W, H);
-    if (name) {
-      var g = c.createLinearGradient(0, H, 0, H + PH);
-      g.addColorStop(0, '#fbf4e3'); g.addColorStop(1, '#f3e7cc');
-      c.fillStyle = g; c.fillRect(0, H, W, PH);
-      /* duong chi vang doi + vien hai ben cho lien mach voi khung the */
-      c.fillStyle = '#b08d57'; c.fillRect(0, H, W, 4);
-      c.fillStyle = 'rgba(176,141,87,.55)'; c.fillRect(0, H + 9, W, 2);
-      c.fillRect(0, H + PH - 5, W, 5);
-      c.fillRect(0, H, 5, PH); c.fillRect(W - 5, H, 5, PH);
-      var label = '\u2726  D\u00e0nh cho: ' + name + '  \u2726';
-      var size = 54, maxW = W - 150;
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      do {
-        c.font = 'italic 600 ' + size + 'px "EB Garamond","Noto Serif",Georgia,"Times New Roman",serif';
-        if (c.measureText(label).width <= maxW || size <= 26) break;
-        size -= 2;
-      } while (true);
-      if (c.measureText(label).width > maxW) {
-        var nm = name;
-        while (nm.length > 1 && c.measureText('\u2726  D\u00e0nh cho: ' + nm + '\u2026  \u2726').width > maxW) nm = nm.slice(0, -1);
-        label = '\u2726  D\u00e0nh cho: ' + nm.trim() + '\u2026  \u2726';
-      }
-      c.fillStyle = '#7a2e2e';
-      c.fillText(label, W / 2, H + 9 + (PH - 9) / 2 + 2);
-    }
     return cv;
   }
 
@@ -398,7 +364,6 @@ var SNLunar = (function () {
       var shown = false;
       var show = function () { if (!shown) { shown = true; root.style.visibility = ''; } };
       sl.addEventListener('load', show); sl.addEventListener('error', show); setTimeout(show, 3000);
-      sl.addEventListener('load', function () { try { fitPlate(); } catch (e) {} });
       sroot.appendChild(sl);
     } else { root.style.visibility = ''; }
     mount.appendChild(root);
@@ -493,31 +458,11 @@ var SNLunar = (function () {
     root.appendChild(el('p', 'lc-foot')).textContent = W.foot;
 
 
-    /* ---------- BB-28: o ghi ten, dai ten duoi the, nut Tai anh / Copy link, Y cau nguyen ---------- */
-    var nameVal = '';        // ten dang hien tren the
-    var sharedName = false;  // ten den tu link chia se (khong ghi de localStorage cho den khi nguoi xem tu sua)
+    /* ---------- BB-28: nut Tai anh / Copy link (o ghi ten da bo theo yeu cau cua anh, 2026-12-23) ---------- */
     var sharedView = false;  // dang xem the tu link chia se (khong ghi de the da luu)
-    var nameBox = el('div', 'lc-namebox');
-    var nameLab = el('label', 'lc-name-label'); nameLab.htmlFor = 'lc-name-' + modeKey;
-    nameLab.textContent = 'T\u00ean Th\u00e1nh / H\u1ecd t\u00ean (t\u00f9y ch\u1ecdn)';
-    var nameRow = el('div', 'lc-name-row');
-    var nameInp = el('input', 'lc-name-input'); nameInp.type = 'text'; nameInp.id = 'lc-name-' + modeKey;
-    nameInp.maxLength = NAME_MAX; nameInp.placeholder = 'VD: Giuse Nguy\u1ec5n V\u0103n A';
-    nameInp.setAttribute('autocomplete', 'off'); nameInp.setAttribute('spellcheck', 'false');
-    nameInp.setAttribute('aria-describedby', 'lc-name-help-' + modeKey);
-    var nameClear = el('button', 'lc-name-clear', '\u00d7'); nameClear.type = 'button';
-    nameClear.setAttribute('aria-label', 'X\u00f3a t\u00ean'); nameClear.title = 'X\u00f3a t\u00ean'; nameClear.hidden = true;
-    nameRow.appendChild(nameInp); nameRow.appendChild(nameClear);
-    var nameHelp = el('p', 'lc-name-help'); nameHelp.id = 'lc-name-help-' + modeKey;
-    nameHelp.textContent = 'T\u00ean s\u1ebd \u0111\u01b0\u1ee3c ghi trang tr\u1ecdng \u1edf cu\u1ed1i th\u1ebb, c\u1ea3 khi t\u1ea3i \u1ea3nh v\u00e0 in.';
-    nameBox.appendChild(nameLab); nameBox.appendChild(nameRow); nameBox.appendChild(nameHelp);
-    root.insertBefore(nameBox, wrap);
 
     var stageCol = el('div', 'lc-stage-col');
     wrap.insertBefore(stageCol, stage); stageCol.appendChild(stage);
-    var plate = el('div', 'lc-plate'); plate.hidden = true; plate.setAttribute('aria-hidden', 'true');
-    var plateTxt = el('span', 'lc-plate-text'); plate.appendChild(plateTxt);
-    stageCol.appendChild(plate);
 
     var bSave = el('button', 'lc-btn', 'T\u1ea3i \u1ea3nh'); bSave.type = 'button'; bSave.hidden = true;
     bSave.setAttribute('aria-label', 'T\u1ea3i th\u1ebb v\u1ec1 m\u00e1y d\u1ea1ng \u1ea3nh PNG');
@@ -526,63 +471,22 @@ var SNLunar = (function () {
     var shareMsg = el('p', 'lc-share-msg'); shareMsg.setAttribute('role', 'status'); shareMsg.setAttribute('aria-live', 'polite');
     root.insertBefore(shareMsg, link);
 
-    var composed = {};   // key img|name -> dataURL
+    var composed = {};   // key img -> dataURL
     var composing = {};
-    function fitPlate() {
-      if (plate.hidden) return;
-      if (!plate.clientWidth) { requestAnimationFrame(fitPlate); return; } /* chua hien layout (CSS dang tai) */
-      var w = stage.clientWidth || 330;
-      var size = Math.max(11, Math.round(w * 0.05));
-      plateTxt.style.fontSize = size + 'px';
-      var guard = 0;
-      while (plateTxt.scrollWidth > plateTxt.clientWidth && size > 8 && guard++ < 30) { size -= 1; plateTxt.style.fontSize = size + 'px'; }
-    }
-    function paintName() {
-      var show = !!nameVal && state === 'open' && !!cur;
-      plate.hidden = !show;
-      root.classList.toggle('lc-named', show);
-      if (show) {
-        plateTxt.textContent = '✦\u00a0Dành cho: ' + nameVal.replace(/ /g, '\u00a0') + '\u00a0\u2726';
-        fitPlate();
-      }
-      nameClear.hidden = !nameInp.value;
-      if (cur && state === 'open') buildSheet();
-    }
-    function setName(v, fromUser) {
-      nameVal = cleanName(v);
-      if (fromUser) { sharedName = false; store.set(NAME_KEY, nameVal); }
-      paintName();
-    }
-    nameVal = cleanName(store.get(NAME_KEY) || '');
-    nameInp.value = nameVal;
-    nameInp.addEventListener('input', function () { setName(nameInp.value, true); });
-    nameInp.addEventListener('blur', function () { if (nameInp.value !== nameVal) nameInp.value = nameVal; });
-    nameClear.addEventListener('click', function () { nameInp.value = ''; setName('', true); nameInp.focus(); });
-    window.addEventListener('resize', fitPlate);
-
     function cardKey() { return cur ? cur.entry.parts[cur.part].img : ''; }
-    function compose(name) {
-      var img = cardKey(), key = modeKey + '|' + img + '|' + name;
+    function compose() {
+      var img = cardKey(), key = modeKey + '|' + img;
       if (composed[key]) return Promise.resolve(composed[key]);
       if (composing[key]) return composing[key];
       var url = ROOT_URL + modeKey + '/' + img + '.jpg';
       composing[key] = loadImgCORS(url).then(function (im) {
-        var cv = drawCardCanvas(im, name);
+        var cv = drawCardCanvas(im);
         var durl = cv.toDataURL('image/png'); /* nem loi neu canvas bi tainted */
         composed[key] = { data: durl, canvas: cv };
         delete composing[key];
         return composed[key];
       }).catch(function (e) { delete composing[key]; throw e; });
       return composing[key];
-    }
-    function refreshSheetImage() {
-      if (!cur || !nameVal) return;
-      var img = cardKey(), nm = nameVal;
-      compose(nm).then(function (r) {
-        if (!cur || state !== 'open' || cardKey() !== img || nameVal !== nm) return;
-        var pi = sheet.querySelector('img.lc-p-card');
-        if (pi) pi.src = r.data;
-      }).catch(function () {});
     }
 
     /* Tai anh PNG */
@@ -595,9 +499,9 @@ var SNLunar = (function () {
     }
     bSave.addEventListener('click', function () {
       if (!cur || state !== 'open') return;
-      var img = cardKey(), nm = nameVal, entryId = cur.entry.id;
+      var img = cardKey(), entryId = cur.entry.id;
       bSave.disabled = true;
-      compose(nm).then(function (r) {
+      compose().then(function (r) {
         return new Promise(function (res) { r.canvas.toBlob(function (b) { res(b); }, 'image/png'); }).then(function (blob) {
           var fname = 'the-loi-chua-' + entryId + (img !== entryId ? '-' + img.replace(entryId, '') : '') + '.png';
           if (blob && window.URL && URL.createObjectURL) {
@@ -624,7 +528,6 @@ var SNLunar = (function () {
       if (modeKey === 'tet' && /loc-thanh/i.test(base) === false && /loi-chua-hang-ngay/i.test(base)) { /* giu nguyen trang hien tai */ }
       var q = '?the=' + encodeURIComponent(cur.entry.id);
       if (cur.entry.parts.length > 1 && cur.part > 0) q += '&phan=' + (cur.part + 1);
-      if (nameVal) q += '&ten=' + encodeURIComponent(nameVal);
       return base + q;
     }
     function legacyCopy(text) {
@@ -657,13 +560,13 @@ var SNLunar = (function () {
       });
     });
 
-    /* Mo the tu link chia se ?the=<id>&ten=<ten> */
+    /* Mo the tu link chia se ?the=<id> */
     function sharedParam() {
       try {
         var sp = new URLSearchParams(window.location.search);
         var id = sp.get('the');
         if (!id) return null;
-        return { id: id.trim().toUpperCase(), ten: sp.get('ten'), phan: parseInt(sp.get('phan') || '1', 10) };
+        return { id: id.trim().toUpperCase(), phan: parseInt(sp.get('phan') || '1', 10) };
       } catch (e) { return null; }
     }
     function openShared(sp) {
@@ -764,7 +667,6 @@ var SNLunar = (function () {
       if (hi.complete && hi.naturalWidth > 0) img.src = hi.src;
       else { img.src = frontImg.currentSrc || frontImg.src || images(name, 'jpg'); }
       sheet.appendChild(img);
-      if (nameVal) refreshSheetImage();
     }
     function setPart(i, animate) {
       var n = cur.entry.parts.length;
@@ -786,7 +688,6 @@ var SNLunar = (function () {
       info.hidden = false; bAgain.hidden = false; bPrint.hidden = false; bDraw.hidden = true; link.hidden = true;
       bSave.hidden = false; bShare.hidden = false;
       note.textContent = '';
-      paintName();
     }
     function showBack() {
       state = 'idle';
@@ -797,7 +698,6 @@ var SNLunar = (function () {
       info.hidden = true; parts.hidden = true; bAgain.hidden = true; bPrint.hidden = true; bDraw.hidden = false; remind.hidden = true;
       bSave.hidden = true; bShare.hidden = true;
       note.textContent = W.hint;
-      paintName();
     }
     function openRestored(rec, dateFromRec) {
       var e = byId[rec.id];
@@ -965,10 +865,6 @@ var SNLunar = (function () {
       if (!entries.length) throw new Error('empty');
       bDraw.disabled = false;
       var sp = sharedParam();
-      if (sp && sp.ten != null) {
-        var sn = cleanName(sp.ten);
-        if (sn && byId[sp.id]) { sharedName = true; nameVal = sn; nameInp.value = sn; }
-      }
       var rec = loadRec();
       if (sp && openShared(sp)) { /* da mo the tu link chia se */ }
       else if (rec && samePeriod(rec) && byId[rec.id]) { openRestored(rec); }
@@ -995,7 +891,7 @@ var SNLunar = (function () {
     }
     /* cho ki\u1ec3m th\u1eed */
     host.__lcRoot = root;
-    host.__lc = { name: function () { return nameVal; }, share: shareUrl, compose: function () { return compose(nameVal); }, paused: function () { return dailyPaused; }, closed: function () { return tetClosed; }, ready: function () { return entries.length; }, draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
+    host.__lc = { share: shareUrl, compose: function () { return compose(); }, paused: function () { return dailyPaused; }, closed: function () { return tetClosed; }, ready: function () { return entries.length; }, draw: requestDraw, state: function () { return state; }, cur: function () { return cur; } };
   }
 
   function boot() {
