@@ -44,3 +44,36 @@ article .postLabel[data-text="in"]::before,
   content: none !important;
   display: none !important;
 }
+
+/* Anh bia luon lap day khung, tranh 2 dai trang hai ben voi anh hep/vuong. */
+.widget .postThumbnail .imgThumb,
+.widget .itemThumbnail .imgThumb {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Avatar muc Tac gia dong bo tong nau-vang cua blog. */
+#Profile00 .profileImg {
+  background-image: url("https://trungtvbox2016.github.io/suyniem-images/theme/favicon-512.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-color: #fbf7ef !important;
+  border: 2px solid #c59b5f;
+  box-sizing: border-box;
+}
+
+/* An cac icon mang xa hoi de link rong (#). */
+#Profile00 .profileMedia li:has(> a[href="#"]),
+#Profile00 .profileMedia li:has(> a[href=""]),
+footer .aboutLinks li:has(> a[href="#"]),
+footer .aboutLinks li:has(> a[href=""]) {
+  display: none;
+}
+#Profile00 .profileMedia:not(:has(li > a:not([href="#"]):not([href=""]))),
+footer .aboutLinks:not(:has(li > a:not([href="#"]):not([href=""]))) {
+  display: none;
+}
