@@ -77,3 +77,174 @@ footer .aboutLinks li:has(> a[href=""]) {
 footer .aboutLinks:not(:has(li > a:not([href="#"]):not([href=""]))) {
   display: none;
 }
+
+/* Nut chia se Zalo & Sao chep link tren trang bai viet */
+.postShare .shareIcon.bb41-zalo a,
+.postShare .shareIcon.bb41-copy a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.postShare .shareIcon.bb41-zalo a {
+  color: #0068ff;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
+.postShare .shareIcon.bb41-copy a {
+  color: #6b4e31;
+}
+.postShare .bb41-share-toast {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12.5px;
+  color: #2e6b45;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.postShare .bb41-share-toast.show {
+  opacity: 1;
+}
+.darkMode .postShare .shareIcon.bb41-copy a {
+  color: #e5c47c;
+}
+.darkMode .postShare .bb41-share-toast {
+  color: #7cd89b;
+}
+
+/* Khoi Phung Vu Hom Nay o cot phai */
+.bb41-liturgy-widget {
+  margin-bottom: 26px;
+}
+.bb41-liturgy-card {
+  background: #fffaf2;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  border-radius: 10px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 3px 12px rgba(60, 40, 20, 0.06);
+  color: #3b2f2a;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.bb41-liturgy-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 12.5px;
+  color: #766353;
+  margin-bottom: 8px;
+}
+.bb41-liturgy-season {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(176, 141, 87, 0.14);
+  color: #5c4329;
+  margin-bottom: 8px;
+}
+.bb41-liturgy-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+.bb41-liturgy-title {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #5a231c;
+  margin: 0 0 6px;
+}
+.bb41-liturgy-commem {
+  font-size: 12.5px;
+  font-style: italic;
+  color: #6b5645;
+  margin: 0 0 8px;
+}
+.bb41-liturgy-readings {
+  border-top: 1px dashed rgba(176, 141, 87, 0.42);
+  padding-top: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #4a3a30;
+}
+.bb41-liturgy-readings div {
+  margin-bottom: 3px;
+}
+.bb41-liturgy-readings strong {
+  color: #6d4724;
+  font-weight: 600;
+}
+.bb41-liturgy-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.bb41-liturgy-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none !important;
+  text-align: center;
+  transition: background .15s ease, opacity .15s ease;
+}
+.bb41-liturgy-btn.primary {
+  background: #7a2e2e;
+  color: #fffaf2 !important;
+}
+.bb41-liturgy-btn.primary:hover {
+  background: #612222;
+}
+.bb41-liturgy-btn.secondary {
+  background: rgba(176, 141, 87, 0.16);
+  color: #5c4329 !important;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+}
+.bb41-liturgy-btn.secondary:hover {
+  background: rgba(176, 141, 87, 0.28);
+}
+.darkMode .bb41-liturgy-card {
+  background: #261e19;
+  border-color: rgba(199, 162, 98, 0.35);
+  color: #f5ead6;
+}
+.darkMode .bb41-liturgy-date,
+.darkMode .bb41-liturgy-commem {
+  color: #b8a389;
+}
+.darkMode .bb41-liturgy-season {
+  background: rgba(217, 185, 114, 0.15);
+  color: #e5c47c;
+}
+.darkMode .bb41-liturgy-title {
+  color: #f1cc85;
+}
+.darkMode .bb41-liturgy-readings {
+  color: #e6d7bf;
+  border-top-color: rgba(199, 162, 98, 0.3);
+}
+.darkMode .bb41-liturgy-readings strong {
+  color: #e5c47c;
+}
+.darkMode .bb41-liturgy-btn.secondary {
+  background: rgba(217, 185, 114, 0.14);
+  color: #f5ead6 !important;
+  border-color: rgba(217, 185, 114, 0.35);
+}
