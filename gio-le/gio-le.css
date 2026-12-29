@@ -68,7 +68,7 @@ body.darkMode #gl-app {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); border: 0;
 }
-#gl-app .hidden { display: none !important; }
+#gl-app .gl-hidden { display: none !important; }
 
 #gl-app .page-wrap {
   max-width: 960px;
@@ -77,7 +77,7 @@ body.darkMode #gl-app {
 }
 
 /* Header / Hero */
-#gl-app .hero {
+#gl-app .gl-hero {
   background: var(--surface);
   border: 1px solid var(--gold);
   border-radius: 18px;
@@ -86,7 +86,7 @@ body.darkMode #gl-app {
   margin-bottom: 14px;
 }
 
-#gl-app .hero-top {
+#gl-app .gl-hero-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -110,7 +110,7 @@ body.darkMode #gl-app {
 }
 #gl-app .cross-mark { color: var(--gold); font-size: 14px; }
 
-#gl-app .hero-actions {
+#gl-app .gl-hero-actions {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -145,7 +145,7 @@ body.darkMode #gl-app {
 #gl-app .icon-btn:hover { background: var(--gold-soft); transform: scale(1.04); }
 #gl-app .icon-btn.small { width: 30px; height: 30px; font-size: 14px; }
 
-#gl-app .hero-title {
+#gl-app .gl-hero-title {
   margin: 4px 0 4px;
   font-family: var(--font-display);
   font-weight: 700;
@@ -156,7 +156,7 @@ body.darkMode #gl-app {
   text-align: center;
 }
 
-#gl-app .hero-sub {
+#gl-app .gl-hero-sub {
   margin: 0 auto 14px;
   max-width: 60ch;
   text-align: center;
@@ -446,12 +446,12 @@ body.darkMode #gl-app .upcoming-banner {
   cursor: pointer;
   transition: all .15s ease;
 }
-#gl-app .pill.active {
+#gl-app .pill.gl-active {
   background: var(--accent);
   border-color: var(--accent);
   color: #fffaf0;
 }
-#gl-app .day-pill.active {
+#gl-app .day-pill.gl-active {
   background: var(--gold);
   border-color: var(--gold);
   color: #fffaf0;
@@ -821,7 +821,7 @@ body.darkMode #gl-app .upcoming-banner {
   margin: 0;
   padding: 8px 0 12px;
 }
-#gl-app .hero-top {
+#gl-app .gl-hero-top {
   justify-content: flex-end;
 }
 #gl-app button,
@@ -831,7 +831,7 @@ body.darkMode #gl-app .upcoming-banner {
   text-transform: none;
   letter-spacing: normal;
 }
-#gl-app .hero-title,
+#gl-app .gl-hero-title,
 #gl-app .church-name,
 #gl-app .modal-head h2 {
   font-family: var(--font-display);

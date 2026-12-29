@@ -94,9 +94,9 @@ function formatCountdown(sec) {
 function showToast(msg) {
   const el = $("toast");
   el.textContent = msg;
-  el.classList.remove("hidden");
+  el.classList.remove("gl-hidden");
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => el.classList.add("hidden"), 4200);
+  showToast._timer = setTimeout(() => el.classList.add("gl-hidden"), 4200);
 }
 
 // Data fetch with localStorage cache fallback
@@ -433,16 +433,16 @@ function renderChurchList() {
 
   if (total === 0) {
     listEl.innerHTML = '<div class="empty-state">Không tìm thấy nhà thờ nào phù hợp với bộ lọc. Hãy thử xóa bớt từ khóa hoặc chọn "Tất cả".</div>';
-    $("loadMoreWrap").classList.add("hidden");
+    $("loadMoreWrap").classList.add("gl-hidden");
     return;
   }
 
   listEl.innerHTML = state.filtered.slice(0, shown).map((c) => renderChurchCard(c, vn)).join("");
   if (shown < total) {
-    $("loadMoreWrap").classList.remove("hidden");
+    $("loadMoreWrap").classList.remove("gl-hidden");
     $("loadMoreBtn").textContent = "Xem thêm nhà thờ (còn " + (total - shown) + ")";
   } else {
-    $("loadMoreWrap").classList.add("hidden");
+    $("loadMoreWrap").classList.add("gl-hidden");
   }
 }
 
@@ -544,10 +544,10 @@ function renderRemindersBar() {
   const bar = $("remindersBar");
   const list = $("remindersList");
   if (state.reminders.length === 0) {
-    bar.classList.add("hidden");
+    bar.classList.add("gl-hidden");
     return;
   }
-  bar.classList.remove("hidden");
+  bar.classList.remove("gl-hidden");
   list.innerHTML = state.reminders.map((r) =>
     '<span class="reminder-tag">' +
       '<span>🔔 ' + esc(r.churchName) + ' · ' + esc(DAY_LABELS[r.dayKey]) + ' ' + esc(r.time) + '</span>' +
@@ -626,7 +626,7 @@ function openReminderModal(churchId, dayKey, hhmm) {
       '<button type="button" class="btn-primary" id="modalNotifBtn">🔔 Bật nhắc trên trình duyệt (trước 30 phút)</button>' +
       '<button type="button" class="btn-secondary" id="modalIcsBtn">📅 Tải lịch .ics (nhắc ngay cả khi đóng trình duyệt)</button>' +
     '</div>';
-  $("reminderModal").classList.remove("hidden");
+  $("reminderModal").classList.remove("gl-hidden");
 
   $("modalNotifBtn").onclick = async () => {
     await scheduleBrowserReminder(church, dayKey, hhmm);
@@ -639,7 +639,7 @@ function openReminderModal(churchId, dayKey, hhmm) {
 }
 
 function closeModal() {
-  $("reminderModal").classList.add("hidden");
+  $("reminderModal").classList.add("gl-hidden");
   state.activeModalData = null;
 }
 
@@ -705,15 +705,15 @@ function wireEvents() {
     $("provinceSelect").value = "";
     $("dioceseSelect").value = "";
     refreshDependentSelects();
-    document.querySelectorAll("#gl-app .pill").forEach((p) => p.classList.toggle("active", p.dataset.status === "with_times"));
-    document.querySelectorAll("#gl-app .day-pill").forEach((p) => p.classList.toggle("active", p.dataset.day === "today"));
+    document.querySelectorAll("#gl-app .pill").forEach((p) => p.classList.toggle("gl-active", p.dataset.status === "with_times"));
+    document.querySelectorAll("#gl-app .day-pill").forEach((p) => p.classList.toggle("gl-active", p.dataset.day === "today"));
     applyFilters();
   });
 
   document.querySelectorAll("#gl-app .pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.status = btn.dataset.status;
-      document.querySelectorAll("#gl-app .pill").forEach((p) => p.classList.toggle("active", p === btn));
+      document.querySelectorAll("#gl-app .pill").forEach((p) => p.classList.toggle("gl-active", p === btn));
       applyFilters();
     });
   });
@@ -721,7 +721,7 @@ function wireEvents() {
   document.querySelectorAll("#gl-app .day-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.dayFilter = btn.dataset.day;
-      document.querySelectorAll("#gl-app .day-pill").forEach((p) => p.classList.toggle("active", p === btn));
+      document.querySelectorAll("#gl-app .day-pill").forEach((p) => p.classList.toggle("gl-active", p === btn));
       renderChurchList();
     });
   });
