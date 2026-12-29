@@ -1313,3 +1313,79 @@ body.darkMode #gl-app#gl-app .report-btn:hover,
 #gl-app#gl-app .church-card .schedule-box {
   text-align: left !important;
 }
+
+/* Ghim giao xu & Tim gan toi (GPS) */
+#gl-app#gl-app .gl-extra-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--gold) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background .15s ease, color .15s ease, border-color .15s ease !important;
+}
+#gl-app#gl-app .gl-extra-pill:hover {
+  background: var(--gold-soft) !important;
+}
+#gl-app#gl-app .gl-extra-pill.gl-active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #fffaf2 !important;
+}
+#gl-app#gl-app .gl-extra-pill.gl-active span {
+  color: inherit !important;
+}
+#gl-app#gl-app .card-head-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+}
+#gl-app#gl-app .pin-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface-alt) !important;
+  color: var(--ink-soft) !important;
+  font-family: var(--font-ui) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+#gl-app#gl-app .pin-btn:hover {
+  border-color: var(--gold) !important;
+  color: var(--ink) !important;
+}
+#gl-app#gl-app .pin-btn.is-pinned {
+  background: var(--gold-soft) !important;
+  border-color: var(--gold) !important;
+  color: var(--warn) !important;
+  font-weight: 600 !important;
+}
+#gl-app#gl-app .church-card.is-pinned {
+  border-color: var(--gold) !important;
+  box-shadow: 0 4px 18px rgba(176, 141, 87, 0.18) !important;
+}
+#gl-app#gl-app .dist-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: var(--ok-soft) !important;
+  color: var(--ok) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
