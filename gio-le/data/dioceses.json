@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "updatedAtDisplay": "29/12/2026",
+  "dioceses": [
+    {
+      "id": "tgp-saigon",
+      "name": "Tổng Giáo phận Sài Gòn - TP. HCM",
+      "shortName": "TGP Sài Gòn",
+      "provinces": [
+        "Thành phố Hồ Chí Minh"
+      ],
+      "dataFile": "data/tgp-saigon.json",
+      "churchCount": 327,
+      "verifiedCount": 223,
+      "unverifiedCount": 104,
+      "status": "active",
+      "sources": [
+        "tgpsaigon.net",
+        "i-catholic.org",
+        "giothanhle.net"
+      ]
+    }
+  ]
+}
