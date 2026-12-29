@@ -209,10 +209,13 @@
       var sp = splitInfo(getText(box));
       if (sp) removeRange(box, sp.start, sp.end);
       var txt = getText(box).trim();
-      if (txt.length > 160) {
-        txt = txt.slice(0, 160);
+      var isCompact = el.matches('#PopularPosts000 .itemEntry, #PopularPosts00 .itemEntry');
+      var maxLen = isCompact ? 90 : 160;
+      var minCut = isCompact ? 50 : 100;
+      if (txt.length > maxLen) {
+        txt = txt.slice(0, maxLen);
         var cut = txt.lastIndexOf(' ');
-        if (cut > 100) txt = txt.slice(0, cut);
+        if (cut > minCut) txt = txt.slice(0, cut);
         txt = txt.replace(/[\s,;:.]+$/, '') + '\u2026';
       }
       if (txt || original) el.textContent = txt || original;
@@ -236,7 +239,7 @@
     if (sp) removeRange(el, sp.start, sp.end);
     rec.text = getText(el);
     rec.title = info.title;
-    if (!hasContent(rec.text) && el.matches('#Blog1 p.postEntry.snippet')) {
+    if (!hasContent(rec.text) && el.matches('#Blog1 p.postEntry.snippet, #PopularPosts000 .itemEntry, #PopularPosts00 .itemEntry')) {
       if (stripped || !hasContent(original)) {
         fillEmpty(el, rec, info, stripped ? beforeTitle : '');
       }
@@ -278,8 +281,67 @@
     }
   }
 
+  var LABEL_MAP = {
+    'suy-niem-loi-chua': 'Suy Niệm Lời Chúa',
+    'bai-viet': 'Bài Viết',
+    'phim-cong-giao': 'Phim Công Giáo',
+    'hoat-hinh': 'Hoạt Hình'
+  };
+
+  function polishUi() {
+    var i, j, k;
+    var tags = document.querySelectorAll('a[rel="tag"][data-text]');
+    for (i = 0; i < tags.length; i++) {
+      var raw = (tags[i].getAttribute('data-text') || '').trim();
+      var pretty = LABEL_MAP[raw.toLowerCase()];
+      if (pretty && raw !== pretty) {
+        tags[i].setAttribute('data-text', pretty);
+        tags[i].setAttribute('aria-label', pretty);
+      }
+    }
+    var titles = document.querySelectorAll('.labelName .labelTitle');
+    for (i = 0; i < titles.length; i++) {
+      var t = (titles[i].textContent || '').trim();
+      var p = LABEL_MAP[t.toLowerCase()];
+      if (p && t !== p) {
+        titles[i].textContent = p;
+        var link = titles[i].closest('a');
+        if (link) link.setAttribute('aria-label', p);
+      }
+    }
+    var lists = document.querySelectorAll('#Profile00 .profileMedia, footer .aboutLinks');
+    for (i = 0; i < lists.length; i++) {
+      var items = lists[i].querySelectorAll('li');
+      var shown = 0;
+      for (j = 0; j < items.length; j++) {
+        var a = items[j].querySelector('a');
+        var href = a ? (a.getAttribute('href') || '').trim() : '';
+        if (!href || href === '#') {
+          items[j].style.display = 'none';
+        } else {
+          shown++;
+        }
+      }
+      if (shown === 0) lists[i].style.display = 'none';
+    }
+    var credit = document.querySelector('footer .creditInner p');
+    if (credit) {
+      var nodes = textNodes(credit);
+      for (k = 0; k < nodes.length; k++) {
+        if (/All rights reserved\.?/i.test(nodes[k].nodeValue)) {
+          nodes[k].nodeValue = nodes[k].nodeValue.replace(/All rights reserved\.?/i, 'Bảo lưu mọi quyền.');
+        }
+      }
+    }
+    var leaked = document.querySelectorAll('#Blog1 article, #PopularPosts00 article, #PopularPosts00 .itemPopular');
+    for (i = 0; i < leaked.length; i++) {
+      if (leaked[i].closest('i, em')) leaked[i].style.fontStyle = 'normal';
+    }
+  }
+
   function run() {
     var i;
+    polishUi();
     processed = processed.filter(function (r) { return document.documentElement.contains(r.el); });
     var els = document.querySelectorAll(SNIPPETS);
     for (i = 0; i < els.length; i++) {
