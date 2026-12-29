@@ -2,6 +2,7 @@
 const REPORT_EMAIL = "trungtvbox2016@gmail.com";
 const CACHE_PREFIX = "giole_v1_";
 const REMINDERS_KEY = "giole_reminders_v1";
+const PINS_KEY = "giole_pins_v1";
 const PAGE_SIZE = 24;
 
 const DAY_KEYS = ["cn", "t2", "t3", "t4", "t5", "t6", "t7"];
@@ -28,8 +29,146 @@ const state = {
   status: "with_times",
   dayFilter: "today",
   reminders: [],
+  pins: [],
+  onlyPinned: false,
+  userLoc: null,
+  nearMeActive: false,
   activeModalData: null,
 };
+
+function loadPins() {
+  try {
+    const raw = localStorage.getItem(PINS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    state.pins = Array.isArray(arr) ? arr.filter((x) => typeof x === "string") : [];
+  } catch {
+    state.pins = [];
+  }
+}
+
+function savePins() {
+  try {
+    localStorage.setItem(PINS_KEY, JSON.stringify(state.pins));
+  } catch {}
+  updatePinFilterUi();
+}
+
+function isPinned(id) {
+  return state.pins.includes(id);
+}
+
+function togglePin(id) {
+  const c = state.churches.find((x) => x.id === id);
+  if (isPinned(id)) {
+    state.pins = state.pins.filter((x) => x !== id);
+    if (state.onlyPinned && state.pins.length === 0) state.onlyPinned = false;
+    savePins();
+    showToast("Đã bỏ ghim " + (c ? c.name : "nhà thờ") + ".");
+  } else {
+    state.pins = [id, ...state.pins];
+    savePins();
+    showToast("Đã ghim " + (c ? c.name : "nhà thờ") + " lên đầu danh sách.");
+  }
+  applyFilters();
+}
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatDist(km) {
+  if (!Number.isFinite(km)) return "";
+  if (km < 1) return Math.round(km * 1000) + " m";
+  return km.toFixed(1).replace(".", ",") + " km";
+}
+
+function getChurchDist(c) {
+  if (!state.userLoc || !c.lat || !c.lng) return Infinity;
+  return haversineKm(state.userLoc.lat, state.userLoc.lng, Number(c.lat), Number(c.lng));
+}
+
+function updatePinFilterUi() {
+  const countEl = document.getElementById("glPinCount");
+  if (countEl) countEl.textContent = String(state.pins.length);
+  const pinBtn = document.getElementById("glPinFilterBtn");
+  if (pinBtn) pinBtn.classList.toggle("gl-active", state.onlyPinned);
+  const gpsBtn = document.getElementById("glNearMeBtn");
+  if (gpsBtn) gpsBtn.classList.toggle("gl-active", state.nearMeActive);
+}
+
+function setupExtraTools() {
+  const firstPill = document.querySelector("#gl-app .pill");
+  if (!firstPill || !firstPill.parentElement || document.getElementById("glPinFilterBtn")) return;
+  const bar = firstPill.parentElement;
+
+  const pinBtn = document.createElement("button");
+  pinBtn.type = "button";
+  pinBtn.id = "glPinFilterBtn";
+  pinBtn.className = "gl-extra-pill";
+  pinBtn.innerHTML = '⭐ Đã ghim (<span id="glPinCount">' + state.pins.length + "</span>)";
+  pinBtn.addEventListener("click", () => {
+    if (!state.onlyPinned && state.pins.length === 0) {
+      showToast("Chưa có giáo xứ nào được ghim. Bấm ☆ Ghim trên thẻ nhà thờ để lưu.");
+      return;
+    }
+    state.onlyPinned = !state.onlyPinned;
+    updatePinFilterUi();
+    applyFilters();
+  });
+
+  const gpsBtn = document.createElement("button");
+  gpsBtn.type = "button";
+  gpsBtn.id = "glNearMeBtn";
+  gpsBtn.className = "gl-extra-pill";
+  gpsBtn.textContent = "📍 Gần tôi";
+  gpsBtn.addEventListener("click", () => {
+    if (state.nearMeActive) {
+      state.nearMeActive = false;
+      gpsBtn.textContent = "📍 Gần tôi";
+      updatePinFilterUi();
+      applyFilters();
+      showToast("Đã tắt sắp xếp theo vị trí.");
+      return;
+    }
+    if (!navigator.geolocation) {
+      showToast("Trình duyệt không hỗ trợ định vị GPS.");
+      return;
+    }
+    gpsBtn.disabled = true;
+    gpsBtn.textContent = "📍 Đang định vị…";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        state.userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        state.nearMeActive = true;
+        gpsBtn.disabled = false;
+        gpsBtn.textContent = "📍 Đang lọc gần tôi";
+        updatePinFilterUi();
+        applyFilters();
+        showToast("Đã sắp xếp các nhà thờ gần vị trí của bạn nhất.");
+      },
+      (err) => {
+        gpsBtn.disabled = false;
+        gpsBtn.textContent = "📍 Gần tôi";
+        const msg = err && err.code === 1
+          ? "Bạn chưa cấp quyền vị trí (GPS) cho trình duyệt."
+          : "Không lấy được vị trí GPS lúc này. Vui lòng thử lại.";
+        showToast(msg);
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    );
+  });
+
+  bar.appendChild(pinBtn);
+  bar.appendChild(gpsBtn);
+  updatePinFilterUi();
+}
 
 // Fletro cung co id="searchInput" tren thanh tim kiem cua blog: chi lay phan tu trong app.
 const $ = (id) => {
@@ -306,6 +445,7 @@ function applyFilters() {
   };
 
   const candidates = state.churches.filter((c) => {
+    if (state.onlyPinned && !isPinned(c.id)) return false;
     if (state.province && c.province !== state.province) return false;
     if (state.ward && c.ward !== state.ward) return false;
     if (state.dioceseId && c.dioceseId !== state.dioceseId) return false;
@@ -316,7 +456,18 @@ function applyFilters() {
   });
 
   if (tokens.length === 0) {
-    state.filtered = candidates.filter(matchesStatus);
+    state.filtered = state.onlyPinned ? candidates.slice() : candidates.filter(matchesStatus);
+    if (state.nearMeActive && state.userLoc) {
+      state.filtered.sort((a, b) =>
+        (getChurchDist(a) - getChurchDist(b)) ||
+        String(a.parishName || a.name).localeCompare(String(b.parishName || b.name), "vi")
+      );
+    } else if (state.pins.length > 0) {
+      state.filtered.sort((a, b) =>
+        (Number(!isPinned(a.id)) - Number(!isPinned(b.id))) ||
+        String(a.parishName || a.name).localeCompare(String(b.parishName || b.name), "vi")
+      );
+    }
   } else {
     const scores = new Map(candidates.map((c) => [c, searchScore(c, q, tokens)]));
     // Nha tho co ten khop van hien thi du chua xac minh gio le.
@@ -326,6 +477,8 @@ function applyFilters() {
     if (state.filtered.length === 0) state.filtered = candidates.slice();
     state.filtered.sort((a, b) =>
       (scores.get(a) - scores.get(b)) ||
+      (state.nearMeActive && state.userLoc ? (getChurchDist(a) - getChurchDist(b)) : 0) ||
+      (Number(!isPinned(a.id)) - Number(!isPinned(b.id))) ||
       (Number(a.status === "unverified") - Number(b.status === "unverified")) ||
       String(a.parishName || a.name).localeCompare(String(b.parishName || b.name), "vi")
     );
@@ -451,24 +604,9 @@ function groupScheduleRows(sched, dayFilter, todayKey) {
 }
 
 function buildReportMailto(c) {
-  const subject = "[Báo sửa giờ lễ] " + c.name + " - " + c.diocese;
-  const srcList = (c.sources || []).map((s) => "- " + s.name + ": " + s.url).join("\n");
-  const body = [
-    "Kính gửi Ban quản trị giole.pighub.uk,",
-    "",
-    "Tôi xin báo cập nhật / sửa giờ lễ cho nhà thờ:",
-    "- Nhà thờ: " + c.name,
-    "- Giáo hạt / Giáo phận: " + c.deanery + " · " + c.diocese,
-    "- Địa chỉ hiện tại: " + (c.address || "(chưa rõ)"),
-    "- Nguồn đang hiển thị:",
-    srcList,
-    "",
-    "Thông tin giờ lễ đúng (Chúa Nhật / Ngày thường / Thứ Bảy):",
-    "(Vui lòng điền giờ lễ mới và ngày áp dụng nếu biết)",
-    "",
-    "Xin cảm ơn!",
-  ].join("\n");
-  return "mailto:" + REPORT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  const qs = "church=" + encodeURIComponent(c.name) +
+    (c.address ? "&addr=" + encodeURIComponent(c.address) : "");
+  return "https://blogsuyniem.blogspot.com/p/lien-he.html?" + qs;
 }
 
 function renderChurchCard(c, vn) {
@@ -532,16 +670,28 @@ function renderChurchCard(c, vn) {
     '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name.split(" (")[0]) + '</a>'
   ).join(" · ");
 
-  return '<article class="church-card" id="card-' + esc(c.id) + '">' +
+  const pinned = isPinned(c.id);
+  const distKm = getChurchDist(c);
+  const distHtml = (state.nearMeActive && Number.isFinite(distKm))
+    ? '<span class="dist-badge">~' + esc(formatDist(distKm)) + '</span>'
+    : "";
+
+  return '<article class="church-card' + (pinned ? " is-pinned" : "") + '" id="card-' + esc(c.id) + '">' +
     '<div class="card-head">' +
       '<div>' +
-        '<h3 class="church-name">' + esc(c.name) + '</h3>' +
+        '<h3 class="church-name">' + (pinned ? '<span class="pin-star" aria-hidden="true">⭐ </span>' : "") + esc(c.name) + '</h3>' +
         '<div class="church-hierarchy">' + esc(c.diocese) + ' · ' + esc(c.deanery) + '</div>' +
       '</div>' +
-      badgeHtml +
+      '<div class="card-head-right">' +
+        '<button type="button" class="pin-btn' + (pinned ? " is-pinned" : "") + '" data-pin-church="' + esc(c.id) + '" title="' + (pinned ? "Bỏ ghim giáo xứ này" : "Ghim giáo xứ hay đi lên đầu danh sách") + '">' +
+          (pinned ? "⭐ Đã ghim" : "☆ Ghim") +
+        '</button>' +
+        badgeHtml +
+      '</div>' +
     '</div>' +
     '<div class="church-addr">' +
       '<span>📍 ' + esc(c.address || "TP. Hồ Chí Minh") + '</span>' +
+      distHtml +
       (c.legacyAddress ? '<span class="legacy-tag">Địa chỉ cũ</span>' : "") +
       '<a class="map-link" href="' + esc(mapHref) + '" target="_blank" rel="noopener">Chỉ đường ↗</a>' +
     '</div>' +
@@ -552,7 +702,7 @@ function renderChurchCard(c, vn) {
         '<span>Cập nhật: <strong>' + esc(c.checkedAtDisplay) + '</strong></span>' +
         '<span>Nguồn: ' + srcLinks + '</span>' +
       '</div>' +
-      '<a class="report-btn" href="' + esc(buildReportMailto(c)) + '" data-report-church="' + esc(c.name) + '">✎ Báo sửa giờ lễ</a>' +
+      '<a class="report-btn" href="' + esc(buildReportMailto(c)) + '" target="_blank" rel="noopener" data-report-church="' + esc(c.name) + '">✎ Báo sửa giờ lễ</a>' +
     '</div>' +
   '</article>';
 }
@@ -863,6 +1013,11 @@ function wireEvents() {
     state.deanery = "";
     state.status = "with_times";
     state.dayFilter = "today";
+    state.onlyPinned = false;
+    state.nearMeActive = false;
+    const gpsBtn = document.getElementById("glNearMeBtn");
+    if (gpsBtn) gpsBtn.textContent = "📍 Gần tôi";
+    updatePinFilterUi();
     $("searchInput").value = "";
     $("provinceSelect").value = "";
     $("dioceseSelect").value = "";
@@ -901,8 +1056,13 @@ function wireEvents() {
     if (e.key === "Escape") closeModal();
   });
 
-  // Delegated clicks for remind, .ics, focus church, cancel reminder
+  // Delegated clicks for pin, remind, .ics, focus church, cancel reminder
   document.addEventListener("click", (e) => {
+    const pinBtn = e.target.closest("[data-pin-church]");
+    if (pinBtn) {
+      togglePin(pinBtn.dataset.pinChurch);
+      return;
+    }
     const remBtn = e.target.closest("[data-remind-church]");
     if (remBtn) {
       openReminderModal(remBtn.dataset.remindChurch, remBtn.dataset.remindDay, remBtn.dataset.remindTime);
@@ -937,7 +1097,9 @@ function wireEvents() {
 }
 
 loadReminders();
+loadPins();
 setupProminentSearch();
+setupExtraTools();
 wireEvents();
 startTicker();
 loadData().catch((err) => {
