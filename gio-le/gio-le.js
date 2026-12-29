@@ -396,7 +396,7 @@ function renderUpcoming() {
       '<div class="up-sub">' + esc(sub) + (m.note ? " · " + esc(m.note) : "") + '</div>' +
       '<div class="up-actions">' +
         '<button type="button" class="up-btn primary" data-remind-church="' + esc(m.church.id) + '" data-remind-day="' + esc(m.dayKey) + '" data-remind-time="' + esc(m.time) + '">🔔 Nhắc 30p</button>' +
-        '<button type="button" class="up-btn" data-ics-church="' + esc(m.church.id) + '" data-ics-day="' + esc(m.dayKey) + '" data-ics-time="' + esc(m.time) + '">📅 .ics</button>' +
+        '<button type="button" class="up-btn" data-ics-church="' + esc(m.church.id) + '" data-ics-day="' + esc(m.dayKey) + '" data-ics-time="' + esc(m.time) + '" title="Lưu vào ứng dụng Lịch trên điện thoại hoặc máy tính">📅 Lưu lịch</button>' +
         '<button type="button" class="up-btn" data-focus-church="' + esc(m.church.id) + '">Xem</button>' +
       '</div>' +
     '</div>';
@@ -502,7 +502,7 @@ function renderChurchCard(c, vn) {
           const isNext = r.isToday && it.time === nextToday;
           return '<button type="button" class="time-chip' + (isNext ? " next-up" : "") + '" ' +
             'data-remind-church="' + esc(c.id) + '" data-remind-day="' + esc(r.dayKey) + '" data-remind-time="' + esc(it.time) + '" ' +
-            'title="Bấm để đặt nhắc trước 30 phút hoặc tải lịch .ics">' +
+            'title="Bấm để đặt nhắc trước 30 phút hoặc lưu vào Lịch">' +
             '<span>' + esc(it.time) + '</span>' +
             (it.note ? '<span class="time-note">(' + esc(it.note) + ')</span>' : "") +
             '<span class="chip-bell" aria-hidden="true">🔔</span>' +
@@ -565,7 +565,7 @@ function renderChurchList() {
 
   $("resultsMeta").innerHTML =
     '<span>Hiển thị <strong>' + shown + ' / ' + total + '</strong> nhà thờ</span>' +
-    '<span>Bấm vào bất kỳ giờ lễ nào để đặt nhắc trước 30 phút hoặc tải lịch .ics</span>';
+    '<span>Bấm vào bất kỳ giờ lễ nào để đặt nhắc trước 30 phút hoặc lưu vào Lịch</span>';
 
   if (total === 0) {
     listEl.innerHTML = '<div class="empty-state">Không tìm thấy nhà thờ nào phù hợp với bộ lọc. Hãy thử xóa bớt từ khóa hoặc chọn "Tất cả".</div>';
@@ -656,7 +656,7 @@ function downloadIcs(church, dayKey, hhmm) {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast("Đã tải file lịch (.ics) nhắc trước 30 phút!");
+  showToast("Đã tải lịch nhắc trước 30 phút! Mở file để thêm vào ứng dụng Lịch.");
 }
 
 // Reminders management
@@ -717,7 +717,7 @@ function scheduleBrowserReminder(church, dayKey, hhmm) {
   } else if (alreadyGranted) {
     showToast("Đã bật thông báo trình duyệt trước 30 phút cho lễ " + hhmm + " tại " + church.name);
   } else {
-    showToast("Đã bật nhắc trước 30 phút cho lễ " + hhmm + " tại " + church.name + " (nên tải thêm .ics nếu đóng tab).");
+    showToast("Đã bật nhắc trước 30 phút cho lễ " + hhmm + " tại " + church.name + " (nên bấm Lưu lịch để nhắc ngay cả khi đóng trình duyệt).");
     if ("Notification" in window && Notification.permission === "default") {
       try {
         Promise.resolve(Notification.requestPermission()).then((perm) => {
@@ -760,7 +760,7 @@ function openReminderModal(churchId, dayKey, hhmm) {
     '<p>Lần lễ kế tiếp: <strong>' + esc(formatCountdown(occ.diffSec)) + '</strong> (giờ VN GMT+7). Hệ thống sẽ nhắc bạn <strong>trước 30 phút</strong>.</p>' +
     '<div class="modal-actions">' +
       '<button type="button" class="btn-primary" id="modalNotifBtn">🔔 Bật nhắc trên trình duyệt (trước 30 phút)</button>' +
-      '<button type="button" class="btn-secondary" id="modalIcsBtn">📅 Tải lịch .ics (nhắc ngay cả khi đóng trình duyệt)</button>' +
+      '<button type="button" class="btn-secondary" id="modalIcsBtn">📅 Lưu lịch (nhắc ngay cả khi đóng trình duyệt)</button>' +
     '</div>';
   $("reminderModal").classList.remove("gl-hidden");
 
