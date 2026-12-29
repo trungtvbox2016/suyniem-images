@@ -31,7 +31,16 @@ const state = {
   activeModalData: null,
 };
 
-const $ = (id) => document.getElementById(id);
+// Fletro cung co id="searchInput" tren thanh tim kiem cua blog: chi lay phan tu trong app.
+const $ = (id) => {
+  const root = document.getElementById("gl-app") || document.querySelector(".page-wrap");
+  const actual = id === "searchInput" && document.getElementById("gl-search-input") ? "gl-search-input" : id;
+  if (root) {
+    const el = root.querySelector('[id="' + actual + '"]');
+    if (el) return el;
+  }
+  return document.getElementById(actual);
+};
 
 function esc(str) {
   return String(str ?? "")
@@ -183,23 +192,147 @@ function updateStatusPillCounts() {
   $("pillUnverified").textContent = "Chưa xác minh (" + unverified + ")";
 }
 
+let pendingSearch = false;
+let searchDebounceTimer = null;
+const searchResultNodes = [];
+
+// Dua o tim kiem len ngay duoi tieu de va luu y, giu nguyen HTML nhung.
+function setupProminentSearch() {
+  const input = $("searchInput");
+  const row = input && input.closest(".search-row");
+  const upcoming = $("upcomingSection");
+  if (!row || !upcoming || $("glSearchPanel")) return;
+
+  const panel = document.createElement("section");
+  panel.id = "glSearchPanel";
+  panel.className = "gl-search-panel";
+  panel.setAttribute("aria-label", "Tìm nhà thờ");
+
+  const label = row.querySelector('label[for="searchInput"]');
+  // Tach khoi o tim kiem chung cua theme Blogger.
+  const appLabel = label;
+  input.id = "gl-search-input";
+  if (appLabel) appLabel.setAttribute("for", "gl-search-input");
+  if (label) {
+    label.classList.remove("sr-only");
+    label.classList.add("gl-search-label");
+    label.textContent = "Tìm nhanh nhà thờ";
+    panel.appendChild(label);
+  }
+
+  const field = document.createElement("div");
+  field.className = "gl-search-field";
+  input.parentNode.insertBefore(field, input);
+  field.appendChild(input);
+  const icon = document.createElement("span");
+  icon.className = "gl-search-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>';
+  field.appendChild(icon);
+
+  input.placeholder = "Gõ tên nhà thờ, giáo xứ... (không dấu cũng được)";
+  input.setAttribute("aria-label", "Tìm nhà thờ, giáo xứ");
+  input.setAttribute("aria-controls", "churchList");
+  input.setAttribute("enterkeyhint", "search");
+
+  row.classList.add("gl-search-row");
+  panel.appendChild(row);
+  const slot = document.createElement("div");
+  slot.id = "glSearchResults";
+  slot.className = "gl-search-results";
+  panel.appendChild(slot);
+  upcoming.parentNode.insertBefore(panel, upcoming);
+
+  for (const id of ["resultsMeta", "churchList", "loadMoreWrap"]) {
+    const node = $(id);
+    const marker = document.createComment("gl:" + id);
+    node.parentNode.insertBefore(marker, node);
+    searchResultNodes.push({ node, marker });
+  }
+}
+
+function placeSearchResults() {
+  const slot = $("glSearchResults");
+  if (!slot) return;
+  const searching = normVi(state.search).length > 0;
+  $("glSearchPanel").classList.toggle("gl-searching", searching);
+  for (const { node, marker } of searchResultNodes) {
+    if (searching) {
+      if (node.parentNode !== slot) slot.appendChild(node);
+    } else if (node.previousSibling !== marker) {
+      marker.parentNode.insertBefore(node, marker.nextSibling);
+    }
+  }
+}
+
+function searchNorm(str) {
+  return normVi(str).replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// Diem cang thap cang khop: ten nha tho duoc uu tien hon dia chi / giao hat.
+function searchScore(c, q, tokens) {
+  const strip = (s) => s.replace(/^(nha tho|giao xu|giao ho)\s+/, "");
+  const shortQ = strip(q);
+  let best = 100;
+  for (const n of [searchNorm(c.name), searchNorm(c.parishName || c.name)]) {
+    const short = strip(n);
+    let score = 100;
+    if (n === q || short === shortQ) score = 0;
+    else if (short.startsWith(shortQ + " ")) score = 10;
+    else if ((" " + n + " ").includes(" " + shortQ + " ")) score = 20;
+    else if (n.includes(shortQ)) score = 30;
+    else if (short.startsWith(shortQ)) score = 35;
+    else if (tokens.every((t) => n.includes(t))) score = 40;
+    if (score < best) best = score;
+  }
+  return best;
+}
+
 function applyFilters() {
-  const q = normVi(state.search);
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = null;
+  if (pendingSearch) state.search = $("searchInput").value;
+  pendingSearch = false;
+
+  const rawQ = normVi(state.search);
+  const q = searchNorm(rawQ) || rawQ;
   const tokens = q ? q.split(" ").filter(Boolean) : [];
 
-  state.filtered = state.churches.filter((c) => {
+  const matchesStatus = (c) => {
     if (state.status === "with_times" && c.status === "unverified") return false;
     if (state.status === "conflict" && c.status !== "conflict") return false;
     if (state.status === "unverified" && c.status !== "unverified") return false;
+    return true;
+  };
+
+  const candidates = state.churches.filter((c) => {
     if (state.province && c.province !== state.province) return false;
     if (state.ward && c.ward !== state.ward) return false;
     if (state.dioceseId && c.dioceseId !== state.dioceseId) return false;
     if (state.deanery && c.deanery !== state.deanery) return false;
-    if (tokens.length > 0 && !tokens.every((t) => c._search.includes(t))) return false;
-    return true;
+    if (tokens.length === 0) return true;
+    if (!c._searchNorm) c._searchNorm = searchNorm(c._search || "");
+    return tokens.every((t) => c._searchNorm.includes(t));
   });
 
+  if (tokens.length === 0) {
+    state.filtered = candidates.filter(matchesStatus);
+  } else {
+    const scores = new Map(candidates.map((c) => [c, searchScore(c, q, tokens)]));
+    // Nha tho co ten khop van hien thi du chua xac minh gio le.
+    state.filtered = candidates.filter((c) =>
+      matchesStatus(c) || (state.status === "with_times" && scores.get(c) < 100)
+    );
+    if (state.filtered.length === 0) state.filtered = candidates.slice();
+    state.filtered.sort((a, b) =>
+      (scores.get(a) - scores.get(b)) ||
+      (Number(a.status === "unverified") - Number(b.status === "unverified")) ||
+      String(a.parishName || a.name).localeCompare(String(b.parishName || b.name), "vi")
+    );
+  }
+
   state.visibleCount = PAGE_SIZE;
+  placeSearchResults();
   renderChurchList();
   renderUpcoming();
 }
@@ -353,7 +486,10 @@ function renderChurchCard(c, vn) {
   if (c.status === "unverified") {
     bodyHtml = '<div class="unverified-box"><strong>Chưa xác minh giờ lễ:</strong> Nguồn chính thống hiện chưa niêm yết lịch lễ cụ thể cho cơ sở này. Nếu bạn có lịch lễ mới nhất, xin bấm <em>Báo sửa giờ lễ</em> bên dưới.</div>';
   } else {
-    const rows = groupScheduleRows(c.schedule, state.dayFilter, vn.dayKey);
+    let rows = groupScheduleRows(c.schedule, state.dayFilter, vn.dayKey);
+    if (rows.length === 0 && normVi(state.search)) {
+      rows = groupScheduleRows(c.schedule, "today", vn.dayKey);
+    }
     // Find next upcoming time today for highlight
     const todayTimes = (c.schedule?.[vn.dayKey] || []).map((x) => x.time);
     const nextToday = todayTimes.find((t) => parseTimeToSec(t) > vn.totalSeconds) || null;
@@ -666,9 +802,32 @@ function startTicker() {
 
 // Wire events
 function wireEvents() {
-  $("searchInput").addEventListener("input", (e) => {
-    state.search = e.target.value;
+  const searchInput = $("searchInput");
+  const runSearch = () => {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
+    pendingSearch = false;
+    state.search = searchInput.value;
     applyFilters();
+  };
+  const queueSearch = () => {
+    pendingSearch = true;
+    clearTimeout(searchDebounceTimer);
+    if (!searchInput.value.trim()) runSearch();
+    else searchDebounceTimer = setTimeout(runSearch, 150);
+  };
+  searchInput.addEventListener("input", queueSearch);
+  searchInput.addEventListener("compositionend", queueSearch);
+  searchInput.addEventListener("search", () => {
+    if (searchInput.value !== state.search) runSearch();
+  });
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) {
+      e.preventDefault();
+      runSearch();
+      // Ket qua da nam ngay duoi o tim; tren dien thoai chi dong ban phim.
+      if (window.matchMedia && window.matchMedia("(max-width: 719px)").matches) searchInput.blur();
+    }
   });
 
   $("provinceSelect").addEventListener("change", (e) => {
@@ -694,6 +853,9 @@ function wireEvents() {
   });
 
   $("clearFiltersBtn").addEventListener("click", () => {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
+    pendingSearch = false;
     state.search = "";
     state.province = "";
     state.ward = "";
@@ -775,6 +937,7 @@ function wireEvents() {
 }
 
 loadReminders();
+setupProminentSearch();
 wireEvents();
 startTicker();
 loadData().catch((err) => {
