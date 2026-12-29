@@ -1,0 +1,46 @@
+/* bb41-fixes.css - Blog's Suy Niem. Sua loi giao dien Fletro Pro 6.0. */
+/* Slider: ten class cua slide dang hien la .is-active. */
+.snls .snls-slide:not(.is-active) .snls-cap {
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+.snls .snls-slide.is-active .snls-cap {
+  opacity: 1;
+  transition: opacity .3s ease .15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snls .snls-slide .snls-cap,
+  .snls .snls-slide.is-active .snls-cap,
+  .snls .snls-slide:not(.is-active) .snls-cap {
+    transition: none;
+  }
+}
+
+/* Khoang dem cho hai the ben trai va ben phai tren may tinh. Mobile <=896px giu nguyen. */
+@media screen and (min-width: 897px) {
+  #PopularPosts000 .itemPopulars.itemSlide .item-1 > .itemContent,
+  #PopularPosts000 .itemPopulars.itemSlide .item-5 > .itemContent {
+    padding: 0 18px 16px;
+    box-sizing: border-box;
+  }
+  #PopularPosts000 .itemPopulars.itemSlide .itemBox > .itemContent {
+    padding-right: 18px;
+    box-sizing: border-box;
+  }
+}
+
+/* Viet hoa chu trong giao dien. */
+.blogTitle .postMode::before {
+  content: "Lưới";
+}
+.gridMode .blogTitle .postMode::before {
+  content: "Danh sách";
+}
+footer .toTop::before {
+  content: "Lên đầu trang";
+}
+article .postLabel[data-text="in"]::before,
+.postLabel[data-text="in"]::before {
+  content: none !important;
+  display: none !important;
+}
