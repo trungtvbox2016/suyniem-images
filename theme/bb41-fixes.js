@@ -373,6 +373,181 @@
     return false;
   }
 
+  function copyTextSafe(text, cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, function () {
+        fallbackCopy(text, cb);
+      });
+    } else {
+      fallbackCopy(text, cb);
+    }
+  }
+  function fallbackCopy(text, cb) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb(!!ok);
+    } catch (e) { cb(false); }
+  }
+
+  function initPostShareTools() {
+    var bars = document.querySelectorAll('.postShare .shareContent');
+    if (!bars.length) return;
+    var url = location.href.split('#')[0];
+    var title = (document.querySelector('h1.postTitle, .postTitle') || document.querySelector('title')).textContent.trim();
+    for (var i = 0; i < bars.length; i++) {
+      var bar = bars[i];
+      if (bar.querySelector('.bb41-zalo')) continue;
+      var toast = document.createElement('span');
+      toast.className = 'bb41-share-toast';
+      var showMsg = (function (tEl) {
+        var tid = null;
+        return function (msg) {
+          tEl.textContent = msg;
+          tEl.classList.add('show');
+          clearTimeout(tid);
+          tid = setTimeout(function () { tEl.classList.remove('show'); }, 2600);
+        };
+      })(toast);
+
+      var zaloWrap = document.createElement('div');
+      zaloWrap.className = 'shareIcon bb41-zalo';
+      var zaloA = document.createElement('a');
+      zaloA.href = '#';
+      zaloA.setAttribute('role', 'button');
+      zaloA.setAttribute('aria-label', 'Chia sẻ qua Zalo');
+      zaloA.title = 'Chia sẻ qua Zalo';
+      zaloA.textContent = 'Zalo';
+      zaloA.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+          navigator.share({ title: title, text: title, url: url }).catch(function () {});
+          return;
+        }
+        copyTextSafe(title + '\n' + url, function (ok) {
+          showMsg(ok ? 'Đã chép link — dán vào Zalo để gửi!' : 'Mở Zalo để chia sẻ!');
+          window.open('https://chat.zalo.me/', '_blank', 'noopener');
+        });
+      });
+      zaloWrap.appendChild(zaloA);
+
+      var copyWrap = document.createElement('div');
+      copyWrap.className = 'shareIcon bb41-copy';
+      var copyA = document.createElement('a');
+      copyA.href = '#';
+      copyA.setAttribute('role', 'button');
+      copyA.setAttribute('aria-label', 'Sao chép liên kết bài viết');
+      copyA.title = 'Sao chép link bài viết';
+      copyA.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      copyA.addEventListener('click', function (e) {
+        e.preventDefault();
+        copyTextSafe(url, function (ok) {
+          showMsg(ok ? '✓ Đã sao chép link!' : 'Không sao chép được link.');
+        });
+      });
+      copyWrap.appendChild(copyA);
+
+      var fb = bar.querySelector('.shareIcon.facebook');
+      if (fb && fb.nextSibling) {
+        bar.insertBefore(copyWrap, fb.nextSibling);
+        bar.insertBefore(zaloWrap, copyWrap);
+      } else {
+        bar.appendChild(zaloWrap);
+        bar.appendChild(copyWrap);
+      }
+      bar.appendChild(toast);
+    }
+  }
+
+  function loadScriptsSeq(urls, idx, done) {
+    if (idx >= urls.length) { done(); return; }
+    var s = document.createElement('script');
+    s.src = urls[idx];
+    s.async = false;
+    s.onload = function () { loadScriptsSeq(urls, idx + 1, done); };
+    s.onerror = function () {};
+    document.head.appendChild(s);
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function initLiturgyWidget() {
+    if (document.getElementById('bb41LiturgyToday')) return;
+    if (/\/p\/lich-cong-giao\.html/i.test(location.pathname)) return;
+    var side = document.getElementById('side-widget');
+    if (!side) return;
+
+    var base = 'https://trungtvbox2016.github.io/suyniem-images/lich/';
+    var render = function () {
+      if (typeof window.SNLich === 'undefined') return;
+      var now = new Date(Date.now() + 7 * 3600000);
+      var y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate();
+      var info = window.SNLich.day(y, m, d);
+      if (!info) return;
+
+      var colorMap = { w: '#f7f3e8', r: '#b3261e', v: '#6a3d8f', g: '#2f7d4f', p: '#e7a1b4', k: '#222222' };
+      var dotColor = colorMap[info.color] || '#f7f3e8';
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var solarStr = (info.thu ? info.thu + ', ' : '') + pad(d) + '/' + pad(m) + '/' + y;
+      var lunarStr = info.lunar ? (info.lunar.day + '/' + info.lunar.month + (info.lunar.leap ? ' nhuận' : '') + ' ÂL') : '';
+      var commemHtml = (info.commem && info.commem.length)
+        ? '<p class="bb41-liturgy-commem">' + escHtml(info.commem[0]) + '</p>'
+        : '';
+
+      var rd = info.readings || {};
+      var rdLines = [];
+      if (rd.r1) rdLines.push('<div><strong>Bài đọc 1:</strong> ' + escHtml(rd.r1) + '</div>');
+      if (rd.ps) rdLines.push('<div><strong>Đáp ca:</strong> ' + escHtml(rd.ps) + '</div>');
+      if (rd.r2) rdLines.push('<div><strong>Bài đọc 2:</strong> ' + escHtml(rd.r2) + '</div>');
+      if (rd.g) rdLines.push('<div><strong>Tin Mừng:</strong> ' + escHtml(rd.g) + '</div>');
+      var rdHtml = rdLines.length ? '<div class="bb41-liturgy-readings">' + rdLines.join('') + '</div>' : '';
+
+      var box = document.createElement('div');
+      box.className = 'widget bb41-liturgy-widget';
+      box.id = 'bb41LiturgyToday';
+      box.innerHTML =
+        '<h3 class="title">Phụng Vụ Hôm Nay</h3>' +
+        '<div class="bb41-liturgy-card">' +
+          '<div class="bb41-liturgy-date"><span>' + escHtml(solarStr) + '</span><span>' + escHtml(lunarStr) + '</span></div>' +
+          '<div class="bb41-liturgy-season"><span class="bb41-liturgy-dot" style="background:' + dotColor + '"></span>' +
+            escHtml(info.season || 'Phụng vụ') + (info.colorName ? ' · Áo ' + escHtml(info.colorName) : '') +
+          '</div>' +
+          '<p class="bb41-liturgy-title">' + escHtml(info.title || '') + '</p>' +
+          commemHtml +
+          rdHtml +
+          '<div class="bb41-liturgy-actions">' +
+            '<a class="bb41-liturgy-btn primary" href="/p/lich-cong-giao.html">📅 Xem Lịch</a>' +
+            '<a class="bb41-liturgy-btn secondary" href="/p/gio-le.html">⛪ Giờ Lễ</a>' +
+          '</div>' +
+        '</div>';
+
+      var prof = document.getElementById('Profile00');
+      if (prof && prof.parentNode === side) side.insertBefore(box, prof);
+      else side.insertBefore(box, side.firstChild);
+    };
+
+    if (typeof window.SNLich !== 'undefined') {
+      render();
+    } else {
+      loadScriptsSeq([
+        base + 'src/lunar.js',
+        base + 'src/sanctorale.js',
+        base + 'data/lectionary.js',
+        base + 'src/engine.js'
+      ], 0, render);
+    }
+  }
+
   function init() {
     run();
     if (window.MutationObserver) {
@@ -388,6 +563,8 @@
     function onLoad() {
       loaded = true;
       run();
+      initPostShareTools();
+      initLiturgyWidget();
     }
     if (document.readyState === 'complete') onLoad();
     else window.addEventListener('load', onLoad);
