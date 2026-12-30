@@ -116,6 +116,78 @@
         "i-catholic.org",
         "giothanhle.net"
       ]
+    },
+    {
+      "id": "gp-vinhlong",
+      "name": "Giáo phận Vĩnh Long",
+      "shortName": "GP Vĩnh Long",
+      "provinces": [
+        "Tỉnh Vĩnh Long",
+        "Tỉnh Đồng Tháp"
+      ],
+      "dataFile": "data/gp-vinhlong.json",
+      "churchCount": 169,
+      "verifiedCount": 169,
+      "unverifiedCount": 0,
+      "status": "active",
+      "sources": [
+        "giothanhle.net",
+        "i-catholic.org"
+      ]
+    },
+    {
+      "id": "gp-cantho",
+      "name": "Giáo phận Cần Thơ",
+      "shortName": "GP Cần Thơ",
+      "provinces": [
+        "Thành phố Cần Thơ",
+        "Tỉnh Cà Mau"
+      ],
+      "dataFile": "data/gp-cantho.json",
+      "churchCount": 147,
+      "verifiedCount": 147,
+      "unverifiedCount": 0,
+      "status": "active",
+      "sources": [
+        "giothanhle.net",
+        "i-catholic.org"
+      ]
+    },
+    {
+      "id": "gp-mytho",
+      "name": "Giáo phận Mỹ Tho",
+      "shortName": "GP Mỹ Tho",
+      "provinces": [
+        "Tỉnh Tây Ninh",
+        "Tỉnh Đồng Tháp"
+      ],
+      "dataFile": "data/gp-mytho.json",
+      "churchCount": 96,
+      "verifiedCount": 96,
+      "unverifiedCount": 0,
+      "status": "active",
+      "sources": [
+        "giothanhle.net",
+        "i-catholic.org"
+      ]
+    },
+    {
+      "id": "gp-longxuyen",
+      "name": "Giáo phận Long Xuyên",
+      "shortName": "GP Long Xuyên",
+      "provinces": [
+        "Thành phố Cần Thơ",
+        "Tỉnh An Giang"
+      ],
+      "dataFile": "data/gp-longxuyen.json",
+      "churchCount": 69,
+      "verifiedCount": 69,
+      "unverifiedCount": 0,
+      "status": "active",
+      "sources": [
+        "giothanhle.net",
+        "i-catholic.org"
+      ]
     }
   ]
 }
