@@ -503,6 +503,7 @@ function getUpcomingMasses(limit = 3) {
     ? state.filtered
     : state.churches;
 
+  const nearMode = Boolean(state.nearMeActive && state.userLoc);
   const candidates = [];
   for (const c of pool) {
     if (c.status === "unverified") continue;
@@ -523,11 +524,36 @@ function getUpcomingMasses(limit = 3) {
             dayKey: dKey,
             dayLabel: dayOffset === 0 ? "Hôm nay (" + DAY_LABELS[dKey] + ")" : "Ngày mai (" + DAY_LABELS[dKey] + ")",
             diffSec,
+            distKm: nearMode ? getChurchDist(c) : Infinity,
           });
           break; // earliest future mass for this church on this day
         }
       }
       if (candidates.length > 0 && candidates[candidates.length - 1].church === c) break;
+    }
+  }
+
+  if (nearMode) {
+    const withGeo = candidates
+      .filter((x) => Number.isFinite(x.distKm))
+      .sort((a, b) => a.distKm - b.distKm);
+
+    if (withGeo.length > 0) {
+      let nearby = null;
+      for (const radiusKm of [3, 8, 20, 50]) {
+        const within = withGeo.filter((x) => x.distKm <= radiusKm);
+        if (within.length >= limit) {
+          nearby = within.slice(0, 10);
+          break;
+        }
+      }
+      if (!nearby) nearby = withGeo.slice(0, Math.max(limit, 6));
+      nearby.sort((a, b) =>
+        (a.diffSec - b.diffSec) ||
+        (a.distKm - b.distKm) ||
+        a.church.parishName.localeCompare(b.church.parishName, "vi")
+      );
+      return nearby.slice(0, limit);
     }
   }
 
@@ -538,6 +564,16 @@ function getUpcomingMasses(limit = 3) {
 function renderUpcoming() {
   const vn = getVnNow();
   $("upcomingDayLabel").textContent = DAY_LABELS[vn.dayKey] + ", " + pad2(vn.day) + "/" + pad2(vn.month) + "/" + vn.year + " · Giờ VN (GMT+7)";
+  const kickerEl = document.querySelector("#upcomingSection .upcoming-kicker");
+  if (kickerEl) {
+    if (state.nearMeActive && state.userLoc) {
+      kickerEl.textContent = "SẮP DIỄN RA · GẦN TÔI";
+    } else if (state.onlyPinned) {
+      kickerEl.textContent = "SẮP DIỄN RA · ĐÃ GHIM";
+    } else {
+      kickerEl.textContent = "SẮP DIỄN RA";
+    }
+  }
   const list = getUpcomingMasses(3);
   const box = $("upcomingContent");
   if (list.length === 0) {
@@ -545,7 +581,8 @@ function renderUpcoming() {
     return;
   }
   box.innerHTML = '<div class="upcoming-grid">' + list.map((m) => {
-    const sub = [m.church.ward || m.church.deanery, m.dayLabel].filter(Boolean).join(" · ");
+    const distPart = (state.nearMeActive && Number.isFinite(m.distKm)) ? ("📍 ~" + formatDist(m.distKm)) : "";
+    const sub = [distPart, m.church.ward || m.church.deanery, m.dayLabel].filter(Boolean).join(" · ");
     return '<div class="up-card">' +
       '<div class="up-row">' +
         '<span class="up-time">' + esc(m.time) + '</span>' +
