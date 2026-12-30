@@ -1,7 +1,7 @@
 
 const REPORT_EMAIL = "trungtvbox2016@gmail.com";
 const CACHE_PREFIX = "giole_v2_";
-const DATA_VER = "20261230a";
+const DATA_VER = "20261230b";
 const REMINDERS_KEY = "giole_reminders_v1";
 const PINS_KEY = "giole_pins_v1";
 const PAGE_SIZE = 24;
