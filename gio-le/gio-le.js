@@ -282,7 +282,7 @@ async function loadData() {
   }
   state.churches = all;
   populateFilters();
-  const subEl = document.querySelector("#gioleApp .hero-sub, #gioleApp .gl-sub, #gioleApp p");
+  const subEl = [...document.querySelectorAll(".gl-app p, .gl-hero p, .hero-sub, p")].find((el) => /Giai đoạn 1/i.test(el.textContent || ""));
   if (subEl && /Giai đoạn 1/i.test(subEl.textContent || "")) {
     const dioNames = state.dioceses.filter((d) => d.status === "active").map((d) => d.shortName).join(", ");
     subEl.innerHTML = "Tổng hợp từ nguồn chính thống các Giáo phận &amp; HĐGMVN · <strong>" + state.dioceses.length + " Giáo phận</strong> (" + dioNames + ")";
