@@ -6,6 +6,7 @@
   if (!root) return;
 
   var DATA_BASE = (root.getAttribute('data-base') || 'https://trungtvbox2016.github.io/suyniem-images/kinh-thanh/data/').replace(/\/?$/, '/');
+  var DATA_VER = '?v=20261230d';
   var KEY_LAST = 'kt_last_read_v1';
   var KEY_MARKS = 'kt_bookmarks_v1';
   var KEY_PREFS = 'kt_prefs_v1';
@@ -133,15 +134,16 @@
 
   function findBookMeta(id) {
     if (!state.index) return null;
+    var target = id === 'hr' ? 'dt' : id;
     for (var i = 0; i < state.index.books.length; i++) {
-      if (state.index.books[i].id === id) return state.index.books[i];
+      if (state.index.books[i].id === target) return state.index.books[i];
     }
     return null;
   }
 
   function loadGroup(groupKey) {
     if (state.groupCache[groupKey]) return Promise.resolve(state.groupCache[groupKey]);
-    return fetch(DATA_BASE + groupKey + '.json')
+    return fetch(DATA_BASE + groupKey + '.json' + DATA_VER)
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -162,10 +164,9 @@
   function openBook(bookId, chapNum, pushHash) {
     var meta = findBookMeta(bookId);
     if (!meta) return;
-    var targetCh = Number(chapNum) || meta.chapterNums[0] || 1;
+    var targetCh = (chapNum === 0 || chapNum === '0') ? 0 : (Number(chapNum) || (meta.chapterNums.indexOf(1) >= 0 ? 1 : meta.chapterNums[0]));
     if (meta.chapterNums.indexOf(targetCh) < 0) {
-      if (bookId === '1v' && targetCh === 5) targetCh = 4;
-      else targetCh = meta.chapterNums[0] || 1;
+      targetCh = meta.chapterNums.indexOf(1) >= 0 ? 1 : meta.chapterNums[0];
     }
     state.view = 'read';
     state.bookId = meta.id;
@@ -237,6 +238,9 @@
 
   function formatVerseHtml(text, isPoetic) {
     var safe = esc(text);
+    if (safe.indexOf('⟦') >= 0) {
+      return safe.replace(/⟦([^⟧]+)⟧/g, '<sup class="kt-v">$1</sup>');
+    }
     if (isPoetic) {
       safe = safe.replace(/(^|\n)\((\d{1,3})\)\s*/g, '$1<sup class="kt-v">$2</sup>');
       return safe;
@@ -256,7 +260,7 @@
       var sc = book.chapters[si];
       var paras = sc.t.split(/\n\n+/);
       for (var pi = 0; pi < paras.length && hits.length < 25; pi++) {
-        var pTxt = paras[pi].replace(/^@@H@@/, '');
+        var pTxt = paras[pi].replace(/^@@[HP]@@/, '').replace(/⟦([^⟧]+)⟧/g, '$1 ').replace(/\s+/g, ' ').trim();
         if (normVi(pTxt).indexOf(qNorm) >= 0) {
           var preview = pTxt.length > 180 ? pTxt.slice(0, 180) + '…' : pTxt;
           hits.push({ n: sc.n, label: sc.l || ((isPsalm ? 'Thánh Vịnh ' : 'Chương ') + sc.n), preview: preview });
@@ -424,16 +428,20 @@
       if (!blk) continue;
       if (blk.indexOf('@@H@@') === 0) {
         textHtml += '<h3 class="kt-subhead">' + esc(blk.slice(5)) + '</h3>';
+      } else if (blk.indexOf('@@P@@') === 0) {
+        textHtml += '<p class="kt-para kt-poetic" data-copy-para="1" title="Bấm để sao chép đoạn Lời Chúa này">' + formatVerseHtml(blk.slice(5), true) + '</p>';
       } else {
         textHtml += '<p class="kt-para' + (isPoetic ? ' kt-poetic' : '') + '" data-copy-para="1" title="Bấm để sao chép đoạn Lời Chúa này">' + formatVerseHtml(blk, isPoetic) + '</p>';
       }
     }
 
+    var prevLabel = prevCh ? (prevCh.l || ((isPsalm ? 'Tv ' : 'Chương ') + prevCh.n)) : 'Đầu sách';
+    var nextLabel = nextCh ? (nextCh.l || ((isPsalm ? 'Tv ' : 'Chương ') + nextCh.n)) : 'Hết sách';
     var pagerHtml =
       '<div class="kt-pager">' +
-        '<button type="button" class="kt-btn"' + (prevCh ? ' data-go-ch="' + esc(prevCh.n) + '"' : ' disabled') + '>‹ ' + (prevCh ? (isPsalm ? 'Tv ' : 'Chương ') + prevCh.n : 'Đầu sách') + '</button>' +
+        '<button type="button" class="kt-btn"' + (prevCh ? ' data-go-ch="' + esc(prevCh.n) + '"' : ' disabled') + '>‹ ' + esc(prevLabel) + '</button>' +
         '<button type="button" class="kt-btn" data-toggle-ch="1">☰ Mục lục ' + (isPsalm ? 'Thánh Vịnh' : 'chương') + '</button>' +
-        '<button type="button" class="kt-btn primary"' + (nextCh ? ' data-go-ch="' + esc(nextCh.n) + '"' : ' disabled') + '>' + (nextCh ? (isPsalm ? 'Tv ' : 'Chương ') + nextCh.n : 'Hết sách') + ' ›</button>' +
+        '<button type="button" class="kt-btn primary"' + (nextCh ? ' data-go-ch="' + esc(nextCh.n) + '"' : ' disabled') + '>' + esc(nextLabel) + ' ›</button>' +
       '</div>';
 
     root.innerHTML =
@@ -621,7 +629,7 @@
   // Boot
   loadStorage();
   root.innerHTML = '<div class="kt-loading">Đang tải Mục lục Kinh Thánh…</div>';
-  fetch(DATA_BASE + 'index.json')
+  fetch(DATA_BASE + 'index.json' + DATA_VER)
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
