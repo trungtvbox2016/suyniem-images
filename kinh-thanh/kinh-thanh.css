@@ -1,0 +1,561 @@
+/* Kinh Thanh Cong Giao (CGKPV) - Blog's Suy Niem */
+#kt-app {
+  --kt-bg: #fbf6ea;
+  --kt-surface: #fffaf2;
+  --kt-surface-alt: #f5ecda;
+  --kt-ink: #352923;
+  --kt-ink-soft: #59483e;
+  --kt-muted: #7a6656;
+  --kt-gold: #b08d57;
+  --kt-gold-soft: rgba(176, 141, 87, 0.16);
+  --kt-accent: #7a2e2e;
+  --kt-accent-hover: #602121;
+  --kt-border: rgba(176, 141, 87, 0.38);
+  --kt-shadow: 0 3px 16px rgba(60, 40, 20, 0.08);
+  --kt-font-serif: "Lora", "Noto Serif", Georgia, serif;
+  --kt-font-ui: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --kt-read-size: 18px;
+  font-family: var(--kt-font-serif);
+  color: var(--kt-ink);
+  max-width: 960px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+body.darkMode #kt-app,
+#mainContent.darkMode #kt-app {
+  --kt-bg: #1b1511;
+  --kt-surface: #251d18;
+  --kt-surface-alt: #2f251e;
+  --kt-ink: #f3e8d4;
+  --kt-ink-soft: #dccdb5;
+  --kt-muted: #b09b82;
+  --kt-gold: #c9a464;
+  --kt-gold-soft: rgba(217, 185, 114, 0.15);
+  --kt-accent: #d4776a;
+  --kt-accent-hover: #e28d81;
+  --kt-border: rgba(201, 164, 100, 0.34);
+  --kt-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+#kt-app *, #kt-app *::before, #kt-app *::after {
+  box-sizing: border-box;
+}
+
+/* Header & Quote */
+#kt-app .kt-hero {
+  background: var(--kt-surface);
+  border: 1px solid var(--kt-border);
+  border-radius: 14px;
+  padding: 26px 24px 22px;
+  text-align: center;
+  box-shadow: var(--kt-shadow);
+  margin-bottom: 20px;
+}
+#kt-app .kt-hero-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--kt-accent);
+  letter-spacing: 0.01em;
+}
+#kt-app .kt-hero-sub {
+  margin: 0 0 14px;
+  font-family: var(--kt-font-ui);
+  font-size: 13px;
+  color: var(--kt-muted);
+}
+#kt-app .kt-hero-quote {
+  margin: 0 auto;
+  max-width: 680px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--kt-border);
+  border-bottom: 1px solid var(--kt-border);
+  font-size: 15.5px;
+  font-style: italic;
+  color: var(--kt-ink-soft);
+}
+#kt-app .kt-hero-quote cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--kt-muted);
+}
+
+/* Search & Quick Jump */
+#kt-app .kt-search-panel {
+  background: var(--kt-surface);
+  border: 1px solid var(--kt-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--kt-shadow);
+}
+#kt-app .kt-search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#kt-app .kt-search-input {
+  flex: 1;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-bg);
+  color: var(--kt-ink);
+  font-family: var(--kt-font-ui);
+  font-size: 14.5px;
+  outline: none;
+}
+#kt-app .kt-search-input:focus {
+  border-color: var(--kt-accent);
+}
+#kt-app .kt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-surface-alt);
+  color: var(--kt-ink);
+  font-family: var(--kt-font-ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+#kt-app .kt-btn:hover {
+  background: var(--kt-gold-soft);
+  border-color: var(--kt-gold);
+}
+#kt-app .kt-btn.primary {
+  background: var(--kt-accent);
+  border-color: var(--kt-accent);
+  color: #fffaf2;
+}
+#kt-app .kt-btn.primary:hover {
+  background: var(--kt-accent-hover);
+}
+#kt-app .kt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+body.darkMode #kt-app .kt-btn.primary,
+#mainContent.darkMode #kt-app .kt-btn.primary {
+  color: #1b1511;
+}
+
+#kt-app .kt-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+#kt-app .kt-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-bg);
+  color: var(--kt-ink-soft);
+  font-family: var(--kt-font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+#kt-app .kt-pill.active {
+  background: var(--kt-accent);
+  border-color: var(--kt-accent);
+  color: #fffaf2;
+}
+body.darkMode #kt-app .kt-pill.active,
+#mainContent.darkMode #kt-app .kt-pill.active {
+  color: #1b1511;
+}
+
+#kt-app .kt-resume-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+/* Book Index Grid */
+#kt-app .kt-testament-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--kt-gold);
+}
+#kt-app .kt-testament-head h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--kt-accent);
+}
+#kt-app .kt-testament-head span {
+  font-family: var(--kt-font-ui);
+  font-size: 12.5px;
+  color: var(--kt-muted);
+}
+#kt-app .kt-group-title {
+  margin: 14px 0 8px;
+  font-family: var(--kt-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--kt-muted);
+}
+#kt-app .kt-book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 9px;
+}
+#kt-app .kt-book-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-surface);
+  color: var(--kt-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+#kt-app .kt-book-card:hover {
+  border-color: var(--kt-accent);
+  background: var(--kt-gold-soft);
+  transform: translateY(-1px);
+}
+#kt-app .kt-book-abbr {
+  flex-shrink: 0;
+  min-width: 44px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--kt-gold-soft);
+  color: var(--kt-accent);
+  font-family: var(--kt-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+#kt-app .kt-book-meta {
+  min-width: 0;
+  flex: 1;
+}
+#kt-app .kt-book-name {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--kt-ink);
+}
+#kt-app .kt-book-ch {
+  display: block;
+  font-family: var(--kt-font-ui);
+  font-size: 11.5px;
+  color: var(--kt-muted);
+  margin-top: 2px;
+}
+
+/* Reader Toolbar */
+#kt-app .kt-toolbar {
+  position: sticky;
+  top: 58px;
+  z-index: 20;
+  background: var(--kt-surface);
+  border: 1px solid var(--kt-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  box-shadow: var(--kt-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#kt-app .kt-select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-bg);
+  color: var(--kt-ink);
+  font-family: var(--kt-font-ui);
+  font-size: 13.5px;
+  max-width: 240px;
+}
+#kt-app .kt-tool-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+#kt-app .kt-icon-btn {
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-bg);
+  color: var(--kt-ink);
+  font-family: var(--kt-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#kt-app .kt-icon-btn:hover,
+#kt-app .kt-icon-btn.active {
+  background: var(--kt-gold-soft);
+  border-color: var(--kt-gold);
+}
+
+/* Chapter Picker Drawer */
+#kt-app .kt-drawer {
+  background: var(--kt-surface);
+  border: 1px solid var(--kt-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--kt-shadow);
+}
+#kt-app .kt-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: var(--kt-font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--kt-accent);
+}
+#kt-app .kt-ch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+#kt-app .kt-ch-num {
+  padding: 7px 4px;
+  border-radius: 7px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-bg);
+  color: var(--kt-ink);
+  font-family: var(--kt-font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+}
+#kt-app .kt-ch-num:hover {
+  border-color: var(--kt-accent);
+  background: var(--kt-gold-soft);
+}
+#kt-app .kt-ch-num.active {
+  background: var(--kt-accent);
+  border-color: var(--kt-accent);
+  color: #fffaf2;
+  font-weight: 700;
+}
+body.darkMode #kt-app .kt-ch-num.active,
+#mainContent.darkMode #kt-app .kt-ch-num.active {
+  color: #1b1511;
+}
+
+/* Search in Book */
+#kt-app .kt-book-search-results {
+  margin-top: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#kt-app .kt-hit {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--kt-border);
+  background: var(--kt-bg);
+  color: var(--kt-ink);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+#kt-app .kt-hit:hover {
+  border-color: var(--kt-accent);
+}
+#kt-app .kt-hit strong {
+  color: var(--kt-accent);
+  font-family: var(--kt-font-ui);
+  font-size: 12.5px;
+  display: block;
+  margin-bottom: 2px;
+}
+#kt-app .kt-hit mark {
+  background: rgba(217, 185, 114, 0.45);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+/* Reading Sheet */
+#kt-app .kt-sheet {
+  background: var(--kt-surface);
+  border: 1px solid var(--kt-border);
+  border-radius: 14px;
+  padding: 28px 30px 26px;
+  box-shadow: var(--kt-shadow);
+}
+#kt-app .kt-sheet-head {
+  text-align: center;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--kt-border);
+}
+#kt-app .kt-sheet-book {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--kt-accent);
+}
+#kt-app .kt-sheet-chap {
+  margin: 0;
+  font-family: var(--kt-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--kt-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+#kt-app .kt-content {
+  font-size: var(--kt-read-size);
+  line-height: 1.85;
+  color: var(--kt-ink);
+}
+#kt-app .kt-content h3.kt-subhead {
+  margin: 22px 0 8px;
+  font-size: calc(var(--kt-read-size) * 1.02);
+  font-weight: 700;
+  color: var(--kt-accent);
+  line-height: 1.45;
+}
+#kt-app .kt-content p.kt-para {
+  margin: 0 0 14px;
+  text-align: justify;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background .15s ease;
+  cursor: pointer;
+}
+#kt-app .kt-content p.kt-para:hover {
+  background: var(--kt-gold-soft);
+}
+#kt-app .kt-content p.kt-para.kt-poetic {
+  text-align: left;
+  white-space: pre-line;
+  padding-left: 14px;
+  border-left: 2px solid var(--kt-border);
+}
+#kt-app .kt-v {
+  font-family: var(--kt-font-ui);
+  font-size: 0.68em;
+  font-weight: 700;
+  color: var(--kt-gold);
+  vertical-align: super;
+  margin-right: 2px;
+  user-select: none;
+}
+#kt-app.kt-hide-verses .kt-v {
+  display: none;
+}
+#kt-app .kt-copy-hint {
+  margin-top: 16px;
+  font-family: var(--kt-font-ui);
+  font-size: 12px;
+  color: var(--kt-muted);
+  text-align: center;
+}
+
+/* Bottom Chapter Navigation */
+#kt-app .kt-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--kt-border);
+  flex-wrap: wrap;
+}
+
+#kt-app .kt-loading {
+  text-align: center;
+  padding: 36px 16px;
+  font-family: var(--kt-font-ui);
+  color: var(--kt-muted);
+}
+
+#kt-app .kt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: #2f221b;
+  color: #fffaf2;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--kt-font-ui);
+  font-size: 13.5px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  z-index: 9999;
+}
+#kt-app .kt-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#kt-app .kt-hidden {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  #kt-app .kt-sheet {
+    padding: 20px 16px;
+  }
+  #kt-app .kt-toolbar {
+    top: 52px;
+    padding: 8px 10px;
+  }
+  #kt-app .kt-tool-group {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  #kt-app .kt-select {
+    max-width: 100%;
+    flex: 1;
+  }
+  #kt-app .kt-book-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  #kt-app .kt-book-card {
+    padding: 8px 9px;
+    gap: 7px;
+  }
+  #kt-app .kt-book-name {
+    font-size: 13.5px;
+  }
+}
