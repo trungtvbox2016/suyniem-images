@@ -86,7 +86,7 @@
   function loadStorage() {
     try {
       var p = JSON.parse(localStorage.getItem(KEY_PREFS) || 'null');
-      if (p && typeof p.size === 'number') state.prefs.size = Math.min(26, Math.max(14, p.size));
+      if (p && typeof p.size === 'number') state.prefs.size = Math.min(28, Math.max(14, p.size));
       if (p && typeof p.hideVerses === 'boolean') state.prefs.hideVerses = p.hideVerses;
     } catch (e) {}
     try {
@@ -152,12 +152,18 @@
       });
   }
 
+  function scrollToAppTop() {
+    var top = root.getBoundingClientRect().top + window.scrollY - 76;
+    if (window.scrollY > top + 24) {
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  }
+
   function openBook(bookId, chapNum, pushHash) {
     var meta = findBookMeta(bookId);
     if (!meta) return;
     var targetCh = Number(chapNum) || meta.chapterNums[0] || 1;
     if (meta.chapterNums.indexOf(targetCh) < 0) {
-      // Handle 1 Kings ch 5 combined into ch 4
       if (bookId === '1v' && targetCh === 5) targetCh = 4;
       else targetCh = meta.chapterNums[0] || 1;
     }
@@ -180,8 +186,7 @@
     loadGroup(meta.group).then(function (groupObj) {
       state.bookData = groupObj[meta.id] || null;
       render();
-      var top = root.getBoundingClientRect().top + window.scrollY - 70;
-      if (window.scrollY > top + 40) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      scrollToAppTop();
     }).catch(function () {
       root.innerHTML = '<div class="kt-loading">Không tải được dữ liệu sách. Vui lòng thử tải lại trang.</div>';
     });
@@ -195,9 +200,9 @@
       try { history.pushState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
     }
     render();
+    scrollToAppTop();
   }
 
-  // Parse quick citation like "Ga 3,16", "Tv 23", "1 Cr 13", "Sang the 1"
   function parseQuickJump(raw) {
     if (!state.index) return null;
     var q = normVi(raw);
@@ -214,7 +219,12 @@
       var bId = b.id;
       var bAbbr = normVi(b.abbr).replace(/\s+/g, '');
       var bName = normVi(b.name);
-      var bShort = bName.replace(/^(sach|tin mung theo thanh|thu|ngon su)\s+/g, '').replace(/^(1|2|3)\s+gui\s+(tin huu|ong)\s+/, '$1 ').replace(/^gui\s+(tin huu|ong)\s+/, '').replace(/^(1|2|3)\s+cua\s+thanh\s+/, '$1 ').replace(/^cua\s+thanh\s+/, '');
+      var bShort = bName
+        .replace(/^(sach|tin mung theo thanh|thu|ngon su)\s+/g, '')
+        .replace(/^(1|2|3)\s+gui\s+(tin huu|ong)\s+/, '$1 ')
+        .replace(/^gui\s+(tin huu|ong)\s+/, '')
+        .replace(/^(1|2|3)\s+cua\s+thanh\s+/, '$1 ')
+        .replace(/^cua\s+thanh\s+/, '');
       if (compact === bId || compact === bAbbr || bookPart === bShort || bookPart === bName) {
         exact = b; break;
       }
@@ -228,14 +238,37 @@
   function formatVerseHtml(text, isPoetic) {
     var safe = esc(text);
     if (isPoetic) {
-      // Psalms style: (1) text...
       safe = safe.replace(/(^|\n)\((\d{1,3})\)\s*/g, '$1<sup class="kt-v">$2</sup>');
       return safe;
     }
-    // Prose style: leading verse number or inline verse number after sentence/punctuation
     safe = safe.replace(/^(\d{1,3})\s+/, '<sup class="kt-v">$1</sup>');
     safe = safe.replace(/([.!?;:”"\)\s])(\d{1,3})\s+(?=[A-ZĐÀÁẢÃẠĂẮẰẲẴẶÂẤẦẨẪẬÈÉẺẼẸÊẾỀỂỄỆÌÍỈĨỊÒÓỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢÙÚỦŨỤƯỨỪỬỮỰỲÝỶỸỴ“"(\[])/g, '$1<sup class="kt-v">$2</sup>');
     return safe;
+  }
+
+  function buildBookSearchResultsHtml(book, qRaw) {
+    var qTrim = (qRaw || '').trim();
+    if (qTrim.length < 2) return '';
+    var isPsalm = book.id === 'tv';
+    var qNorm = normVi(qTrim);
+    var hits = [];
+    for (var si = 0; si < book.chapters.length && hits.length < 25; si++) {
+      var sc = book.chapters[si];
+      var paras = sc.t.split(/\n\n+/);
+      for (var pi = 0; pi < paras.length && hits.length < 25; pi++) {
+        var pTxt = paras[pi].replace(/^@@H@@/, '');
+        if (normVi(pTxt).indexOf(qNorm) >= 0) {
+          var preview = pTxt.length > 180 ? pTxt.slice(0, 180) + '…' : pTxt;
+          hits.push({ n: sc.n, label: sc.l || ((isPsalm ? 'Thánh Vịnh ' : 'Chương ') + sc.n), preview: preview });
+        }
+      }
+    }
+    if (hits.length) {
+      return hits.map(function (h) {
+        return '<button type="button" class="kt-hit" data-go-ch="' + esc(h.n) + '"><strong>' + esc(h.label) + '</strong><span>' + esc(h.preview) + '</span></button>';
+      }).join('');
+    }
+    return '<div class="kt-loading" style="padding:14px;">Không tìm thấy cụm từ “' + esc(qTrim) + '” trong ' + esc(book.name) + '.</div>';
   }
 
   function renderIndex() {
@@ -343,7 +376,6 @@
     var chapTitle = ch.l || ((isPsalm ? 'Thánh Vịnh ' : 'Chương ') + ch.n);
     var marked = isBookmarked(book.id, ch.n);
 
-    // Build book select options grouped by testament
     var cuOpts = '', tuOpts = '';
     for (var bi = 0; bi < state.index.books.length; bi++) {
       var b = state.index.books[bi];
@@ -352,8 +384,8 @@
       else tuOpts += opt;
     }
 
-    // Chapter drawer
-    var chDrawerHtml = '';
+    // Modal for Chapter Picker (always opens centered in viewport from top OR bottom button)
+    var modalHtml = '';
     if (state.showChDrawer) {
       var nums = '';
       for (var ci = 0; ci < book.chapters.length; ci++) {
@@ -361,49 +393,30 @@
         var lbl = cObj.l ? cObj.l.replace(/^Chương\s+/i, '') : String(cObj.n);
         nums += '<button type="button" class="kt-ch-num' + (cObj.n === ch.n ? ' active' : '') + '" data-go-ch="' + esc(cObj.n) + '">' + esc(lbl) + '</button>';
       }
-      chDrawerHtml =
-        '<div class="kt-drawer">' +
-          '<div class="kt-drawer-head"><span>Chọn ' + (isPsalm ? 'Thánh Vịnh' : 'Chương') + ' (' + book.chapters.length + ')</span><button type="button" class="kt-icon-btn" data-toggle-ch="1">Đóng</button></div>' +
-          '<div class="kt-ch-grid">' + nums + '</div>' +
+      modalHtml =
+        '<div class="kt-modal-backdrop" data-close-modal="1">' +
+          '<div class="kt-modal" role="dialog" aria-modal="true" aria-label="Chọn chương">' +
+            '<div class="kt-drawer-head">' +
+              '<span class="kt-drawer-title">' + esc(book.name) + ' · Chọn ' + (isPsalm ? 'Thánh Vịnh' : 'Chương') + ' (' + book.chapters.length + ')</span>' +
+              '<button type="button" class="kt-icon-btn" data-close-modal="1">✕ Đóng</button>' +
+            '</div>' +
+            '<div class="kt-ch-grid">' + nums + '</div>' +
+          '</div>' +
+        '</div>';
+    } else if (state.showSearchDrawer) {
+      modalHtml =
+        '<div class="kt-modal-backdrop" data-close-modal="1">' +
+          '<div class="kt-modal" role="dialog" aria-modal="true" aria-label="Tìm trong sách">' +
+            '<div class="kt-drawer-head">' +
+              '<span class="kt-drawer-title">Tìm trong ' + esc(book.name) + '</span>' +
+              '<button type="button" class="kt-icon-btn" data-close-modal="1">✕ Đóng</button>' +
+            '</div>' +
+            '<input type="search" id="ktBookSearchInput" class="kt-search-input" value="' + esc(state.bookSearchQ) + '" placeholder="Nhập từ khóa muốn tìm trong sách này (vd: tình yêu, ánh sáng)…" />' +
+            '<div id="ktBookSearchResults" class="kt-book-search-results">' + buildBookSearchResultsHtml(book, state.bookSearchQ) + '</div>' +
+          '</div>' +
         '</div>';
     }
 
-    // Search in current book drawer
-    var searchDrawerHtml = '';
-    if (state.showSearchDrawer) {
-      var hitsHtml = '';
-      var qRaw = state.bookSearchQ.trim();
-      if (qRaw.length >= 2) {
-        var qNorm = normVi(qRaw);
-        var hits = [];
-        for (var si = 0; si < book.chapters.length && hits.length < 25; si++) {
-          var sc = book.chapters[si];
-          var paras = sc.t.split(/\n\n+/);
-          for (var pi = 0; pi < paras.length && hits.length < 25; pi++) {
-            var pTxt = paras[pi].replace(/^@@H@@/, '');
-            if (normVi(pTxt).indexOf(qNorm) >= 0) {
-              var preview = pTxt.length > 180 ? pTxt.slice(0, 180) + '…' : pTxt;
-              hits.push({ n: sc.n, label: sc.l || ((isPsalm ? 'Thánh Vịnh ' : 'Chương ') + sc.n), preview: preview });
-            }
-          }
-        }
-        if (hits.length) {
-          hitsHtml = '<div class="kt-book-search-results">' + hits.map(function (h) {
-            return '<button type="button" class="kt-hit" data-go-ch="' + esc(h.n) + '"><strong>' + esc(h.label) + '</strong><span>' + esc(h.preview) + '</span></button>';
-          }).join('') + '</div>';
-        } else {
-          hitsHtml = '<div class="kt-loading" style="padding:14px;">Không tìm thấy cụm từ “' + esc(qRaw) + '” trong ' + esc(book.name) + '.</div>';
-        }
-      }
-      searchDrawerHtml =
-        '<div class="kt-drawer">' +
-          '<div class="kt-drawer-head"><span>Tìm trong ' + esc(book.name) + '</span><button type="button" class="kt-icon-btn" data-toggle-search="1">Đóng</button></div>' +
-          '<input type="search" id="ktBookSearchInput" class="kt-search-input" value="' + esc(state.bookSearchQ) + '" placeholder="Nhập từ khóa muốn tìm trong sách này (vd: tình yêu, ánh sáng)…" />' +
-          hitsHtml +
-        '</div>';
-    }
-
-    // Format chapter blocks
     var blocks = (ch.t || '').split(/\n\n+/);
     var textHtml = '';
     for (var k = 0; k < blocks.length; k++) {
@@ -440,8 +453,7 @@
           '<button type="button" class="kt-icon-btn" data-copy-link="1" title="Sao chép liên kết chương này">🔗</button>' +
         '</div>' +
       '</div>' +
-      chDrawerHtml +
-      searchDrawerHtml +
+      modalHtml +
       '<div class="kt-sheet">' +
         '<div class="kt-sheet-head">' +
           '<h2 class="kt-sheet-book">' + esc(book.name) + '</h2>' +
@@ -478,6 +490,12 @@
   // Event delegation
   root.addEventListener('click', function (e) {
     var t = e.target;
+    if (t.hasAttribute && t.hasAttribute('data-close-modal')) {
+      state.showChDrawer = false;
+      state.showSearchDrawer = false;
+      render();
+      return;
+    }
     var openBtn = t.closest('[data-open-book]');
     if (openBtn) {
       openBook(openBtn.getAttribute('data-open-book'), openBtn.getAttribute('data-open-ch'));
@@ -515,9 +533,14 @@
     var fontBtn = t.closest('[data-font]');
     if (fontBtn) {
       var delta = parseInt(fontBtn.getAttribute('data-font'), 10) * 2;
-      state.prefs.size = Math.min(26, Math.max(14, state.prefs.size + delta));
-      savePrefs();
-      showToast('Cỡ chữ: ' + state.prefs.size + 'px');
+      var nextSize = Math.min(28, Math.max(14, state.prefs.size + delta));
+      if (nextSize === state.prefs.size) {
+        showToast(delta < 0 ? 'Đã ở cỡ chữ nhỏ nhất (14px)' : 'Đã ở cỡ chữ lớn nhất (28px)');
+      } else {
+        state.prefs.size = nextSize;
+        savePrefs();
+        showToast('Cỡ chữ: ' + state.prefs.size + 'px');
+      }
       return;
     }
     if (t.closest('[data-toggle-verses]')) {
@@ -538,7 +561,6 @@
     }
     var para = t.closest('[data-copy-para]');
     if (para && state.bookData) {
-      // Only copy if user didn't drag-select text
       var sel = window.getSelection ? String(window.getSelection()) : '';
       if (sel.trim()) return;
       var txt = para.textContent.replace(/\s+/g, ' ').trim();
@@ -567,12 +589,9 @@
       }
     } else if (e.target && e.target.id === 'ktBookSearchInput') {
       state.bookSearchQ = e.target.value;
-      var p2 = e.target.selectionStart;
-      render();
-      var inp2 = document.getElementById('ktBookSearchInput');
-      if (inp2) {
-        inp2.focus();
-        try { inp2.setSelectionRange(p2, p2); } catch (err) {}
+      var box = document.getElementById('ktBookSearchResults');
+      if (box && state.bookData) {
+        box.innerHTML = buildBookSearchResultsHtml(state.bookData, state.bookSearchQ);
       }
     }
   });
@@ -586,6 +605,14 @@
       } else {
         showToast('Hãy gõ tên sách hoặc trích dẫn, ví dụ: Ga 3, Mt 5, Tv 23');
       }
+    }
+  });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && (state.showChDrawer || state.showSearchDrawer)) {
+      state.showChDrawer = false;
+      state.showSearchDrawer = false;
+      render();
     }
   });
 
