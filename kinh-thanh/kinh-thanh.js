@@ -306,7 +306,7 @@
       '<div class="kt-hero">' +
         '<h2 class="kt-hero-title">✝ Kinh Thánh Công Giáo</h2>' +
         '<p class="kt-hero-sub">Trọn bộ 73 sách Cựu Ước &amp; Tân Ước · ' + esc(idx.translation) + '</p>' +
-        '<blockquote class="kt-hero-quote">“Không biết Kinh Thánh là không biết Đức Ki-tô.”<cite>— Thánh Giê-rô-ni-mô</cite></blockquote>' +
+        '<div class="kt-hero-quote">“Không biết Kinh Thánh là không biết Đức Ki-tô.”<span class="kt-hero-cite">— Thánh Giê-rô-ni-mô</span></div>' +
       '</div>' +
       '<div class="kt-search-panel">' +
         '<form id="ktJumpForm" class="kt-search-row">' +
@@ -442,15 +442,15 @@
       '</div>' +
       chDrawerHtml +
       searchDrawerHtml +
-      '<article class="kt-sheet">' +
-        '<header class="kt-sheet-head">' +
+      '<div class="kt-sheet">' +
+        '<div class="kt-sheet-head">' +
           '<h2 class="kt-sheet-book">' + esc(book.name) + '</h2>' +
           '<p class="kt-sheet-chap">' + esc(chapTitle) + ' · ' + esc(book.abbr) + ' ' + esc(ch.n) + '</p>' +
-        '</header>' +
+        '</div>' +
         '<div class="kt-content">' + textHtml + '</div>' +
         '<p class="kt-copy-hint">Mẹo: Bấm vào bất kỳ đoạn Lời Chúa nào để sao chép nhanh kèm trích dẫn.</p>' +
         pagerHtml +
-      '</article>';
+      '</div>';
   }
 
   function render() {
