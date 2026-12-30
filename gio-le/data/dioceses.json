@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29",
-  "updatedAtDisplay": "29/12/2026",
+  "updatedAt": "2026-12-30",
+  "updatedAtDisplay": "30/12/2026",
   "dioceses": [
     {
       "id": "tgp-saigon",
@@ -17,6 +17,102 @@
       "status": "active",
       "sources": [
         "tgpsaigon.net",
+        "i-catholic.org",
+        "giothanhle.net"
+      ]
+    },
+    {
+      "id": "tgp-hanoi",
+      "name": "Tổng Giáo phận Hà Nội",
+      "shortName": "TGP Hà Nội",
+      "provinces": [
+        "Thành phố Hà Nội",
+        "Tỉnh Hưng Yên",
+        "Tỉnh Ninh Bình",
+        "Tỉnh Phú Thọ"
+      ],
+      "dataFile": "data/tgp-hanoi.json",
+      "churchCount": 238,
+      "verifiedCount": 110,
+      "unverifiedCount": 128,
+      "status": "active",
+      "sources": [
+        "tonggiaophanhanoi.org",
+        "i-catholic.org",
+        "giothanhle.net"
+      ]
+    },
+    {
+      "id": "gp-xuanloc",
+      "name": "Giáo phận Xuân Lộc",
+      "shortName": "GP Xuân Lộc",
+      "provinces": [
+        "Thành phố Hồ Chí Minh",
+        "Tỉnh Đồng Nai",
+        "Tỉnh Tây Ninh"
+      ],
+      "dataFile": "data/gp-xuanloc.json",
+      "churchCount": 338,
+      "verifiedCount": 281,
+      "unverifiedCount": 57,
+      "status": "active",
+      "sources": [
+        "i-catholic.org",
+        "giothanhle.net"
+      ]
+    },
+    {
+      "id": "tgp-hue",
+      "name": "Tổng Giáo phận Huế",
+      "shortName": "TGP Huế",
+      "provinces": [
+        "Thành phố Huế",
+        "Tỉnh Quảng Trị"
+      ],
+      "dataFile": "data/tgp-hue.json",
+      "churchCount": 121,
+      "verifiedCount": 100,
+      "unverifiedCount": 21,
+      "status": "active",
+      "sources": [
+        "tonggiaophanhue.org",
+        "i-catholic.org",
+        "giothanhle.net"
+      ]
+    },
+    {
+      "id": "gp-phucuong",
+      "name": "Giáo phận Phú Cường",
+      "shortName": "GP Phú Cường",
+      "provinces": [
+        "Thành phố Hồ Chí Minh",
+        "Tỉnh Đồng Nai",
+        "Tỉnh Tây Ninh"
+      ],
+      "dataFile": "data/gp-phucuong.json",
+      "churchCount": 115,
+      "verifiedCount": 103,
+      "unverifiedCount": 12,
+      "status": "active",
+      "sources": [
+        "i-catholic.org",
+        "giothanhle.net"
+      ]
+    },
+    {
+      "id": "gp-baria",
+      "name": "Giáo phận Bà Rịa",
+      "shortName": "GP Bà Rịa",
+      "provinces": [
+        "Thành phố Hồ Chí Minh"
+      ],
+      "dataFile": "data/gp-baria.json",
+      "churchCount": 113,
+      "verifiedCount": 93,
+      "unverifiedCount": 20,
+      "status": "active",
+      "sources": [
+        "giaophanbaria.org",
         "i-catholic.org",
         "giothanhle.net"
       ]

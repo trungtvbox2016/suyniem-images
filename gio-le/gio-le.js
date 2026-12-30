@@ -1,6 +1,7 @@
 
 const REPORT_EMAIL = "trungtvbox2016@gmail.com";
-const CACHE_PREFIX = "giole_v1_";
+const CACHE_PREFIX = "giole_v2_";
+const DATA_VER = "20261230a";
 const REMINDERS_KEY = "giole_reminders_v1";
 const PINS_KEY = "giole_pins_v1";
 const PAGE_SIZE = 24;
@@ -266,11 +267,11 @@ async function fetchJsonCached(url, cacheKey) {
 
 async function loadData() {
   const ASSET_BASE = "https://trungtvbox2016.github.io/suyniem-images/gio-le/";
-  const index = await fetchJsonCached(ASSET_BASE + "data/dioceses.json", "dioceses");
+  const index = await fetchJsonCached(ASSET_BASE + "data/dioceses.json?v=" + DATA_VER, "dioceses");
   state.dioceses = index.dioceses || [];
   const activeDioceses = state.dioceses.filter((d) => d.status === "active");
   const payloads = await Promise.all(
-    activeDioceses.map((d) => fetchJsonCached(ASSET_BASE + d.dataFile.replace(/^\//, ""), "diocese_" + d.id))
+    activeDioceses.map((d) => fetchJsonCached(ASSET_BASE + d.dataFile.replace(/^\//, "") + "?v=" + DATA_VER, "diocese_" + d.id))
   );
   const all = [];
   for (const p of payloads) {
@@ -621,7 +622,8 @@ function renderChurchCard(c, vn) {
     : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + " " + c.address);
 
   let bodyHtml = "";
-  if (c.status === "unverified") {
+  const hasAnySched = DAY_KEYS.some((k) => (c.schedule?.[k] || []).length > 0);
+  if (c.status === "unverified" && !hasAnySched) {
     bodyHtml = '<div class="unverified-box"><strong>Chưa xác minh giờ lễ:</strong> Nguồn chính thống hiện chưa niêm yết lịch lễ cụ thể cho cơ sở này. Nếu bạn có lịch lễ mới nhất, xin bấm <em>Báo sửa giờ lễ</em> bên dưới.</div>';
   } else {
     let rows = groupScheduleRows(c.schedule, state.dayFilter, vn.dayKey);
@@ -632,10 +634,13 @@ function renderChurchCard(c, vn) {
     const todayTimes = (c.schedule?.[vn.dayKey] || []).map((x) => x.time);
     const nextToday = todayTimes.find((t) => parseTimeToSec(t) > vn.totalSeconds) || null;
 
+    const unverifiedNotice = c.status === "unverified"
+      ? '<div class="unverified-box" style="margin-bottom:8px"><strong>Chưa xác minh giờ lễ:</strong> Lịch bên dưới lấy từ nguồn tham khảo, chưa đối chiếu được nguồn chính thức giáo phận. Xin kiểm tra lại hoặc bấm <em>Báo sửa giờ lễ</em>.</div>'
+      : "";
     if (rows.length === 0) {
-      bodyHtml = '<div class="unverified-box">Không có giờ lễ niêm yết cho ngày đang chọn.</div>';
+      bodyHtml = unverifiedNotice + '<div class="unverified-box">Không có giờ lễ niêm yết cho ngày đang chọn.</div>';
     } else {
-      bodyHtml = '<div class="schedule-box">' + rows.map((r) => {
+      bodyHtml = unverifiedNotice + '<div class="schedule-box">' + rows.map((r) => {
         const chips = r.items.map((it) => {
           const isNext = r.isToday && it.time === nextToday;
           return '<button type="button" class="time-chip' + (isNext ? " next-up" : "") + '" ' +
@@ -659,7 +664,7 @@ function renderChurchCard(c, vn) {
     const altRows = groupScheduleRows(c.altSchedule.schedule, "today", vn.dayKey);
     const lines = altRows.map((r) => '<div><strong>' + esc(r.label.replace(" (Hôm nay)", "")) + ':</strong> ' + r.items.map((x) => esc(x.time)).join(", ") + '</div>').join("");
     altHtml = '<details class="alt-details">' +
-      '<summary>Đối chiếu nguồn ' + esc(c.altSchedule.source) + ' (có chênh lệch với TGP Sài Gòn)</summary>' +
+      '<summary>Đối chiếu nguồn ' + esc(c.altSchedule.source) + ' (có chênh lệch với ' + esc(c.diocese) + ')</summary>' +
       '<div class="alt-grid">' + lines +
         '<div><a href="' + esc(c.altSchedule.url) + '" target="_blank" rel="noopener">Xem trực tiếp trên ' + esc(c.altSchedule.source) + ' ↗</a></div>' +
       '</div>' +
@@ -690,7 +695,7 @@ function renderChurchCard(c, vn) {
       '</div>' +
     '</div>' +
     '<div class="church-addr">' +
-      '<span>📍 ' + esc(c.address || "TP. Hồ Chí Minh") + '</span>' +
+      '<span>📍 ' + esc(c.address || c.province || "Việt Nam") + '</span>' +
       distHtml +
       (c.legacyAddress ? '<span class="legacy-tag">Địa chỉ cũ</span>' : "") +
       '<a class="map-link" href="' + esc(mapHref) + '" target="_blank" rel="noopener">Chỉ đường ↗</a>' +
